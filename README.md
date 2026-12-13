@@ -1,64 +1,51 @@
-# The Gilbert–Pollak inequality
+# The Gilbert–Pollak inequality for even terminal sets
 
-**A mathematical proof and a Lean 4 formalization of the ordinary planar bound.** This project used extensive AI assistance. Its internal reviews and formal verification are documented below. **External mathematical peer review has not been obtained.**
+**v2.0.0** · [Release and verification data](https://github.com/cxd000369-a11y/gilbert-pollak-formal-proof/releases/tag/v2.0.0) · [45-page article, Chinese](paper/even/GP-199.pdf) · [English mathematical guide](docs/even/statement.md) · [Lean problem](lean/GPEven/Problem.lean) · [Reproduce](lean/audit199/README.md) · [Ordinary result v1.0.0](https://github.com/cxd000369-a11y/gilbert-pollak-formal-proof/tree/v1.0.0)
 
-[Read the paper](paper/manuscript.pdf) · [Check the independent statement](lean/GP/Problem.lean#L14) · [Follow the proof map](docs/proof-map.md) · [Reproduce the verification](docs/reproduction.md) · [中文入口](docs/README.zh-CN.md)
-
-For a finite set $X$ of at least two distinct points in the Euclidean plane, let $M(X)$ be the length of a minimum spanning tree on exactly those points. Let $S(X)$ be the infimum of $M(Z)$ as $Z$ ranges over **all finite supersets** of $X$ in the plane. The result is
+For an even number of distinct points in the Euclidean plane, write $M$ for the minimum spanning tree length, $\rho$ for the minimum spacing and $S$ for the infimum of the minimum spanning tree lengths over **all finite supersets**. A constrained optimization on the bottleneck merge tree gives $B_*$. The result is
 
 $$
- S(X)\ \geq\ \frac{\sqrt{3}}{2}\,M(X).
+4S^2\ \ge\ 4B_*^2+\rho^2\ \ge\ 3M^2+\rho^2.
 $$
 
-There is no limit on the number of auxiliary points. A [separate equivalence](lean/GP/GeometricInf.lean#L96) allows connected finite families of straight segments, even when a terminal lies in the interior of a segment.
+The first equality characterizes an alternating two-row chain whose suffix may be translated once in a prescribed direction. The second holds exactly when the merge tree has no binary node, with a separate convention for two points. Both equalities hold exactly for the untranslated chain, up to similarity. At first equality there is one optimal network image for six or more terminals. The [four-point exceptions](lean/GPEven/Multiplicity.lean) distinguish a cut with a singleton side from a two-plus-two split. Two points give a single segment.
 
-## How the proof works
+The proof also handles **arbitrary positive ultrametric lower bounds** on the pair distances for even cardinality at least four. It proves compactness and uniqueness of the optimal prices, attainment by a geometric network, the equality classification and sharpness at each fixed even size. See [the formulas and quantifiers](docs/even/statement.md).
 
-A minimum spanning tree encodes a hierarchy of bottleneck distances on the original terminals. The proof expresses its length as a sum over thresholds and uses these same thresholds to define potentials for groups of terminal labels. This permits cutting a competitor at a point that is not a terminal.
+## What to inspect
 
-If the contact inequality failed, a selected counterexample would have a balanced trivalent tree. Parallel redrawings and two uses of connectivity give at least $2m-3$ tight edges on $m$ support points. A planar count forces a triangle. Affine extension on that triangle then lets the edge and vertex estimates telescope on the original tree, contradicting the supposed violation. The number of original labels remains unrestricted.
-
-## Choose a starting point
-
-| To examine | Start here |
+| Question | Files |
 | --- | --- |
-| The written argument | [22-page English article](paper/manuscript.pdf), [LaTeX and five figures](paper/README.md), [earlier Chinese draft 178](paper/history/GP-178.pdf) |
-| What the kernel checks | [Mathlib-only proposition](lean/GP/Problem.lean), [main theorem](lean/GP.lean#L28), [standard graph formulation](lean/GP.lean#L58), [proof of the proposition](lean/GP.lean#L70) |
-| Differences between the paper and Lean | [Source links by section](docs/proof-map.md), [formalization guide](docs/formalization-guide.md), [changes](docs/changes.md) |
-| The actual dependencies | Download the offline [English](lean/Guide.en.html) or [Chinese](lean/Guide.html) proof index and open it locally. Both contain the same code and require no JavaScript. |
-| What was rerun | [Verification status](docs/verification-status.md), [raw records and checksums](evidence/README.md), [three kernel passes](evidence/kernel-replay/README.md) |
-| Internal reports and external review | [Review archive](audits/README.md), [review guide](docs/review-guide.md), [report a finding](https://github.com/cxd000369-a11y/gilbert-pollak-formal-proof/issues/new/choose) |
+| What does Lean prove? | [A, E, optimization and sharpness](lean/GPEven/Problem.lean) · [P](lean/GPEven/ContactProblem.lean) · [Type checks](lean/audit199/Guard.lean) |
+| Where are the proofs? | [Main](lean/GPEven/Main.lean) · [Bounds alone](lean/GPEven/Bounds.lean) · [Arbitrary networks](lean/GPEven/EveryNetwork.lean) · [Coordinates and counts](lean/GPEven/Models.lean) |
+| How do the proofs relate to the paper? | [Lemmas 1–39 and additional statements](docs/even/proof-map.md) · [Internal mathematical review](audits/even/README.md) · [Related work](docs/even/context.md) |
+| What changed from the review draft? | [Frozen 4.0](paper/even/frozen) · [Exact changes](paper/even/edits.py) · [Editable 4.1](paper/even/GP-199.tex) · [PDF build](paper/even/BUILD.md) |
+| How can I verify the data? | [55 theorem roots](lean/audit199/roots.txt) · [Build and kernel checks](lean/audit199/README.md) · [Offline comparison](scripts/check_even_bundle.py) |
 
-## Reproduce an identified revision
-
-The software edition is **v1.0.0**. For its publication status, exact revision and downloadable files, see the [GitHub release record](https://github.com/cxd000369-a11y/gilbert-pollak-formal-proof/releases/tag/v1.0.0). Find the ten files in the **release notes**. Their links pin a separate download commit in this repository. GitHub’s Assets section supplies automatic source archives. A local checkout alone does not establish publication. Use the [download guide](docs/release-assets.md) and [release checklist](docs/release-checklist.md) when auditing a snapshot.
-
-In a clean checkout on Linux, these checks use Python and GNU coreutils. They do not invoke Lean.
-
-```bash
-sha256sum --check --quiet evidence/SHA256SUMS
-python3 -B scripts/check_tree.py
-python3 -B scripts/check_map.py
-(cd lean && python3 -B tools/recheck.py)
-```
-
-To perform a **new kernel replay**, install Lean 4.19.0 including Lake 5.0.0. The [manifest](lean/lake-manifest.json) pins mathlib to `c44e0c8ee63ca166450922a373c7409c5d26b00b`. From the repository root, in a fresh checkout, run
+For a Lean build on Linux with Lean 4.19.0 and Git, use a fresh checkout of **v2.0.0**. This compiles the proof. For the full independent checks use [the verification procedure](lean/audit199/README.md) in another fresh checkout.
 
 ```bash
 cd lean
+export MATHLIB_NO_CACHE_ON_UPDATE=1 LEAN_NUM_THREADS=3
 python3 -B tools/fetch_pins.py
 lake build
-bash replay.sh all
+lake env lean --trust=0 -DwarningAsError=true audit199/Targets.lean
 ```
 
-Expect 20 zero exits and `OK all`. Check the actual statement, guards and axiom output in the new run directory. See [the full procedure](docs/reproduction.md) for prerequisites and the additional paper and graph checks.
+The release evidence records an empty-environment Lean kernel replay at trust level zero and an independent Nanoda check of the export from the same commit. An additional [expression readback](lean/audit199/Readback.lean) compares all exported types, proof bodies and recursor rules with Lean. The only axioms reported for the targets are `propext`, `Classical.choice` and `Quot.sound`. The additional Lean4Lean test is **NOT_PASSED**. Its standard-library probe fails at `Nat.gcd` before importing any project code. The full Lean4Lean pass is **NOT_RUN**.
 
-The proof has 73 modules and 700 named source theorems. The ordinary theorem depends on 26,739 declarations including itself. The replay from an empty environment covers the joint closure of the three final results and, in a separate pass, all 34,149 logical declarations in the project and their dependencies. The three results use `propext`, `Classical.choice` and `Quot.sound`. Replaying with the same kernel does not establish the fidelity of the formal statement to the intended mathematics. That correspondence is an explicit [review question](docs/review-guide.md).
+## 中文入口
 
-## Scope, credit and rights
+[《逐层距离与偶数点的最短连接》修订稿 4.1](paper/even/GP-199.pdf) · [Markdown](paper/even/GP-199.md) · [可编辑 TeX 与排版说明](paper/even/BUILD.md) · [依赖表](paper/even/DEPENDENCIES.md) · [论文与 Lean 对照](docs/even/proof-map.md) · [独立审查与复算](audits/even/README.md)
 
-This edition covers only the ordinary inequality. Strengthenings, equality classification and new uniqueness questions are outside its scope. The original [research agenda](research-agenda/reusable-methods.md) is a list of possible investigations and supplies no premise to the proof.
+本版覆盖任意正超度量下限的定理 A、真实偶数终端的定理 E、两处及同时取等的充要条件、平移坐标与实际瓶颈、最优计费的存在唯一性、最短网络的存在与几何图像计数，以及锋利性。计费约束遍历所有严格祖孙对，等高异支按标签集区分。计数固定终端坐标，忽略无用细分和零长杆。四点全单位或有单点类时为两棵，其余取等情形为一棵。
 
-The initiator supplied the goal, made project decisions and authorized publication. AI systems participated extensively in exploration, proof derivation, formalization, review and editing. The [contribution statement](docs/contributions.md) explains the roles and the limits of the [citation metadata](CITATION.cff). This project makes no claim of academic priority or community acceptance.
+独立审查发现，命题 P 必须明列全标签数至少四，坐标支撑仍可仅含一至三点。修订稿还明确引理 3 允许零角。冻结底本、修订脚本、反例和复核记录均保留。标准内核与 Nanoda 的实际输入、日志和哈希见[本版发布页](https://github.com/cxd000369-a11y/gilbert-pollak-formal-proof/releases/tag/v2.0.0)。附加检查器 Lean4Lean 的标准库探针未通过，未跳过失败常量。
 
-No uniform reuse license has been chosen. Consult the [rights audit](docs/rights.md), [provenance](docs/provenance.md) and [source register](docs/source-register.tsv). The public packages preserve the full ordinary proof and exclude private archival locators and out-of-scope material. No Zenodo DOI is claimed. See [archiving instructions](docs/archiving.md) and [version history](CHANGELOG.md).
+## Editions, contribution and rights
+
+The [ordinary release](https://github.com/cxd000369-a11y/gilbert-pollak-formal-proof/releases/tag/v1.0.0) remains available at [its original revision](https://github.com/cxd000369-a11y/gilbert-pollak-formal-proof/tree/8f3a60e1f8593230953048a79756d80ef225b814). Its article, guides, manifests, checks and review records refer to that edition. To replay them, check out `v1.0.0`. The new edition keeps all 73 earlier Lean proof modules and adds `GPEven` to the Lake build. Its sources, review and evidence are indexed above.
+
+The project initiator supplied the goals, made project decisions and authorized publication. AI systems contributed extensively to exploration, proof development, writing, formalization and review. The independent mathematical review was performed in a separate internal AI session. **External mathematical peer review has not been obtained.** No claim of priority or community acceptance is made.
+
+No repository-wide reuse license has been selected. The [font notices](docs/notices/README.md) and the upstream notices accompanying the exported declarations apply to their respective components. For citation use the project title, exact source revision and release URL. See [CITATION.cff](CITATION.cff) and [CHANGELOG.md](CHANGELOG.md).

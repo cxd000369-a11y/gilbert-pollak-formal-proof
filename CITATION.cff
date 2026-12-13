@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 type: software
-version: "1.0.0"
-title: "Gilbert–Pollak inequality — Lean proof and verification tools"
+version: "2.0.0"
+title: "The Gilbert–Pollak inequality for even terminal sets — Lean proof and verification tools"
 message: >-
   Cite the software by project title, repository URL and the exact Git revision
   inspected. The entity below identifies the software project. It does not
@@ -11,10 +11,11 @@ authors:
   - name: "Gilbert–Pollak formal proof project"
 repository-code: "https://github.com/cxd000369-a11y/gilbert-pollak-formal-proof"
 abstract: >-
-  Lean 4.19.0 formalization of the ordinary planar Gilbert–Pollak inequality
-  for finite terminal sets, with a separate mathlib graph formulation,
-  a mathematical manuscript, dependency tables and kernel replay scripts.
-  AI systems contributed to exploration, proof, formalization and internal review.
+  Lean 4.19.0 formalization of the planar even-terminal inequality, its
+  prescribed ultrametric version, the equality cases and the number of
+  optimal geometric images. Includes a mathematical manuscript, internal
+  mathematical review, source map and independent verification tools.
+  AI systems contributed to exploration, proof, formalization and review.
 keywords:
   - Gilbert–Pollak inequality
   - Euclidean Steiner ratio

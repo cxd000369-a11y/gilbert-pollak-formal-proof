@@ -1,0 +1,204 @@
+item	pages	point	declaration	file	line
+基本	2–8	点集为真实欧氏坐标。所有有限超集均入下确界。正超度量、严格祖孙约束和输入题面仅依赖 mathlib。	GP199.M	GPEven/Problem.lean	27
+基本	2–8	点集为真实欧氏坐标。所有有限超集均入下确界。正超度量、严格祖孙约束和输入题面仅依赖 mathlib。	GP199.S	GPEven/Problem.lean	30
+基本	2–8	点集为真实欧氏坐标。所有有限超集均入下确界。正超度量、严格祖孙约束和输入题面仅依赖 mathlib。	GP199.lengthOn	GPEven/Problem.lean	32
+基本	2–8	点集为真实欧氏坐标。所有有限超集均入下确界。正超度量、严格祖孙约束和输入题面仅依赖 mathlib。	GP199.admissible	GPEven/Problem.lean	69
+基本	2–8	点集为真实欧氏坐标。所有有限超集均入下确界。正超度量、严格祖孙约束和输入题面仅依赖 mathlib。	GP199.A	GPEven/Problem.lean	118
+基本	2–8	点集为真实欧氏坐标。所有有限超集均入下确界。正超度量、严格祖孙约束和输入题面仅依赖 mathlib。	GP199.E	GPEven/Problem.lean	128
+1	2	用完整终端路径定义瓶颈。对每一棵达最小值的无向树，同时比较所有非负阈值，含并列边权。	GP199.mst_threshold	GPEven/Interfaces.lean	18
+1	2	用完整终端路径定义瓶颈。对每一棵达最小值的无向树，同时比较所有非负阈值，含并列边权。	GP.geoUltra_tree_path	GP/MST.lean	37
+1	2	用完整终端路径定义瓶颈。对每一棵达最小值的无向树，同时比较所有非负阈值，含并列边权。	GP199.merge_weight	GPEven/Interfaces.lean	43
+1	2	用完整终端路径定义瓶颈。对每一棵达最小值的无向树，同时比较所有非负阈值，含并列边权。	GP199.network_infimum	GPEven/Interfaces.lean	49
+层	2–3	合并节点为首现的非单点类。等高异支不交。直接孩子是极大真子类。按孩子数减一加权，证明规定距离的最小树权。	GP199.merge_nodes	GPEven/Interfaces.lean	64
+层	2–3	合并节点为首现的非单点类。等高异支不交。直接孩子是极大真子类。按孩子数减一加权，证明规定距离的最小树权。	GP199.child_clusters	GPEven/Interfaces.lean	96
+层	2–3	合并节点为首现的非单点类。等高异支不交。直接孩子是极大真子类。按孩子数减一加权，证明规定距离的最小树权。	GP199.distinct_branches	GPEven/Interfaces.lean	91
+层	2–3	合并节点为首现的非单点类。等高异支不交。直接孩子是极大真子类。按孩子数减一加权，证明规定距离的最小树权。	GP.Ultra.node_height_cost_isLeast	GPEven/MergeMetric.lean	60
+层	2–3	合并节点为首现的非单点类。等高异支不交。直接孩子是极大真子类。按孩子数减一加权，证明规定距离的最小树权。	GP.Ultra.multiplicities	GPEven/TierCount.lean	175
+2	3	普通费可行。证明紧性、达到性、唯一性及二支严格增益。式 (1.3) 的费差由代数不等式给出。	GP199.ordinary_admissible	GPEven/Interfaces.lean	105
+2	3	普通费可行。证明紧性、达到性、唯一性及二支严格增益。式 (1.3) 的费差由代数不等式给出。	GP.Ultra.feasible_compact	GPEven/ChargeCompact.lean	103
+2	3	普通费可行。证明紧性、达到性、唯一性及二支严格增益。式 (1.3) 的费差由代数不等式给出。	GP.Ultra.Feasible.cost_rms	GPEven/ChargeUnique.lean	58
+2	3	普通费可行。证明紧性、达到性、唯一性及二支严格增益。式 (1.3) 的费差由代数不等式给出。	GP199.optimal_prices	GPEven/Main.lean	36
+2	3	普通费可行。证明紧性、达到性、唯一性及二支严格增益。式 (1.3) 的费差由代数不等式给出。	GP.Ultra.Bstar_eq_iff	GPEven/Charge.lean	97
+2	3	普通费可行。证明紧性、达到性、唯一性及二支严格增益。式 (1.3) 的费差由代数不等式给出。	GP.Ultra.Feasible.gap	GPEven/Price.lean	26
+双	4	两单位类按具体节点分开。底层可变费对顶层的补偿不足，故根费取到上限。允许单点类。	GP.Ultra.BinaryRoot.price_loss	GPEven/BinaryBound.lean	90
+双	4	两单位类按具体节点分开。底层可变费对顶层的补偿不足，故根费取到上限。允许单点类。	GP.Ultra.BinaryRoot.Bstar_eq	GPEven/BinaryBound.lean	132
+双	4	两单位类按具体节点分开。底层可变费对顶层的补偿不足，故根费取到上限。允许单点类。	GP.Even.model_Bstar	GPEven/ZigSuffices.lean	53
+3	5	内积为正允许零角。排除边内第三点、紧边相交及闭面内额外支撑点。	GP.Even.strict_sight	GPEven/RigidAngle.lean	9
+3	5	内积为正允许零角。排除边内第三点、紧边相交及闭面内额外支撑点。	GP.noVertex	GP/Planar.lean	89
+3	5	内积为正允许零角。排除边内第三点、紧边相交及闭面内额外支撑点。	GP.planar	GP/Planar.lean	178
+3	5	内积为正允许零角。排除边内第三点、紧边相交及闭面内额外支撑点。	GP.Even.Drawn.only_vertices	GPEven/RigidPower.lean	133
+4	5	把普通逐类费用用到新价格超度量。三分余量逐类计算，标签始终齐全。	GP.Ultra.Feasible.priced_H	GPEven/TierCount.lean	188
+4	5	把普通逐类费用用到新价格超度量。三分余量逐类计算，标签始终齐全。	GP.Ultra.p_rules	GP/Fees.lean	145
+4	5	把普通逐类费用用到新价格超度量。三分余量逐类计算，标签始终齐全。	GP.Even.Part3.triple_fee	GPEven/ExtOrdinary.lean	31
+5	6	两端截断，边值与表示无关。互补和消峰时保持偶表、其他组读数及总费用。	GP.Even.edgeK_compl	GPEven/EdgeFeeUnique.lean	39
+5	6	两端截断，边值与表示无关。互补和消峰时保持偶表、其他组读数及总费用。	GP.Even.edgeF_pin_unique	GPEven/EdgeFeeUnique.lean	133
+5	6	两端截断，边值与表示无关。互补和消峰时保持偶表、其他组读数及总费用。	GP.Even.peak_deactivate	GPEven/EdgeFee.lean	34
+5	6	两端截断，边值与表示无关。互补和消峰时保持偶表、其他组读数及总费用。	GP.Even.Top.unmark	GPEven/MovePeak.lean	68
+6	8–9	由同链价格推出面参数。短底两端用交换对称，顶角另证。内点全偶情形严格。	GP.Ultra.Feasible.geom	GPEven/TierGeom.lean	13
+6	8–9	由同链价格推出面参数。短底两端用交换对称，顶角另证。内点全偶情形严格。	GP.Even.Geom.params	GPEven/TableParams.lean	121
+6	8–9	由同链价格推出面参数。短底两端用交换对称，顶角另证。内点全偶情形严格。	GP.Even.Slope.Params.shape	GPEven/ExtBasic.lean	17
+6	8–9	由同链价格推出面参数。短底两端用交换对称，顶角另证。内点全偶情形严格。	GP.Even.Shape.reserve_A	GPEven/ExtBasic.lean	174
+6	8–9	由同链价格推出面参数。短底两端用交换对称，顶角另证。内点全偶情形严格。	GP.Even.Shape.reserve_C	GPEven/ExtBasic.lean	116
+7	10–11	首拆按完整标签计算，五块修正合到同一表。逐边核对闭三角形给出的值等于原边值。	GP.Even.JA_add_JP	GPEven/ExtBlocks.lean	57
+7	10–11	首拆按完整标签计算，五块修正合到同一表。逐边核对闭三角形给出的值等于原边值。	GP.Even.faceF_AB	GPEven/ExtBoundary.lean	59
+7	10–11	首拆按完整标签计算，五块修正合到同一表。逐边核对闭三角形给出的值等于原边值。	GP.Even.faceF_AC	GPEven/ExtBoundary.lean	64
+7	10–11	首拆按完整标签计算，五块修正合到同一表。逐边核对闭三角形给出的值等于原边值。	GP.Even.faceF_BC	GPEven/ExtBoundary.lean	69
+8	12	在同一个分划上分析单角、双角和全部角。三分相遇只收一份允许损失。	GP.Even.Frame.Valid.partition	GPEven/ExtMerge.lean	101
+8	12	在同一个分划上分析单角、双角和全部角。三分相遇只收一份允许损失。	GP.Even.faceK_partition	GPEven/ExtMake.lean	92
+9	13	截断增长只沿包含链取价。在所有实际标签上选择共同的首拆及见证。	GP.Even.Geom.D_gap	GPEven/TableGrowth.lean	93
+9	13	截断增长只沿包含链取价。在所有实际标签上选择共同的首拆及见证。	GP.Even.Geom.D_pay	GPEven/TableGrowth.lean	98
+9	13	截断增长只沿包含链取价。在所有实际标签上选择共同的首拆及见证。	GP.Even.Geom.D_pay3	GPEven/ExtThreshold.lean	62
+10	14	以首次同时遇见三组的高度支付一次损失，证面表及边表的互补、不交合并和全偶严格性。	GP.Even.Part3.reserve_cut	GPEven/ExtOrdinary.lean	86
+10	14	以首次同时遇见三组的高度支付一次损失，证面表及边表的互补、不交合并和全偶严格性。	GP.Even.Part3.pay_all	GPEven/ExtPay.lean	119
+10	14	以首次同时遇见三组的高度支付一次损失，证面表及边表的互补、不交合并和全偶严格性。	GP.Even.face_table_merge	GPEven/ExtPay.lean	135
+10	14	以首次同时遇见三组的高度支付一次损失，证面表及边表的互补、不交合并和全偶严格性。	GP.Even.faceF_rules	GPEven/ExtRules.lean	43
+10	14	以首次同时遇见三组的高度支付一次损失，证面表及边表的互补、不交合并和全偶严格性。	GP.Even.edgeF_rules	GPEven/ExtRules.lean	122
+10	14	以首次同时遇见三组的高度支付一次损失，证面表及边表的互补、不交合并和全偶严格性。	GP.Even.faceF_strict_even	GPEven/ExtRules.lean	50
+11	15	将普通积分化为首拆价差。无角、顶角和底角的梯度均从同一个组得到。	GP.Even.p_delta	GPEven/GradFee.lean	69
+11	15	将普通积分化为首拆价差。无角、顶角和底角的梯度均从同一个组得到。	GP.Even.Geom.cuts	GPEven/GradData.lean	63
+11	15	将普通积分化为首拆价差。无角、顶角和底角的梯度均从同一个组得到。	GP.Even.Geom.priceA	GPEven/GradPrice.lean	102
+11	15	将普通积分化为首拆价差。无角、顶角和底角的梯度均从同一个组得到。	GP.Even.Geom.priceC	GPEven/GradPrice.lean	114
+11	15	将普通积分化为首拆价差。无角、顶角和底角的梯度均从同一个组得到。	GP.Even.Geom.priceN	GPEven/GradPrice.lean	121
+12	16	分片线段上只留下活跃方向。按截断端点合并同一列的修正，取真实的首尾差。	GP.Even.Slope.Walk.corners	GPEven/GradBlock.lean	24
+12	16	分片线段上只留下活跃方向。按截断端点合并同一列的修正，取真实的首尾差。	GP.Even.Slope.Walk.partAP	GPEven/GradPieces.lean	69
+12	16	分片线段上只留下活跃方向。按截断端点合并同一列的修正，取真实的首尾差。	GP.Even.Slope.Walk.partCdiff	GPEven/GradRows.lean	70
+12	16	分片线段上只留下活跃方向。按截断端点合并同一列的修正，取真实的首尾差。	GP.Even.Slope.Walk.partAsum	GPEven/GradRows.lean	58
+13	17	固定低层。下界覆盖中间实高度。上界在同一条链的节点应用，保留精细扣量。	GP.Even.Slope.D_height_low	GPEven/SlopeDHeight.lean	62
+13	17	固定低层。下界覆盖中间实高度。上界在同一条链的节点应用，保留精细扣量。	GP.Even.PairData.D_height_up	GPEven/SlopeDHeight.lean	164
+13	17	固定低层。下界覆盖中间实高度。上界在同一条链的节点应用，保留精细扣量。	GP.Even.PairData.D_height_eta	GPEven/SlopeDHeight.lean	187
+13	17	固定低层。下界覆盖中间实高度。上界在同一条链的节点应用，保留精细扣量。	GP.Even.Slope.Low.i_bounds	GPEven/GradDrop.lean	63
+14	18	固定顶层。分开两个方向的分子、放大率及弦估计，区别于引理 13 的变量。	GP.Even.Slope.D_floor	GPEven/SlopeDLower.lean	55
+14	18	固定顶层。分开两个方向的分子、放大率及弦估计，区别于引理 13 的变量。	GP.Even.Slope.D_amp	GPEven/SlopeDLower.lean	68
+14	18	固定顶层。分开两个方向的分子、放大率及弦估计，区别于引理 13 的变量。	GP.Even.PairData.diff	GPEven/SlopeDiff.lean	11
+14	18	固定顶层。分开两个方向的分子、放大率及弦估计，区别于引理 13 的变量。	GP.Even.Slope.Low.diff	GPEven/GradDrop.lean	59
+15	19	无角时分别控制单方向修正和共同最大值，回到实际坐标证明平方模严格小于一。	GP.Even.Slope.CutBox.rect	GPEven/GradRect.lean	96
+15	19	无角时分别控制单方向修正和共同最大值，回到实际坐标证明平方模严格小于一。	GP.Even.Slope.Walk.bandNone	GPEven/GradVoid.lean	52
+15	19	无角时分别控制单方向修正和共同最大值，回到实际坐标证明平方模严格小于一。	GP.Even.Slope.Group.void_sq	GPEven/SlopeVoid.lean	76
+15	19	无角时分别控制单方向修正和共同最大值，回到实际坐标证明平方模严格小于一。	GP.Even.Slope.Walk.rateNone	GPEven/GradVoid.lean	61
+16	20–21	顶角组使用提前拆分时的精细界。逐段代入实际修正并保留取等信息。	GP.Even.Slope.Params.top_margin	GPEven/SlopeTop.lean	68
+16	20–21	顶角组使用提前拆分时的精细界。逐段代入实际修正并保留取等信息。	GP.Even.Slope.TopShift.sq	GPEven/SlopeTopShift.lean	79
+16	20–21	顶角组使用提前拆分时的精细界。逐段代入实际修正并保留取等信息。	GP.Even.Slope.Walk.rateOddC	GPEven/GradRateC.lean	154
+17	22	底角两个临界向量分开估计。五次多项式在切点处按平方因子分解。	GP.Even.Slope.Params.left_defect	GPEven/SlopeLeft.lean	53
+17	22	底角两个临界向量分开估计。五次多项式在切点处按平方因子分解。	GP.Even.Slope.Params.right_defect	GPEven/SlopeRight.lean	88
+17	22	底角两个临界向量分开估计。五次多项式在切点处按平方因子分解。	GP.Even.Slope.Base.safe	GPEven/SlopeBase.lean	120
+18	23–24	逐行处理底角偏移的两个方向及内外段，复用顶角扣量。	GP.Even.Slope.Offset.width	GPEven/SlopeRows.lean	11
+18	23–24	逐行处理底角偏移的两个方向及内外段，复用顶角扣量。	GP.Even.Slope.Offset.upper	GPEven/SlopeRows.lean	56
+18	23–24	逐行处理底角偏移的两个方向及内外段，复用顶角扣量。	GP.Even.Slope.Offset.lower	GPEven/SlopeRows.lean	98
+18	23–24	逐行处理底角偏移的两个方向及内外段，复用顶角扣量。	GP.Even.Slope.Offset.balance	GPEven/SlopeBalance.lean	109
+19	25	偏移时严格，三倍重心另算。在任意起点沿选定方向取正长度小段，含分片边界上的整杆。	GP.Even.Slope.Offset.sq	GPEven/SlopeBalance.lean	141
+19	25	偏移时严格，三倍重心另算。在任意起点沿选定方向取正长度小段，含分片边界上的整杆。	GP.Even.Slope.Group.steep	GPEven/SlopeTriple.lean	34
+19	25	偏移时严格，三倍重心另算。在任意起点沿选定方向取正长度小段，含分片边界上的整杆。	GP.Even.Slope.Walk.rateOddA	GPEven/GradRateA.lean	113
+19	25	偏移时严格，三倍重心另算。在任意起点沿选定方向取正长度小段，含分片边界上的整杆。	GP.Even.Geom.faceLocalAll	GPEven/GradFace.lean	25
+20	26	饱和杆的方向排除沿边取等。再在有限分片和全部偶表上取共同的严格斜率上界。	GP.Even.FaceLocalAll.side_lt	GPEven/EdgeStrict.lean	19
+20	26	饱和杆的方向排除沿边取等。再在有限分片和全部偶表上取共同的严格斜率上界。	GP.Even.LocalEstimates.edgeStrict	GPEven/EdgeStrict.lean	74
+20	26	饱和杆的方向排除沿边取等。再在有限分片和全部偶表上取共同的严格斜率上界。	GP.Even.EdgeStrict.uniform	GPEven/Uniform.lean	17
+面	26	连续归纳拼成整弦约束。按同一张表逐杆收支，正交投影处理面外自由点，保留等长信息。	GP.Even.FaceLocalAll.lip	GPEven/SurfaceLip.lean	62
+面	26	连续归纳拼成整弦约束。按同一张表逐杆收支，正交投影处理面外自由点，保留等长信息。	GP.Even.FaceLocalAll.strict	GPEven/SurfaceLip.lean	76
+面	26	连续归纳拼成整弦约束。按同一张表逐杆收支，正交投影处理面外自由点，保留等长信息。	GP.Even.FaceSum.balance	GPEven/SurfaceTree.lean	93
+面	26	连续归纳拼成整弦约束。按同一张表逐杆收支，正交投影处理面外自由点，保留等长信息。	GP.Even.Drawn.trial_good_of_marks	GPEven/SurfaceProjection.lean	95
+21	27	先最小化分组数、支撑数。固定两数后对闭比较族取最大差，零差另携例外点，再选最少紧边。	GP.Even.compact_numbers	GPEven/FirstChoice.lean	18
+21	27	先最小化分组数、支撑数。固定两数后对闭比较族取最大差，零差另携例外点，再选最少紧边。	GP.Even.max_defect	GPEven/FirstChoice.lean	56
+21	27	先最小化分组数、支撑数。固定两数后对闭比较族取最大差，零差另携例外点，再选最少紧边。	GP.Even.exists_top	GPEven/FirstChoice.lean	83
+21	27	先最小化分组数、支撑数。固定两数后对闭比较族取最大差，零差另携例外点，再选最少紧边。	GP.Even.Bad.stable	GPEven/Persistence.lean	129
+22	28–29	切口重读整组并保留原图。固定支撑后在闭区域取长度极值，再最小化滑动项。正差最短，零差最长。	GP.Even.AtBound.part_equation	GPEven/Level.lean	73
+22	28–29	切口重读整组并保留原图。固定支撑后在闭区域取长度极值，再最小化滑动项。正差最短，零差最长。	GP.Even.trace_zone	GPEven/ZoneBody.lean	62
+22	28–29	切口重读整组并保留原图。固定支撑后在闭区域取长度极值，再最小化滑动项。正差最短，零差最长。	GP.Even.Second.choose	GPEven/Second.lean	44
+22	28–29	切口重读整组并保留原图。固定支撑后在闭区域取长度极值，再最小化滑动项。正差最短，零差最长。	GP.Even.Selected.second	GPEven/ZeroWitness.lean	38
+22	28–29	切口重读整组并保留原图。固定支撑后在闭区域取长度极值，再最小化滑动项。正差最短，零差最长。	GP.Even.stable_zone	GPEven/Zone.lean	54
+23	29	同位接点合并。内点标记切分，得到叶与接点一一对应，正杆与内点平衡。	GP.Even.Top.marks_inj	GPEven/CutPay.lean	83
+23	29	同位接点合并。内点标记切分，得到叶与接点一一对应，正杆与内点平衡。	GP.Even.Short.star	GPEven/Junction.lean	28
+23	29	同位接点合并。内点标记切分，得到叶与接点一一对应，正杆与内点平衡。	GP.Even.Top.mild	GPEven/Junction.lean	39
+23	29	同位接点合并。内点标记切分，得到叶与接点一一对应，正杆与内点平衡。	GP.Even.Top.select	GPEven/Junction.lean	60
+24	29	单杆独立处理。截去末杆保持原支撑和所需差值，原坐标限制下重证避图。	GP.Even.Selected.single_rod	GPEven/SingleRod.lean	11
+24	29	单杆独立处理。截去末杆保持原支撑和所需差值，原坐标限制下重证避图。	GP.Even.Selected.last_step	GPEven/LastHitStep.lean	90
+24	29	单杆独立处理。截去末杆保持原支撑和所需差值，原坐标限制下重证避图。	GP.Even.Selected.last_hits	GPEven/LastHit.lean	51
+24	29	单杆独立处理。截去末杆保持原支撑和所需差值，原坐标限制下重证避图。	GP.Even.Best.clear_body	GPEven/Exclusion.lean	39
+25	30	在两组中各去掉一个标记。全表同时变化，保住所有被比较的读数，留下至多一个不可自由滑动的折点。	GP.Even.Top.unmark	GPEven/MovePeak.lean	68
+25	30	在两组中各去掉一个标记。全表同时变化，保住所有被比较的读数，留下至多一个不可自由滑动的折点。	GP.Even.Best.free	GPEven/MovePeak.lean	116
+26	30	两侧试探得到非零横分量。证明平行重绘的相容条件，单杆也包括在内。	GP.Even.Top.leaf_cost	GPEven/MoveSlope.lean	57
+26	30	两侧试探得到非零横分量。证明平行重绘的相容条件，单杆也包括在内。	GP.Even.MildFull.compatible	GPEven/MoveFull.lean	65
+26	30	两侧试探得到非零横分量。证明平行重绘的相容条件，单杆也包括在内。	GP.Even.Best.no_slide	GPEven/MoveRates.lean	111
+27	31	分块控制可动自由度。紧边可消失，移动支撑时只用首轮极值，例外点随试探连续。	GP.Even.Top.no_loss	GPEven/MoveRates.lean	145
+27	31	分块控制可动自由度。紧边可消失，移动支撑时只用首轮极值，例外点随试探连续。	GP.Even.Best.motionData	GPEven/RankCore.lean	49
+27	31	分块控制可动自由度。紧边可消失，移动支撑时只用首轮极值，例外点随试探连续。	GP.Even.Component.lower	GPEven/RankLocal.lean	65
+27	31	分块控制可动自由度。紧边可消失，移动支撑时只用首轮极值，例外点随试探连续。	GP.Even.MotionData.edge_lower	GPEven/RankLocal.lean	91
+28	32	按分量统计邻接和面侧。无承载的暴露点两侧都产生额外入射，推出分量数限制。	GP.Even.Fork.four	GPEven/MoveMultiplicity.lean	19
+28	32	按分量统计邻接和面侧。无承载的暴露点两侧都产生额外入射，推出分量数限制。	GP.Even.Component.has_carrier	GPEven/MoveSaturated.lean	115
+28	32	按分量统计邻接和面侧。无承载的暴露点两侧都产生额外入射，推出分量数限制。	GP.Even.MotionData.pair	GPEven/MovePair.lean	77
+29	33	若仍有两分量则各为一条闭段。严格分离后作单侧平移，排除跨线正杆。	GP.Even.Component.separate	GPEven/MovePair.lean	46
+29	33	若仍有两分量则各为一条闭段。严格分离后作单侧平移，排除跨线正杆。	GP.Even.Top.no_separation	GPEven/MoveSeparate.lean	72
+29	33	若仍有两分量则各为一条闭段。严格分离后作单侧平移，排除跨线正杆。	GP.Even.MotionData.linked	GPEven/Move.lean	19
+29	33	若仍有两分量则各为一条闭段。严格分离后作单侧平移，排除跨线正杆。	GP.Even.Best.motion	GPEven/Move.lean	27
+30	34	从真实图和至多一条补边分析公共面。计数并排除平角及额外支撑，得到紧三角形、松三角形或四边形。	GP.Even.MildFull.body_inside	GPEven/HullBody.lean	79
+30	34	从真实图和至多一条补边分析公共面。计数并排除平角及额外支撑，得到紧三角形、松三角形或四边形。	GP.Even.Rim.count	GPEven/HullCount.lean	63
+30	34	从真实图和至多一条补边分析公共面。计数并排除平角及额外支撑，得到紧三角形、松三角形或四边形。	GP.Even.Rim.three	GPEven/HullThree.lean	59
+30	34	从真实图和至多一条补边分析公共面。计数并排除平角及额外支撑，得到紧三角形、松三角形或四边形。	GP.Even.Rim.four	GPEven/HullFour.lean	40
+30	34	从真实图和至多一条补边分析公共面。计数并排除平角及额外支撑，得到紧三角形、松三角形或四边形。	GP.Even.Best.hull	GPEven/Hull.lean	23
+31	35	以杆长倒数为正权，调和消元和离散 Green 公式给出叶对正系数。两条对角线不能由同一叶供给。	GP.Even.RodEnergy.Measures.diagonal_pos	GPEven/Energy.lean	63
+31	35	以杆长倒数为正权，调和消元和离散 Green 公式给出叶对正系数。两条对角线不能由同一叶供给。	GP.Even.energyComparison	GPEven/Energy.lean	94
+32	36	成对改变对角线平方并平均。若两向都等，退化为平行四边形，再以平衡和滑叶排除。	GP.Even.Flex.Sides.average	GPEven/FlexJoint.lean	106
+32	36	成对改变对角线平方并平均。若两向都等，退化为平行四边形，再以平衡和滑叶排除。	GP.Even.FlexQuad.parallelogram	GPEven/FlexCycle.lean	78
+32	36	成对改变对角线平方并平均。若两向都等，退化为平行四边形，再以平衡和滑叶排除。	GP.Even.no_quad_flex	GPEven/FlexEnd.lean	51
+32	36	成对改变对角线平方并平均。若两向都等，退化为平行四边形，再以平衡和滑叶排除。	GP.Even.no_tri_flex	GPEven/FlexEnd.lean	40
+32	36	成对改变对角线平方并平均。若两向都等，退化为平行四边形，再以平衡和滑叶排除。	GP.Even.Best.drawn	GPEven/Hull.lean	45
+P	7、36	排除正差及零差定位违例。细分每个输入网络并接回全部标记，原有索引、交叠、端点或内点接触均可。	GP.Even.Selected.impossible	GPEven/Exclusion.lean	78
+P	7、36	排除正差及零差定位违例。细分每个输入网络并接回全部标记，原有索引、交叠、端点或内点接触均可。	GP.Even.LocalEstimates.good	GPEven/Exclusion.lean	98
+P	7、36	排除正差及零差定位违例。细分每个输入网络并接回全部标记，原有索引、交叠、端点或内点接触均可。	GP.Even.LocalEstimates.finite	GPEven/Exclusion.lean	107
+P	7、36	排除正差及零差定位违例。细分每个输入网络并接回全部标记，原有索引、交叠、端点或内点接触均可。	GP.Even.actual_plot	GPEven/Actual.lean	9
+P	7、36	排除正差及零差定位违例。细分每个输入网络并接回全部标记，原有索引、交叠、端点或内点接触均可。	GP.Even.every_network	GPEven/EveryNetwork.lean	27
+P	7、36	排除正差及零差定位违例。细分每个输入网络并接回全部标记，原有索引、交叠、端点或内点接触均可。	GP199.theoremP	GPEven/Contact.lean	11
+达到	27–29	任意大辅助集先化为有界规模的短树。紧性给出最短网络，并证明所有最短像恰是最优有限扩集的 MST 图像。	GP.Even.S_attained	GPEven/Attainment.lean	87
+达到	27–29	任意大辅助集先化为有界规模的短树。紧性给出最短网络，并证明所有最短像恰是最优有限扩集的 MST 图像。	GP199.costs_minimum	GPEven/OptimalTree.lean	86
+达到	27–29	任意大辅助集先化为有界规模的短树。紧性给出最短网络，并证明所有最短像恰是最优有限扩集的 MST 图像。	GP199.optimal_iff_tree	GPEven/OptimalTree.lean	34
+A	4、7、36	选最优计费、全一标记和各自终端单标签组。恢复尺度，得到任意网络和下确界的下界。	GP.Even.edgeF_vertex_singleton	GPEven/EdgeFeeUnique.lean	82
+A	4、7、36	选最优计费、全一标记和各自终端单标签组。恢复尺度，得到任意网络和下确界的下界。	GP.Even.norm_lower	GPEven/ApplyBase.lean	47
+A	4、7、36	选最优计费、全一标记和各自终端单标签组。恢复尺度，得到任意网络和下确界的下界。	GP199.lowerA	GPEven/Bounds.lean	40
+E	1、36	实例化真实瓶颈，恢复实际最小间距。二支判据决定第二处等号，两点单独处理。	GP.geoUltra_rho	GPEven/MergeMetric.lean	112
+E	1、36	实例化真实瓶颈，恢复实际最小间距。二支判据决定第二处等号，两点单独处理。	GP.Even.second_bound	GPEven/PassageEA.lean	49
+E	1、36	实例化真实瓶颈，恢复实际最小间距。二支判据决定第二处等号，两点单独处理。	GP199.lowerE	GPEven/Bounds.lean	57
+E	1、36	实例化真实瓶颈，恢复实际最小间距。二支判据决定第二处等号，两点单独处理。	GP.Even.statementTwo	GPEven/TwoPoints.lean	156
+33	37	沿有限图上交点切分最优像。连通性迫使临界面跨根，价格上界推出两类结构。	GP.Even.split_optimum	GPEven/Apply.lean	13
+33	37	沿有限图上交点切分最优像。连通性迫使临界面跨根，价格上界推出两类结构。	GP.Even.subdivide	GPEven/Subdivide.lean	18
+33	37	沿有限图上交点切分最优像。连通性迫使临界面跨根，价格上界推出两类结构。	GP.Even.root_face	GPEven/RigidRoot.lean	65
+33	37	沿有限图上交点切分最优像。连通性迫使临界面跨根，价格上界推出两类结构。	GP.Ultra.Feasible.critical_root	GPEven/Binary.lean	35
+33	37	沿有限图上交点切分最优像。连通性迫使临界面跨根，价格上界推出两类结构。	GP.Even.root_cover	GPEven/RigidClasses.lean	18
+34	38	同表收支逐项饱和。整杆等号固定端点方向，跨长腰的组强制占据完整的类。	GP.Even.Covered.assemble	GPEven/Assemble.lean	52
+34	38	同表收支逐项饱和。整杆等号固定端点方向，跨长腰的组强制占据完整的类。	GP.Even.FaceLocalAll.saturated	GPEven/RigidLocal.lean	117
+34	38	同表收支逐项饱和。整杆等号固定端点方向，跨长腰的组强制占据完整的类。	GP.Even.SatChord.orient	GPEven/RigidRay.lean	110
+34	38	同表收支逐项饱和。整杆等号固定端点方向，跨长腰的组强制占据完整的类。	GP.Even.Ray.full_class	GPEven/RigidClasses.lean	91
+35	39	顶点和开边分别限制分叉，排除图上直弦。切开后，图上点与面内三叉交替出现。	GP.Even.terminal_valence_le_one	GPEven/RigidValence.lean	95
+35	39	顶点和开边分别限制分叉，排除图上直弦。切开后，图上点与面内三叉交替出现。	GP.Even.open_valence_le_two	GPEven/RigidThird.lean	111
+35	39	顶点和开边分别限制分叉，排除图上直弦。切开后，图上点与面内三叉交替出现。	GP.Even.SplitTree.open_degree	GPEven/EqualityBase.lean	143
+35	39	顶点和开边分别限制分叉，排除图上直弦。切开后，图上点与面内三叉交替出现。	GP.Even.SplitTree.edge_types	GPEven/EqualityBipartite.lean	113
+36	40	平衡决定同号，排除全偶，固定一叶并分析三种转角，包含长腰面。	GP.Even.Ray.common_sign	GPEven/RigidBalance.lean	37
+36	40	平衡决定同号，排除全偶，固定一叶并分析三种转角，包含长腰面。	GP.Even.Ray.fork_parity	GPEven/RigidBalance.lean	58
+36	40	平衡决定同号，排除全偶，固定一叶并分析三种转角，包含长腰面。	GP.Even.fixed_fork_of_chords	GPEven/RigidBalance.lean	115
+36	40	平衡决定同号，排除全偶，固定一叶并分析三种转角，包含长腰面。	GP.Even.SplitTree.tagged	GPEven/EqualityBipartite.lean	127
+37	41	按固定叶遍历全部三叉。主路切口分隔前后缀，换类至多一次，恢复全部点对距离、原长度与原像。	GP.Even.Traversal.class_cuts	GPEven/PathPositions.lean	118
+37	41	按固定叶遍历全部三叉。主路切口分隔前后缀，换类至多一次，恢复全部点对距离、原长度与原像。	GP.Even.zig_glue	GPEven/PathGlue.lean	133
+37	41	按固定叶遍历全部三叉。主路切口分隔前后缀，换类至多一次，恢复全部点对距离、原长度与原像。	GP.Even.Traversal.image	GPEven/PathTrace.lean	94
+37	41	按固定叶遍历全部三叉。主路切口分隔前后缀，换类至多一次，恢复全部点对距离、原长度与原像。	GP.Even.SplitTree.recovered	GPEven/PathRecovery.lean	24
+37	41	按固定叶遍历全部三叉。主路切口分隔前后缀，换类至多一次，恢复全部点对距离、原长度与原像。	GP.Even.norm_paths	GPEven/Main.lean	18
+38	42	写出单次平移坐标，计算实际瓶颈和紧边。逐杆投影给定次序的长度界和唯一性。	GP199.ordered_iff_similarity	GPEven/ZigCoordinates.lean	20
+38	42	写出单次平移坐标，计算实际瓶颈和紧边。逐杆投影给定次序的长度界和唯一性。	GP199.ordered.actual	GPEven/ZigCoordinates.lean	46
+38	42	写出单次平移坐标，计算实际瓶颈和紧边。逐杆投影给定次序的长度界和唯一性。	GP199.ordered.tight	GPEven/ZigCoordinates.lean	52
+38	42	写出单次平移坐标，计算实际瓶颈和紧边。逐杆投影给定次序的长度界和唯一性。	GP.Zig.chain_bound	GPEven/ZigRealize.lean	37
+38	42	写出单次平移坐标，计算实际瓶颈和紧边。逐杆投影给定次序的长度界和唯一性。	GP.Zig.chain_unique	GPEven/ZigRealize.lean	76
+39	43	构造正杆实现。由紧对恢复次序，四点中间两项的额外交换须再满足规定距离，反射确实改变网络像。	GP.Zig.realize	GPEven/ZigRealize.lean	26
+39	43	构造正杆实现。由紧对恢复次序，四点中间两项的额外交换须再满足规定距离，反射确实改变网络像。	GP.Even.SquareOrder.oriented	GPEven/PathOrder.lean	144
+39	43	构造正杆实现。由紧对恢复次序，四点中间两项的额外交换须再满足规定距离，反射确实改变网络像。	GP.Even.PathWitness.unique	GPEven/PathUpper.lean	119
+39	43	构造正杆实现。由紧对恢复次序，四点中间两项的额外交换须再满足规定距离，反射确实改变网络像。	GP.Zig.two_optima	GPEven/ZigFour.lean	102
+39	43	构造正杆实现。由紧对恢复次序，四点中间两项的额外交换须再满足规定距离，反射确实改变网络像。	GP.Even.countOK_of_witness	GPEven/PathCount.lean	13
+等号	1、4、43	任一达到者必给出合法次序。每种合法次序反过来达到下界。A 等号时实际瓶颈与给定数据完全相同。	GP199.theoremA	GPEven/Main.lean	39
+等号	1、4、43	任一达到者必给出合法次序。每种合法次序反过来达到下界。A 等号时实际瓶颈与给定数据完全相同。	GP199.attainable_iff	GPEven/Multiplicity.lean	14
+等号	1、4、43	任一达到者必给出合法次序。每种合法次序反过来达到下界。A 等号时实际瓶颈与给定数据完全相同。	GP199.actual_at_equality	GPEven/Conclusions.lean	12
+等号	1、4、43	任一达到者必给出合法次序。每种合法次序反过来达到下界。A 等号时实际瓶颈与给定数据完全相同。	GP199.theoremE	GPEven/Main.lean	43
+等号	1、4、43	任一达到者必给出合法次序。每种合法次序反过来达到下界。A 等号时实际瓶颈与给定数据完全相同。	GP199.shape.actual	GPEven/ZigCoordinates.lean	65
+计数	4、43	固定终端坐标，按平面点集计数。四点的零移、单点类与二加二分开。	GP199.unique_six	GPEven/Multiplicity.lean	34
+计数	4、43	固定终端坐标，按平面点集计数。四点的零移、单点类与二加二分开。	GP199.four_count	GPEven/Multiplicity.lean	48
+计数	4、43	固定终端坐标，按平面点集计数。四点的零移、单点类与二加二分开。	GP199.chain_four	GPEven/Models.lean	129
+构型	4、42–43	每个非空切口都有具体 Finset 实现，逐对算瓶颈，并核对基数、间距、M、最优费与 S。	GP199.gap_parameter	GPEven/Models.lean	17
+构型	4、42–43	每个非空切口都有具体 Finset 实现，逐对算瓶颈，并核对基数、间距、M、最优费与 S。	GP199.chain_coordinates	GPEven/Models.lean	21
+构型	4、42–43	每个非空切口都有具体 Finset 实现，逐对算瓶颈，并核对基数、间距、M、最优费与 S。	GP199.chain_values	GPEven/Models.lean	91
+锋利	43	对每个固定偶数至少四，额外项系数大于一即有反例。另证粗界的间距项在每个正偶数规模都锋利。	GP199.sharpness	GPEven/Main.lean	46
+锋利	43	对每个固定偶数至少四，额外项系数大于一即有反例。另证粗界的间距项在每个正偶数规模都锋利。	GP199.spacing_sharp	GPEven/Conclusions.lean	57

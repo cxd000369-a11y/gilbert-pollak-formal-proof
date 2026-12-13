@@ -1,6 +1,6 @@
 name = "gp135"
-version = "0.1.0"
-defaultTargets = ["GP135","GP"]
+version = "2.0.0"
+defaultTargets = ["GP135","GP","GPEven"]
 
 [[require]]
 name = "mathlib"
@@ -12,3 +12,6 @@ name = "GP135"
 
 [[lean_lib]]
 name = "GP"
+
+[[lean_lib]]
+name = "GPEven"
