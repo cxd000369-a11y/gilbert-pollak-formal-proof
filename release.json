@@ -1,0 +1,48 @@
+{
+  "commit": "8f3a60e1f8593230953048a79756d80ef225b814",
+  "components": {
+    "FILES.tsv": {
+      "bytes": 86543,
+      "sha256": "0c0b63359a95324c3b75a22fca45e6f84476aa71a239b1392ad41317e41f645f"
+    },
+    "GP-178.pdf": {
+      "bytes": 297917,
+      "sha256": "8c8fbd67e307f6f614fdb2cefc1d882bba00882860b89c5d215d226e94cd86ac"
+    },
+    "GP-ordinary-v1.0.0-lean.zip": {
+      "bytes": 4710431,
+      "sha256": "2799d92b188404e72c8dc43cd09b9ea509f210ffb1372da62f3171500b7cb385"
+    },
+    "GP-ordinary-v1.0.0-paper.zip": {
+      "bytes": 539864,
+      "sha256": "f7edaac21fa54fe86e16322599517b689cfe5f437f80c5b0fff01cfdc79ce670"
+    },
+    "GP-ordinary-v1.0.0.zip": {
+      "bytes": 5825836,
+      "sha256": "fe75abfd80fff8bd87da79257eed57489defb5cf1217acb3802ad67bb88762fe"
+    },
+    "Guide.en.html": {
+      "bytes": 1062822,
+      "sha256": "39060181804134283787d3e309af2b77d0dc3921090e14e086189db00baf92be"
+    },
+    "Guide.html": {
+      "bytes": 1053578,
+      "sha256": "115888e22cc896f28c05791e1042e95094376732cb9345a1dd04eae6d8caca87"
+    },
+    "manuscript.pdf": {
+      "bytes": 173134,
+      "sha256": "228d88d8a81da3ad1079a9593468f01b086e78ca449eddcd0aa5c9d0611aeea7"
+    }
+  },
+  "contributions": "Extensive AI participation in discovery, proof, formalization and internal review.",
+  "manifest_scope": "Component assets. SHA256SUMS additionally covers this JSON.",
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "release_url": "https://github.com/cxd000369-a11y/gilbert-pollak-formal-proof/releases/tag/v1.0.0",
+  "repository": "https://github.com/cxd000369-a11y/gilbert-pollak-formal-proof",
+  "review": "Internal AI-assisted reviews. No external mathematical peer review.",
+  "rights": "No uniform license. See docs/rights.md and docs/notices/.",
+  "scope": "Ordinary planar inequality. Finite sets with at least two distinct points.",
+  "tag": "v1.0.0",
+  "title": "The Gilbert–Pollak Inequality: A Proof and Formal Verification",
+  "toolchain": "leanprover/lean4:v4.19.0"
+}
