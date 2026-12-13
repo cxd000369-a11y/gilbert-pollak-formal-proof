@@ -1,0 +1,133 @@
+{
+  "version": "v2.0.0",
+  "repository": "https://github.com/cxd000369-a11y/gilbert-pollak-formal-proof",
+  "source_commit": "7ef59bc2d01786295a6350f5c19c9527fe115df4",
+  "source_tree": "ee25f5c49a8b80be34b9453c09da8f82af3895da",
+  "parent": "8f3a60e1f8593230953048a79756d80ef225b814",
+  "source_files": 690,
+  "source_manifest_sha256": "252be15161215c1fb9acc1c943c5fc328ad6f7c9fdd94ed7b26174b89f93c6b9",
+  "source_archive": "GP-even-v2.0.0-source.zip",
+  "evidence_archive": "GP-even-v2.0.0-evidence.zip",
+  "source_paths": {
+    "GP-199.pdf": "paper/even/GP-199.pdf",
+    "GP-199.md": "paper/even/GP-199.md",
+    "GP-199.tex": "paper/even/GP-199.tex",
+    "DEPENDENCIES.md": "paper/even/DEPENDENCIES.md",
+    "GP199-review.md": "audits/even/GP199-review.md"
+  },
+  "checks": {
+    "first": {
+      "commit": "7ef59bc2d01786295a6350f5c19c9527fe115df4",
+      "tree": "ee25f5c49a8b80be34b9453c09da8f82af3895da",
+      "start": "2026-12-13T14:24:59+00:00",
+      "end": "2026-12-13T14:46:39+00:00",
+      "counts": {
+        "roots": 55,
+        "closure": 32624,
+        "broad": 39835,
+        "export": 33210,
+        "extras": 586
+      },
+      "export": "2a34ae88905d41715547a18a205afd189527ec24963f1bcb5e603e613e645f43",
+      "manifest": "f6d1d3765d18526852ea19c90cdb2a336b52e2c464795be31648abaf6555bd67",
+      "steps": 28
+    },
+    "rebuilt": {
+      "commit": "7ef59bc2d01786295a6350f5c19c9527fe115df4",
+      "tree": "ee25f5c49a8b80be34b9453c09da8f82af3895da",
+      "start": "2026-12-13T15:13:53+00:00",
+      "end": "2026-12-13T15:26:38+00:00",
+      "counts": {
+        "roots": 55,
+        "closure": 32624,
+        "broad": 39835,
+        "export": 33210,
+        "extras": 586
+      },
+      "export": "2a34ae88905d41715547a18a205afd189527ec24963f1bcb5e603e613e645f43",
+      "manifest": "a618001ed017c60a64e69f1a83bdd3f2b38516dc34adae61652dc926a0336b65",
+      "steps": 28
+    },
+    "identical_files": [
+      "commit.raw",
+      "tree.raw",
+      "source.sha256",
+      "roots.txt",
+      "strict.json",
+      "targets.log",
+      "definitions.log",
+      "roots.tsv",
+      "membership.tsv",
+      "closure.names",
+      "wide.names",
+      "closure.tsv",
+      "export.tsv",
+      "extra.tsv",
+      "opaque.tsv",
+      "map.log",
+      "review.log",
+      "revision.log",
+      "paper/GP-199.pdf",
+      "nanoda.log",
+      "readback.log",
+      "probe.log"
+    ],
+    "same_export_bytes": true,
+    "upstream_module_count": 1063,
+    "different_upstream_olean_digests": [],
+    "different_project_olean_digests": [],
+    "nat_gcd_and_equation_in_all_roots": true
+  },
+  "package_artifacts": {
+    "equal": 2273,
+    "unequal": 0,
+    "first_only": 61,
+    "second_only": 0
+  },
+  "additional_control": {
+    "case": "assign the proof of A to E in a temporary copy",
+    "input_sha256": "2a34ae88905d41715547a18a205afd189527ec24963f1bcb5e603e613e645f43",
+    "altered_sha256": "b87adc9cb5ee3dd1b13c98a954f5845f8f6ed0dddacc4af35e958cf9eac48121",
+    "nanoda_exit": 101,
+    "result": "REJECTED_AS_EXPECTED"
+  },
+  "supplementary_lean4lean": {
+    "probe_exit": 1,
+    "GPEven": "NOT_RUN",
+    "status": "NOT_PASSED"
+  },
+  "files": {
+    "DEPENDENCIES.md": {
+      "bytes": 6650,
+      "sha256": "2a489265cf36aa7abfa5b925ecd50cf4f16fa404cfd85f9e1138fbe99940c4a1"
+    },
+    "GP-199.md": {
+      "bytes": 92000,
+      "sha256": "d11defd1799faab9921acab03527862d310193c5651c5d64957a4453e53dfacb"
+    },
+    "GP-199.pdf": {
+      "bytes": 476869,
+      "sha256": "bc13465744ca8f936e6df8184715a39b385e1add13fc5329ddd241b285a6eac0"
+    },
+    "GP-199.tex": {
+      "bytes": 126437,
+      "sha256": "891d0b4b42bd110e02c9ac02ff77d24a9bc93d0820aa8c363370daba1ca2a4e2"
+    },
+    "GP-even-v2.0.0-evidence.zip": {
+      "bytes": 46447520,
+      "sha256": "3f8a11ace41e30fa038fa29ffa00dd817cf987b06afbd687e373c062bc94aab1"
+    },
+    "GP-even-v2.0.0-source.zip": {
+      "bytes": 7092154,
+      "sha256": "baea81db15e6850901c97c32b175979c900885968026c6c3b253998ac98fe4ec"
+    },
+    "GP199-review.md": {
+      "bytes": 61362,
+      "sha256": "c46230f1d8c434e01da40c9768a57253bab6bf406c294b0c9b5f9686933ed70a"
+    },
+    "verification.md": {
+      "bytes": 12098,
+      "sha256": "615b7cd122f332cfe77891e5dbbeee9e6f0a34da023488046cd03798e513909d"
+    }
+  }
+}
