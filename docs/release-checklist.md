@@ -17,7 +17,7 @@ This document defines acceptance for the ordinary inequality bundle. The [GitHub
 
 1. Confirm the target repository and unchanged parent revision. Push the verified tree without rewriting history. Clone the pushed revision into a fresh directory and verify file hashes.
 2. Check the [expected assets](release-assets.md). Package that exact commit with [scripts/package.py](../scripts/package.py). Verify the three ZIPs and their contents. Check that no private source containers, credentials or work-in-progress results are included.
-3. Prepare the GitHub release for `v1.0.0` at the selected revision. Download the uploaded assets and compare each digest and byte count. The custom ZIPs contain the complete public material for their respective scopes.
+3. Prepare the GitHub release for `v1.0.0` at the selected revision. Download the ten files linked in the release notes and compare each digest and byte count. The custom ZIPs contain the complete public material for their respective scopes.
 4. Publish only after verification. Check that the non-draft, non-prerelease GitHub record, public Git tag, Git commit, release notes and downloaded files all agree. Record the post-publication check separately from the frozen edition.
 
 ## Separate follow-up

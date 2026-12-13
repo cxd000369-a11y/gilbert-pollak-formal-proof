@@ -11,12 +11,16 @@
 
 ## Verify the exact GitHub release
 
-Open [the release page](https://github.com/cxd000369-a11y/gilbert-pollak-formal-proof/releases/tag/v1.0.0). Require a published, non-draft, non-prerelease record. Compare the full target commit, tag and publication time to the release record. From a new directory with the GitHub CLI and GNU coreutils, obtain the **uploaded assets** with
+Open [the release page](https://github.com/cxd000369-a11y/gilbert-pollak-formal-proof/releases/tag/v1.0.0). Require a published, non-draft, non-prerelease record. Compare the full target commit, tag and publication time to the release record. The ten files are linked in the body of the release, each at the same fixed download commit in this repository. The GitHub Assets section contains the automatic source archives. The command `gh release download` cannot obtain the ten linked files. From a new directory with Git, GitHub CLI, tar, GNU coreutils and Python 3, check the release and export the download snapshot.
 
 ```bash
 repo=cxd000369-a11y/gilbert-pollak-formal-proof
-gh release view v1.0.0 --repo "$repo" --json url,tagName,isDraft,isPrerelease,publishedAt,assets
-gh release download v1.0.0 --repo "$repo" --dir gp-v1-assets
+gh release view v1.0.0 --repo "$repo" --json url,tagName,isDraft,isPrerelease,publishedAt,body
+git clone --depth 1 --single-branch --branch downloads-v1.0.0 "https://github.com/$repo.git" gp-v1-downloads
+git -C gp-v1-downloads rev-parse HEAD
+# Compare HEAD with the full download commit in the release. Stop if they differ.
+mkdir gp-v1-assets
+git -C gp-v1-downloads archive HEAD | tar -xf - -C gp-v1-assets
 cd gp-v1-assets
 sha256sum --check SHA256SUMS
 python3 -m zipfile -t GP-ordinary-v1.0.0.zip
@@ -24,7 +28,7 @@ python3 -m zipfile -t GP-ordinary-v1.0.0-lean.zip
 python3 -m zipfile -t GP-ordinary-v1.0.0-paper.zip
 ```
 
-Compare the checksum file with an independently retained release receipt. The complete ZIP is the canonical public tree. The Lean and paper ZIPs are subsets for convenience. The two PDFs and two offline HTML guides are also available separately. `FILES.tsv` describes every tracked file. `release.json` identifies the commit, version and component assets. `SHA256SUMS` covers all the other uploaded assets. The two on-demand GitHub source downloads are outside this list.
+Compare the checksum file with an independently retained release receipt. The complete ZIP is the canonical public tree. The Lean and paper ZIPs are subsets for convenience. The two PDFs and two offline HTML guides are also available separately. `FILES.tsv` describes every tracked file. `release.json` identifies the commit, version and component assets. `SHA256SUMS` covers the nine other linked files. The two on-demand GitHub source downloads are outside this list.
 
 ## Manual deposit of the exact files
 

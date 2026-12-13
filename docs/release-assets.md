@@ -16,6 +16,22 @@ Use the exact [GitHub release](https://github.com/cxd000369-a11y/gilbert-pollak-
 
 The two subset ZIPs start at their respective component directories. For links pointing to sibling directories, use the full ZIP or the tagged repository. The subsets make no separate license grant. The [rights record](rights.md) and [notices](notices/README.md) apply throughout. The public releases omit private archive containers. See [the original identities](provenance.md).
 
+## Get the files
+
+The release notes link all ten files by full Git commit in this repository. GitHub's native upload service was unavailable for this publication. The **Assets** section offers only the automatic source archives. The precise download commit is separate from the source commit identified by tag `v1.0.0` and by `release.json`.
+
+For a single file, use its link in the release notes. For all ten, either follow all ten links or export the [download branch](https://github.com/cxd000369-a11y/gilbert-pollak-formal-proof/tree/downloads-v1.0.0) as follows, starting in a new directory.
+
+```bash
+repo=cxd000369-a11y/gilbert-pollak-formal-proof
+git clone --depth 1 --single-branch --branch downloads-v1.0.0 "https://github.com/$repo.git" gp-v1-downloads
+git -C gp-v1-downloads rev-parse HEAD
+# Compare HEAD with the full download commit in the release. Stop if they differ.
+mkdir gp-v1-assets
+git -C gp-v1-downloads archive HEAD | tar -xf - -C gp-v1-assets
+(cd gp-v1-assets && sha256sum --check SHA256SUMS)
+```
+
 ## Verify the complete set
 
 Save the ten files together without renaming them. In that directory, use a trusted copy of the checksum list and run `sha256sum --check SHA256SUMS`. For detailed comparison against the Git tree, run the following from a clean checkout of the tag. Replace the example absolute path with the asset directory.

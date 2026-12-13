@@ -2,7 +2,7 @@
 
 ## v1.0.0 — ordinary inequality
 
-The [release record](https://github.com/cxd000369-a11y/gilbert-pollak-formal-proof/releases/tag/v1.0.0) is the authority for publication time and revision. The historical Lake package version remains unchanged. No project DOI is recorded.
+The [release record](https://github.com/cxd000369-a11y/gilbert-pollak-formal-proof/releases/tag/v1.0.0) is the authority for publication time and revision. The release notes link the ten [publication files](docs/release-assets.md) at a dedicated download commit. The historical Lake package version remains unchanged. No project DOI is recorded.
 
 - Added a [22-page English exposition](paper/manuscript.pdf) and all five figure sources. Retained the [expanded Chinese text](lean/frozen/178.md), its TeX, its hash-matched PDF and the ordinary part of the frozen baseline. The [mathematical change record](docs/changes.md) explains the revisions.
 - Preserved all 73 proof modules and the original toolchain, Lake configuration, dependency lock and replay logic. Separated the public input checks from the privately retained archive containers. Retained the earlier checker alongside the public one.

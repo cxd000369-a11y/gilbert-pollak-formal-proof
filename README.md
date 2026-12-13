@@ -31,7 +31,7 @@ If the contact inequality failed, a selected counterexample would have a balance
 
 ## Reproduce an identified revision
 
-The software edition is **v1.0.0**. For its publication status, exact revision and downloadable files, see the [GitHub release record](https://github.com/cxd000369-a11y/gilbert-pollak-formal-proof/releases/tag/v1.0.0). A local checkout alone does not establish publication. Use the [download guide](docs/release-assets.md) and [release checklist](docs/release-checklist.md) when auditing a snapshot.
+The software edition is **v1.0.0**. For its publication status, exact revision and downloadable files, see the [GitHub release record](https://github.com/cxd000369-a11y/gilbert-pollak-formal-proof/releases/tag/v1.0.0). Find the ten files in the **release notes**. Their links pin a separate download commit in this repository. GitHub’s Assets section supplies automatic source archives. A local checkout alone does not establish publication. Use the [download guide](docs/release-assets.md) and [release checklist](docs/release-checklist.md) when auditing a snapshot.
 
 In a clean checkout on Linux, these checks use Python and GNU coreutils. They do not invoke Lean.
 

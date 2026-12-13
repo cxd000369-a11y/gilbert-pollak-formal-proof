@@ -24,7 +24,7 @@ $$
 
 ## 复现
 
-从 [GitHub 版本记录](https://github.com/cxd000369-a11y/gilbert-pollak-formal-proof/releases/tag/v1.0.0) 核实提交号和附件。[附件对照表](release-assets.md) 列出每个下载文件的用途。完整包包含两个摘要清单。在新解压的项目根目录先做离线检查。
+从 [GitHub 版本记录](https://github.com/cxd000369-a11y/gilbert-pollak-formal-proof/releases/tag/v1.0.0) 核实源码提交号。请在版本说明正文中下载 10 个文件，链接固定到同一仓库的独立下载提交。页面底部的 Assets 栏提供 GitHub 自动生成的源码包。[下载对照表](release-assets.md) 列出每个文件的用途以及整批获取命令。完整包包含两个摘要清单。在新解压的项目根目录先做离线检查。
 
 ```bash
 sha256sum --check --quiet evidence/SHA256SUMS
