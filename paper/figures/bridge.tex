@@ -1,0 +1,28 @@
+% A boundary with a collinear vertex and a bridge, with a marked edge interior.
+\begin{tikzpicture}[x=.96cm,y=.91cm]
+ \fill[Teal!6] (0,0) rectangle (5,2.65);
+ \draw[support] (0,0) rectangle (5,2.65) (2.5,0)--(2.5,1.68);
+ \foreach \x/\y in {0/0,0/2.65,5/0,5/2.65,2.5/0,2.5/1.68}{\node[vertex] at (\x,\y) {};}
+ \node[contactpoint] at (2.5,.83) {};
+ \node[below] at (2.5,-.02) {$u$};
+ \node[above] at (2.5,1.74) {$v$};
+ \node at (1.73,.83) {$P$};
+ \node[Teal] at (.68,1.33) {$F$};
+ \node[Teal] at (4.32,1.33) {$F$};
+ \draw[motion] (2.185,.23)--(2.185,1.48);
+ \draw[motion] (2.815,1.48)--(2.815,.23);
+ \draw[Rule] (6.05,-.22)--(6.05,2.89);
+ \begin{scope}[shift={(9.52,1.34)}]
+   \fill[Teal!10] (-1.28,0) arc[start angle=180,end angle=360,radius=1.28]--cycle;
+   \draw[Slate,dashed] (0,0) circle[radius=1.28];
+   \draw[support] (-2.48,0)--(2.48,0);
+   \draw[rod] (0,0)--(.82,-1.64);
+   \node[vertex] at (-2.48,0) {};
+   \node[vertex] at (2.48,0) {};
+   \node[above] at (-2.48,.03) {$u$};
+   \node[above] at (2.48,.03) {$v$};
+   \node[contactpoint,label=above:$P$] at (0,0) {};
+   \node[Teal] at (-.42,-.62) {$F$};
+   \draw[<->,Rust,line width=.85pt] (-2.15,-.25)--(-.31,-.25);
+ \end{scope}
+\end{tikzpicture}

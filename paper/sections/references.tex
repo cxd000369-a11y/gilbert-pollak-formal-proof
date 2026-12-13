@@ -1,0 +1,121 @@
+\section{Reproducibility}\label{sec:reproduce}
+
+\subsection{Checking a fixed snapshot}
+Use an identified revision of the
+\href{https://github.com/cxd000369-a11y/gilbert-pollak-formal-proof}{project repository}.
+The checks require Bash, Git, Python~3.10 or later, a writable
+filesystem supporting symbolic links and the pinned Lean toolchain.
+The development uses Lean~4.19.0, Lake~5.0.0 and the nine Git revisions
+in \id{lake-manifest.json}. The mathlib revision is
+\id{c44e0c8ee63ca166450922a373c7409c5d26b00b}.
+From the root of a fresh checkout, run
+\begin{quote}
+\small\ttfamily
+cd lean\\
+sha256sum -c SHA256SUMS\\
+lake build\\
+bash replay.sh all
+\end{quote}
+The first build may download large dependencies. Preserve the lock
+file. The script records a new run directory. Check the exit codes in
+\id{logs/status.tsv} and inspect the definitions and final theorem
+types in \id{logs/clean-statement.log}. The repository's reproduction
+guide also gives an offline consistency check for the saved evidence.
+
+\subsection{Scope of the checks}
+The script checks the toolchain and Git revisions, stages a second
+copy without any project build products and rebuilds it using the same
+upstream packages. It checks each source module and prints types and
+axioms for the indexed source theorems. The replay program submits
+declarations to the Lean kernel in three modes. The first takes
+upstream modules as given. The second starts with an empty environment
+and replays the joint dependency closure of the three final theorems.
+The third starts empty and covers all local logical declarations with
+their dependencies. A separate program recomputes reachability from
+the exported direct dependencies.
+
+The reference audit records 73 Lean proof modules, 700 named source
+theorems, 27\,533 declarations in the joint closure and 34\,149 in the
+last replay. The three final statements use the axioms
+\id{propext}, \id{Classical.choice} and \id{Quot.sound}. The checks
+share the Lean kernel. They assume its correctness, the stated
+foundations and the integrity of the computing environment. A human
+reader still needs to check the mathematical interpretation of the
+definitions and the correspondence discussed in Section~\ref{sec:lean}.
+
+\subsection{Contributions and review}
+The project initiator set the research goal, made project decisions
+and authorized public dissemination. AI systems contributed extensively
+to the mathematical exploration, the derivation and drafting of proofs,
+the Lean formalization, verification scripts, internal reviews and
+preparation of this manuscript. No individual authorship or priority
+is asserted here. The separate AI reviews were internal to the project.
+The work has not received external mathematical peer review.
+\clearpage
+
+\pdfbookmark[1]{References}{bib}
+\begin{thebibliography}{9}
+\markboth{References}{}
+\setlength{\itemsep}{8pt}
+\bibitem{GP}
+E.~N. Gilbert and H.~O. Pollak.
+\href{https://doi.org/10.1137/0116001}{Steiner minimal trees}.
+\emph{SIAM Journal on Applied Mathematics} \textbf{16} (1968), 1--29.
+\href{https://doi.org/10.1137/0116001}{doi:10.1137/0116001}.
+
+\bibitem{DH}
+D.-Z. Du and F.~K. Hwang.
+\href{https://doi.org/10.1007/BF01758755}{A proof of the Gilbert--Pollak
+conjecture on the Steiner ratio}.
+\emph{Algorithmica} \textbf{7} (1992), 121--135.
+\href{https://doi.org/10.1007/BF01758755}{doi:10.1007/BF01758755}.
+
+\bibitem{gap}
+A.~O. Ivanov and A.~A. Tuzhilin.
+Du--Hwang characteristic area: Catch-22.
+Preprint (2014).
+\href{https://arxiv.org/abs/1402.6079v1}{arXiv:1402.6079v1}.
+
+\bibitem{Max}
+A.~O. Ivanov and A.~A. Tuzhilin.
+The length of a minimal tree with a given topology: Generalization of
+Maxwell formula.
+Preprint (2011).
+\href{https://arxiv.org/abs/1101.2117v1}{arXiv:1101.2117v1}.
+
+\bibitem{Ke}
+Y.~Ke, T.~Huang, Y.~Shu, D.~He, J.~Gai and L.~Wang.
+Towards solving the Gilbert--Pollak conjecture via large language models.
+Preprint (2026).
+\href{https://arxiv.org/abs/2601.22365v3}{arXiv:2601.22365v3}.
+
+\bibitem{Tomar}
+T.~S. Tomar.
+The Steiner ratio is at least 0.8564.
+Preprint (2026).
+\href{https://hexagonmath.org/2611.00379v2}{Hexagon 2611.00379v2}.
+
+\bibitem{Lean}
+L.~de Moura and S.~Ullrich.
+The Lean 4 theorem prover and programming language.
+In \emph{Automated Deduction---CADE 28},
+Lecture Notes in Computer Science, Springer (2021), 625--635.
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+
+\bibitem{mathlib}
+The mathlib Community.
+The Lean mathematical library.
+In \emph{Certified Programs and Proofs (CPP '20)}, ACM (2020), 367--381.
+\href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+\end{thebibliography}
+
+\medskip
+\thinrule
+\noindent\pp{Reading the sources}
+References~\cite{GP,DH,gap,Ke,Tomar} give context for the problem
+and earlier arguments. Reference~\cite{Max} gives context for the
+length calculation. All inequalities used in the proof are derived
+in the text from elementary facts of Euclidean geometry, analysis,
+linear algebra and graph theory. References~\cite{Lean,mathlib} describe
+the proof assistant and library. The repository lock file identifies
+the exact revisions used in this project.

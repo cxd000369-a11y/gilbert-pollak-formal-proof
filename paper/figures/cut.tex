@@ -1,0 +1,22 @@
+% Three contact pairs before and after cutting an internal rod at Q.
+\begin{tikzpicture}[x=.94cm,y=.89cm]
+ \draw[support] (.35,.05)--(1.0,1.0)--(.35,1.95) (1,1)--(2.32,1);
+ \draw[rod] (4.29,.05)--(3.64,1)--(4.29,1.95) (3.64,1)--(2.32,1);
+ \draw[Rust,dashed] (2.05,0)--(2.59,2);
+ \node[contactpoint,label=above left:$Q$] at (2.32,1) {};
+ \node at (.25,1) {$U$};
+ \node[Teal] at (4.39,1) {$V$};
+ \draw[->,Slate,line width=.85pt] (5.01,1)--(6.06,1);
+ \draw[support] (6.9,.05)--(7.55,1)--(6.9,1.95) (7.55,1)--(8.87,1);
+ \draw[rod] (12.68,.05)--(12.03,1)--(12.68,1.95) (12.03,1)--(10.71,1);
+ \node at (6.81,1) {$U$};
+ \node[Teal] at (12.77,1) {$V$};
+ \node[contactpoint,label=above:$Q$] at (8.87,1) {};
+ \node[contactpoint,label=above:$Q$] at (10.71,1) {};
+ \node[right=3pt,text=Rust] at (8.87,1) {$V$};
+ \node[left=3pt,text=Rust] at (10.71,1) {$U$};
+ \draw[Rule] (9.79,0)--(9.79,2);
+ \foreach \x/\y in {.35/.05,1/1,.35/1.95,4.29/.05,3.64/1,4.29/1.95,
+ 6.9/.05,7.55/1,6.9/1.95,12.68/.05,12.03/1,12.68/1.95}
+ {\node[vertex] at (\x,\y) {};}
+\end{tikzpicture}

@@ -1,0 +1,61 @@
+cwd=/workspace/work/clean
+2026-12-13T07:36:26Z
+$ lake env lean --trust=0 -DwarningAsError=true tools/Foundations.lean
+axiom propext : ∀ {a b : Prop}, (a ↔ b) → a = b
+axiom Classical.choice.{u} : {α : Sort u} → Nonempty α → α
+axiom Quot.sound.{u} : ∀ {α : Sort u} {r : α → α → Prop} {a b : α}, r a b → Quot.mk r a = Quot.mk r b
+structure SimpleGraph.IsTree.{u} {V : Type u} (G : SimpleGraph V) : Prop
+number of parameters: 2
+fields:
+  SimpleGraph.IsTree.isConnected : G.Connected
+  SimpleGraph.IsTree.IsAcyclic : G.IsAcyclic
+constructor:
+  SimpleGraph.IsTree.mk.{u} {V : Type u} {G : SimpleGraph V} (isConnected : G.Connected) (IsAcyclic : G.IsAcyclic) :
+    G.IsTree
+def SimpleGraph.IsAcyclic.{u} : {V : Type u} → SimpleGraph V → Prop :=
+fun {V} G => ∀ ⦃v : V⦄ (c : G.Walk v v), ¬c.IsCycle
+structure SimpleGraph.Connected.{u} {V : Type u} (G : SimpleGraph V) : Prop
+number of parameters: 2
+fields:
+  SimpleGraph.Connected.preconnected : G.Preconnected
+  SimpleGraph.Connected.nonempty : Nonempty V
+constructor:
+  SimpleGraph.Connected.mk.{u} {V : Type u} {G : SimpleGraph V} (preconnected : G.Preconnected)
+    [nonempty : Nonempty V] : G.Connected
+def SimpleGraph.Reachable.{u} : {V : Type u} → SimpleGraph V → V → V → Prop :=
+fun {V} G u v => Nonempty (G.Walk u v)
+@[reducible] def SimpleGraph.edgeSet.{u} : {V : Type u} → SimpleGraph V → Set (Sym2 V) :=
+fun {V} G => (SimpleGraph.edgeSetEmbedding V) G
+@[reducible] def SimpleGraph.edgeFinset.{u_1} : {V : Type u_1} →
+  (G : SimpleGraph V) → [inst : Fintype ↑G.edgeSet] → Finset (Sym2 V) :=
+fun {V} G [Fintype ↑G.edgeSet] => G.edgeSet.toFinset
+def Sym2.lift.{u_1, u_2} : {α : Type u_1} → {β : Type u_2} → { f // ∀ (a₁ a₂ : α), f a₁ a₂ = f a₂ a₁ } ≃ (Sym2 α → β) :=
+fun {α} {β} =>
+  { toFun := fun f => Quot.lift (Function.uncurry ↑f) ⋯, invFun := fun F => ⟨Function.curry (F ∘ Sym2.mk), ⋯⟩,
+    left_inv := ⋯, right_inv := ⋯ }
+def IsLeast.{u_1} : {α : Type u_1} → [inst : LE α] → Set α → α → Prop :=
+fun {α} [LE α] s a => a ∈ s ∧ a ∈ lowerBounds s
+def BddBelow.{u_1} : {α : Type u_1} → [inst : LE α] → Set α → Prop :=
+fun {α} [LE α] s => (lowerBounds s).Nonempty
+@[reducible] def EuclideanSpace.{u_7, u_8} : Type u_7 → Type u_8 → Type (max u_7 u_8) :=
+fun 𝕜 n => PiLp 2 fun x => 𝕜
+@EuclideanSpace.dist_eq : ∀ {𝕜 : Type u_1} [inst : RCLike 𝕜] {n : Type u_2} [inst_1 : Fintype n]
+  (x y : EuclideanSpace 𝕜 n), dist x y = √(∑ i, dist (x i) (y i) ^ 2)
+Real.sqrt_nonneg : ∀ (x : ℝ), 0 ≤ √x
+@Real.sq_sqrt : ∀ {x : ℝ}, 0 ≤ x → √x ^ 2 = x
+'Real.sq_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GP.plane_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GP.Standard.lengths_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GP.Standard.M_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GP.candidates_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GP.candidates_bddBelow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GP.S_eq_geometric_inf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GP.geometric_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GP135.Tree.section5_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GP.network' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GP.finite_superset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GP.gilbert_pollak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GP.gilbert_pollak_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GP.gilbert_pollak_library' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-13T07:36:53Z
+exit_code=0

@@ -1,0 +1,22 @@
+Authenticated dcd3b2553b266b6380e788ea6d78db1c189a4018aeb44422b7379574c876782d 825510 bytes
+Authenticated ced69fbbbe6780c0f90c2757e56cd17ef1a8cbf91bf6a6f9649bcb3e00c2bcfb 961618 bytes
+Authenticated 43d09ec04fa0655e890c2c0a2474833c9255120eed7d452d98b69dab04e6e428 4559568 bytes
+Source handoff verified (99 files).
+73 proof modules, 5 inputs and drivers, 9 audit files, original checker,
+167 complete lines and 3 partial lines of 135, 76 earlier payloads and 7 verbatim reused files verified.
+Complete archive CRC and 163 checksums verified.
+All 99 handoff files exactly match the archive.
+History archive CRC and 333 checksums verified.
+01-ABCD GP135.lean duplicate verified as two identical 39-byte entries.
+01-ABCD nested ZIP CRC and 30 unique paths checked.
+01-ABCD 28 stage digests verified.
+02-trials-hull nested ZIP CRC and 64 unique paths checked.
+02-trials-hull 62 stage digests verified.
+03-first-general 74 stage digests verified.
+04-balanced 71 stage digests verified.
+05-standard-geometric 75 stage digests verified.
+06-final-sources 87 stage digests verified.
+73 proof modules, 5 inputs and drivers, 9 audit files, original checker,
+167 complete lines and 3 partial lines of 135, 76 earlier payloads and 7 verbatim reused files verified.
+90 shared files of checkpoint 06 match the source handoff.
+All supplied objects verified.

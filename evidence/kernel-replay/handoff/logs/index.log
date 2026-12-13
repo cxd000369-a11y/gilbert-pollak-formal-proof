@@ -1,0 +1,7 @@
+cwd=/workspace/work/clean
+start=2026-12-13T07:35:51Z
+$ python3 audit/make_checks.py --index /workspace/work/clean/runs/all.nnqPpOTt/index.tsv 
+Source theorems = 700 private = 26
+
+end=2026-12-13T07:35:51Z
+exit_code=0

@@ -1,0 +1,51 @@
+name: Mathematical argument
+description: Identify a missing hypothesis or a gap in a mathematical step.
+title: '[Proof] '
+body:
+- type: markdown
+  attributes:
+    value: Thank you for reviewing the ordinary planar inequality. This issue is public. Omit secrets, account
+      data and private archive links. English or Chinese is welcome. See the [review guide](https://github.com/cxd000369-a11y/gilbert-pollak-formal-proof/blob/main/docs/review-guide.md).
+- type: input
+  id: revision
+  attributes:
+    label: Version or Git commit
+    description: Identify the revision under review. If you used a PDF, its filename and SHA-256 are also useful.
+  validations:
+    required: true
+- type: input
+  id: location
+  attributes:
+    label: First affected step
+    description: Give a paper section, lemma, equation or page, or a Lean path, declaration and line.
+  validations:
+    required: true
+- type: textarea
+  id: claim
+  attributes:
+    label: Claim and hypotheses
+    description: State the exact implication at issue and the conditions available at that point.
+  validations:
+    required: true
+- type: textarea
+  id: objection
+  attributes:
+    label: Reason the inference fails
+    description: Give a derivation, a missing case or the first line that does not follow. State whether the paper,
+      the Lean argument or both are affected.
+  validations:
+    required: true
+- type: textarea
+  id: impact
+  attributes:
+    label: Effect on later steps
+    description: Indicate what depends on this step and whether a different route remains available.
+  validations:
+    required: false
+- type: textarea
+  id: repair
+  attributes:
+    label: Possible correction
+    description: Give a local repair or an additional hypothesis if known.
+  validations:
+    required: false

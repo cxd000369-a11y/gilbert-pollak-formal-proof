@@ -1,0 +1,27 @@
+% Terminals at real abscissae 0,1,4,5. Axis on right measures height h.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[rod] (0,1.13) -- (1,1.13) (4,1.13) -- (5,1.13);
+  \draw[support] (1,1.13) -- (4,1.13);
+  \foreach \x/\a in {0/a,1/b,4/c,5/d}{
+    \node[vertex] at (\x,1.13) {};
+    \node[below=2pt] at (\x,1.13) {$\a$};}
+  \node[above] at (.5,1.17) {$1$};
+  \node[above] at (2.5,1.17) {$3$};
+  \node[above] at (4.5,1.17) {$1$};
+  \node[font=\small\sffamily,text=Slate] at (2.5,.27) {Minimum spanning tree};
+  \draw[Rule] (5.9,-.08)--(5.9,2.25);
+  \begin{scope}[shift={(7.12,.38)},x=1.2cm,y=.49cm]
+   \fill[Teal!10] (0,0) rectangle (1,3);
+   \fill[Ink!8] (1,0) rectangle (3,1);
+   \draw[Slate,->] (-.06,0)--(3.75,0) node[right] {$h$};
+   \draw[Slate,->] (0,-.05)--(0,3.95) node[above] {$\abs{\Ch}-1$};
+   \draw[rod] (0,3)--(1,3);
+   \draw[support] (1,1)--(3,1);
+   \draw[helper] (1,3)--(1,0) (3,1)--(3,0);
+   \foreach \x/\y in {0/3,1/1,3/0}{\fill[Ink] (\x,\y) circle[radius=1.8pt];}
+   \foreach \x/\y in {1/3,3/1}{\draw[Ink,fill=white,line width=.8pt] (\x,\y) circle[radius=1.8pt];}
+   \foreach \x in {1,3}{\node[below] at (\x,0) {$\x$};\node[left] at (0,\x) {$\x$};}
+   \node[Teal] at (.5,1.5) {$3$};
+   \node[Ink] at (2,.5) {$2$};
+  \end{scope}
+\end{tikzpicture}

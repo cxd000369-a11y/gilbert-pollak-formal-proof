@@ -1,0 +1,16 @@
+cwd=/workspace/work/final/lean/runs/all.b9MZarix/clean
+start=2026-12-13T09:11:17Z
+$ lake env lean --trust=0 -DwarningAsError=true -s 131072 --run audit/Replay.lean everything /workspace/work/final/lean/runs/all.b9MZarix/clean-everything.txt 
+inspecting 3603 imported modules
+replaying 34149 declarations, base imports = 0, trustLevel = 0
+allowed axiom propext
+allowed axiom Classical.choice
+allowed axiom Quot.sound
+checked kernel submissions 33130
+GP.gilbert_pollak: 26739 dependencies (inclusive), axioms #[propext, Quot.sound, Classical.choice]
+GP.gilbert_pollak_standard: 27521 dependencies (inclusive), axioms #[propext, Quot.sound, Classical.choice]
+GP.gilbert_pollak_library: 27530 dependencies (inclusive), axioms #[propext, Quot.sound, Classical.choice]
+kernel replay complete
+
+end=2026-12-13T09:12:21Z
+exit_code=0

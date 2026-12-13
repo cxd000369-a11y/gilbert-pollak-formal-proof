@@ -1,0 +1,10 @@
+cwd=/workspace/work/clean/runs/all.nnqPpOTt/clean
+start=2026-12-13T07:36:09Z
+$ ls -la .lake 
+total 8
+drwxr-xr-x 2 agent agent 4096 Dec 13 15:36 .
+drwxr-xr-x 7 agent agent 4096 Dec 13 15:36 ..
+lrwxrwxrwx 1 agent agent   36 Dec 13 15:36 packages -> /workspace/work/clean/.lake/packages
+
+end=2026-12-13T07:36:09Z
+exit_code=0

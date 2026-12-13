@@ -1,48 +1,64 @@
-# Gilbert–Pollak inequality: proof and Lean formalization
+# The Gilbert–Pollak inequality
 
-**Status: publication preparation; external mathematical peer review has not yet been obtained.**
+**A mathematical proof and a Lean 4 formalization of the ordinary planar bound.** This project used extensive AI assistance. Its internal reviews and formal verification are documented below. **External mathematical peer review has not been obtained.**
 
-This repository is being prepared to archive a proof project for the ordinary Gilbert–Pollak inequality in the Euclidean plane.
+[Read the paper](paper/manuscript.pdf) · [Check the independent statement](lean/GP/Problem.lean#L14) · [Follow the proof map](docs/proof-map.md) · [Reproduce the verification](docs/reproduction.md) · [中文入口](docs/README.zh-CN.md)
 
-The target statement is
+For a finite set $X$ of at least two distinct points in the Euclidean plane, let $M(X)$ be the length of a minimum spanning tree on exactly those points. Let $S(X)$ be the infimum of $M(Z)$ as $Z$ ranges over **all finite supersets** of $X$ in the plane. The result is
 
-\[
-S(X) \geq \frac{\sqrt{3}}{2} M(X),
-\]
+$$
+ S(X)\ \geq\ \frac{\sqrt{3}}{2}\,M(X).
+$$
 
-for every finite set \(X\subset\mathbb{R}^2\) with at least two distinct points, where \(M(X)\) is the Euclidean minimum-spanning-tree length and \(S(X)\) is the infimum of the lengths of finite straight-line networks connecting \(X\) (equivalently, the formulation documented in the accompanying Lean project).
+There is no limit on the number of auxiliary points. A [separate equivalence](lean/GP/GeometricInf.lean#L96) allows connected finite families of straight segments, even when a terminal lies in the interior of a segment.
 
-## Verification status
+## How the proof works
 
-The project archive records:
+A minimum spanning tree encodes a hierarchy of bottleneck distances on the original terminals. The proof expresses its length as a sum over thresholds and uses these same thresholds to define potentials for groups of terminal labels. This permits cutting a competitor at a point that is not a terminal.
 
-- a written proof and expanded proof manuscript;
-- project-internal independent AI-assisted paper reviews;
-- a Lean 4.19.0 formalization of the stated inequality;
-- clean-build and kernel-replay logs, with the declared dependencies and axioms.
+If the contact inequality failed, a selected counterexample would have a balanced trivalent tree. Parallel redrawings and two uses of connectivity give at least $2m-3$ tight edges on $m$ support points. A planar count forces a triangle. Affine extension on that triangle then lets the edge and vertex estimates telescope on the original tree, contradicting the supposed violation. The number of original labels remains unrestricted.
 
-These are project-reported verification results, not external peer review. Users should inspect the formal statement, definitions, source, dependency lock, scripts, and raw logs before relying on the result. The repository will be marked as a frozen v1.0 release only after the source package, manuscript, provenance, licensing, and reproducibility materials have been audited and uploaded.
+## Choose a starting point
 
-## Planned contents
+| To examine | Start here |
+| --- | --- |
+| The written argument | [22-page English article](paper/manuscript.pdf), [LaTeX and five figures](paper/README.md), [earlier Chinese draft 178](paper/history/GP-178.pdf) |
+| What the kernel checks | [Mathlib-only proposition](lean/GP/Problem.lean), [main theorem](lean/GP.lean#L28), [standard graph formulation](lean/GP.lean#L58), [proof of the proposition](lean/GP.lean#L70) |
+| Differences between the paper and Lean | [Source links by section](docs/proof-map.md), [formalization guide](docs/formalization-guide.md), [changes](docs/changes.md) |
+| The actual dependencies | Download the offline [English](lean/Guide.en.html) or [Chinese](lean/Guide.html) proof index and open it locally. Both contain the same code and require no JavaScript. |
+| What was rerun | [Verification status](docs/verification-status.md), [raw records and checksums](evidence/README.md), [three kernel passes](evidence/kernel-replay/README.md) |
+| Internal reports and external review | [Review archive](audits/README.md), [review guide](docs/review-guide.md), [report a finding](https://github.com/cxd000369-a11y/gilbert-pollak-formal-proof/issues/new/choose) |
 
-- `paper/`: manuscript source and PDF.
-- `lean/`: complete Lean project and reproducibility instructions.
-- `audits/`: project-internal review reports and scope statements.
-- `docs/`: proof map, Lean-to-paper correspondence, change log.
-- `evidence/`: checksums and raw build / kernel replay records.
+## Reproduce an identified revision
 
-## AI assistance and contributions
+The software edition is **v1.0.0**. For its publication status, exact revision and downloadable files, see the [GitHub release record](https://github.com/cxd000369-a11y/gilbert-pollak-formal-proof/releases/tag/v1.0.0). A local checkout alone does not establish publication. Use the [download guide](docs/release-assets.md) and [release checklist](docs/release-checklist.md) when auditing a snapshot.
 
-This project was developed with substantial assistance from AI systems, including mathematical exploration, proof drafting, formalization, and audit support. The project initiator supplied the research goal, made project decisions, and authorized publication preparation. A detailed contribution statement will accompany the frozen release. No claim is made here that an AI system has an independently recognized academic author status.
+In a clean checkout on Linux, these checks use Python and GNU coreutils. They do not invoke Lean.
 
-## Scope exclusions
+```bash
+sha256sum --check --quiet evidence/SHA256SUMS
+python3 -B scripts/check_tree.py
+python3 -B scripts/check_map.py
+(cd lean && python3 -B tools/recheck.py)
+```
 
-The current release target covers only the ordinary Gilbert–Pollak inequality. The even-terminal strengthening and equality-case classification are separate ongoing research and are not part of this frozen release.
+To perform a **new kernel replay**, install Lean 4.19.0 including Lake 5.0.0. The [manifest](lean/lake-manifest.json) pins mathlib to `c44e0c8ee63ca166450922a373c7409c5d26b00b`. From the repository root, in a fresh checkout, run
 
-## Reproducibility
+```bash
+cd lean
+python3 -B tools/fetch_pins.py
+lake build
+bash replay.sh all
+```
 
-The formalization report identifies Lean 4.19.0 and mathlib commit `c44e0c8ee63ca166450922a373c7409c5d26b00b`. Exact commands and checksums will be published with the complete source archive. Do not infer a successful local reproduction from the summary alone.
+Expect 20 zero exits and `OK all`. Check the actual statement, guards and axiom output in the new run directory. See [the full procedure](docs/reproduction.md) for prerequisites and the additional paper and graph checks.
 
-## Current status
+The proof has 73 modules and 700 named source theorems. The ordinary theorem depends on 26,739 declarations including itself. The replay from an empty environment covers the joint closure of the three final results and, in a separate pass, all 34,149 logical declarations in the project and their dependencies. The three results use `propext`, `Classical.choice` and `Quot.sound`. Replaying with the same kernel does not establish the fidelity of the formal statement to the intended mathematics. That correspondence is an explicit [review question](docs/review-guide.md).
 
-This repository has just been initialized. The proof source, manuscript, formalization archive, audit reports, and evidence files are not yet uploaded. No version tag or DOI has been issued.
+## Scope, credit and rights
+
+This edition covers only the ordinary inequality. Strengthenings, equality classification and new uniqueness questions are outside its scope. The original [research agenda](research-agenda/reusable-methods.md) is a list of possible investigations and supplies no premise to the proof.
+
+The initiator supplied the goal, made project decisions and authorized publication. AI systems participated extensively in exploration, proof derivation, formalization, review and editing. The [contribution statement](docs/contributions.md) explains the roles and the limits of the [citation metadata](CITATION.cff). This project makes no claim of academic priority or community acceptance.
+
+No uniform reuse license has been chosen. Consult the [rights audit](docs/rights.md), [provenance](docs/provenance.md) and [source register](docs/source-register.tsv). The public packages preserve the full ordinary proof and exclude private archival locators and out-of-scope material. No Zenodo DOI is claimed. See [archiving instructions](docs/archiving.md) and [version history](CHANGELOG.md).

@@ -1,0 +1,56 @@
+\section{The final inequality}\label{sec:finish}
+\subsection{One affine extension for every group}
+By Lemma~\ref{lem:triangle}, all three sides of the nondegenerate
+triangle \(K\) are genuine tight edges. For a point \(z\) of \(K\)
+write \(\eta_V(z)\) for its barycentric coordinates at the three
+corners \(V\). They are nonnegative and sum to one. For every
+\(B'\subseteq X\), including groups with unplaced labels, set
+\[
+ p_{B'}(z)=\sum_{V\in\{A,B,C_0\}}\eta_V(z)\,p_{B'}(V).
+\]
+These affine functions agree with the edge interpolations. At any
+one point all groups use the same coefficients, so every relation
+in \eqref{eq:rules} holds throughout \(K\). For distinct \(x,y\in K\)
+the line through them intersects \(K\) in a segment \(PQ\) with
+endpoints on the boundary. By affinity and \eqref{eq:chord},
+\[
+ \frac{\abs{p_{B'}(y)-p_{B'}(x)}}{\abs{y-x}}
+   =\frac{\abs{p_{B'}(Q)-p_{B'}(P)}}{\abs{Q-P}}\le\frac1q .
+\]
+This works also when the entire segment is on the boundary.
+
+\subsection{Summation on the actual tree}
+Choose an internal node \(o\) as root and direct the tree away from
+\(o\). For each node \(y\) let \(B_y\) be the union of the groups of
+its descendant leaves, including its own group if \(y\) is a leaf.
+Then \(B_o=X\). Identify a node with its coordinate when evaluating
+a potential. For each rod \(x\to y\) and each internal node \(x\)
+respectively put
+\begin{align*}
+ \delta_{xy}&=\frac{\abs{y-x}}q
+       -\big(p_{B_y}(y)-p_{B_y}(x)\big)\ge0,\\
+ \Delta_x&=p_{B_x}(x)-\sum_{y:\,x\to y}p_{B_y}(x)\ge0.
+\end{align*}
+The first inequality uses the chord estimate in \(K\). The second
+uses the disjoint union of the child groups. On summing, the potential
+at the start of each rod cancels its term in the parent sum, and
+the potential at each nonroot internal node cancels the negative
+term from its incoming rod. The remaining root term is \(p_X(o)=-H\).
+Thus
+\begin{equation}
+ \boxed{\ \sum_{x\to y}\delta_{xy}+\sum_{x\ {\rm internal}}\Delta_x
+   =\frac Tq-H-\sum_\alpha p_{B_\alpha}(P_\alpha)
+   =\frac Tq-R\ \ge0 .\ }
+ \label{eq:sum}
+\end{equation}
+This contradicts \(D_*>0\), proving \eqref{eq:contact}. The summation
+used all \(n\) labels and all \(k\) leaves.
+
+\begin{proof}[Proof of \eqref{eq:GP}]
+Take the ultrametric of Lemma~\ref{lem:height}, all original
+coordinates and the singleton contacts. For every finite \(Z\supseteq X\)
+a minimum spanning tree on \(Z\) is a competitor with \(R=H\).
+Consequently \(M(Z)\ge qH=qM(X)\). Taking the infimum in
+\eqref{eq:inf} proves the theorem.
+\end{proof}
+\clearpage

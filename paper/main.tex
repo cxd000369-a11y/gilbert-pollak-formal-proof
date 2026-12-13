@@ -1,0 +1,86 @@
+% !TeX program = xelatex
+% From paper/ run python3 build.py or two XeLaTeX passes on main.tex.
+\documentclass[a4paper,11pt]{article}
+\usepackage[left=27mm,right=27mm,top=25mm,bottom=25mm,headheight=25pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec}
+\usepackage[math-style=TeX,bold-style=TeX]{unicode-math}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,ItalicFont=*-italic,BoldFont=*-bold,BoldItalicFont=*-bolditalic,Numbers=Lining]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,ItalicFont=*-italic,BoldFont=*-bold,BoldItalicFont=*-bolditalic,Scale=0.94]
+\setmonofont{Latin Modern Mono}[Scale=0.93]
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{booktabs,tabularx,enumitem,fancyhdr,titlesec,needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage[font=small,labelfont={bf,sf},labelsep=period,margin=0pt]{caption}
+\usepackage{hyperref,bookmark}
+\definecolor{Ink}{HTML}{162D43}
+\definecolor{Teal}{HTML}{00665F}
+\definecolor{Rust}{HTML}{A0431A}
+\definecolor{Slate}{HTML}{415C70}
+\definecolor{Rule}{HTML}{ACC1CB}
+\hypersetup{pdftitle={The Gilbert–Pollak Inequality: A Proof and Formal Verification},
+ pdfsubject={Euclidean Steiner ratio, project manuscript for independent review},
+ pdfkeywords={Gilbert-Pollak, Steiner ratio, minimum spanning tree, ultrametric, Lean 4},
+ pdflang={en},pdfdisplaydoctitle=true,colorlinks=true,urlcolor=Teal,linkcolor=Teal,citecolor=Teal,
+ bookmarksopen=true,bookmarksopenlevel=1,bookmarksnumbered=true}
+\urlstyle{same}
+\titleformat{\section}{\sffamily\bfseries\Large\color{Ink}}{\textcolor{Teal}{\thesection}}{.7em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{Ink}}{\textcolor{Teal}{\thesubsection}}{.7em}{}
+\titlespacing*{\section}{0pt}{2.0ex plus .4ex minus .2ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus .3ex minus .2ex}{.65ex}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.9pt plus .7pt minus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlist{leftmargin=1.75em,topsep=4pt,itemsep=2pt,parsep=1pt}
+\renewcommand{\baselinestretch}{1.052}
+\raggedbottom
+\widowpenalty=9999 \clubpenalty=9999 \displaywidowpenalty=9000
+\newtheoremstyle{gp}{7pt plus 2pt}{5pt plus 1pt}{\normalfont}{}{\sffamily\bfseries\color{Teal}}{.}{.55em}{}
+\theoremstyle{gp}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem*{theorem}{Theorem}
+\newtheorem*{contact}{Contact inequality}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Ch}{\mathcal C_h}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\comp}[1]{\overline{#1}}
+\newcommand{\pp}[1]{\textsf{\bfseries\color{Ink}#1.}\enspace}
+\newcommand{\key}[1]{\textsf{\bfseries\color{Teal}#1}}
+\newcommand{\id}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\footnotesize\color{Teal}#1}}
+\newcommand{\thinrule}{\par\noindent\textcolor{Rule}{\rule{\linewidth}{.5pt}}\par}
+\newcommand{\pglabel}{\sffamily\fontsize{9.1}{12}\selectfont\color{Slate}}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\fancyhead[L]{{\pglabel The Gilbert--Pollak Inequality}}
+\fancyhead[R]{{\pglabel\nouppercase{\leftmark}}}
+\fancyfoot[L]{{\pglabel Project manuscript\quad\textcolor{Rule}{\textbar}\quad 13 December 2026}}
+\fancyfoot[R]{{\pglabel\bfseries\thepage\enspace\textcolor{Rule}{/}\enspace\pageref*{lastpage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Rule}\leaders\hrule height .5pt\hfill}}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrule}{}}
+\tikzset{every picture/.style={line cap=round,line join=round,>=Stealth,draw=Ink,text=Ink,
+    font=\small},vertex/.style={circle,fill=Ink,inner sep=0pt,minimum size=4.8pt},
+    contactpoint/.style={circle,fill=white,draw=Rust,inner sep=0pt,minimum size=5.6pt,line width=1.15pt},
+    support/.style={draw=Ink,line width=1.2pt},rod/.style={draw=Teal,line width=1.55pt},
+    helper/.style={draw=Slate,densely dashed,line width=.55pt},
+    motion/.style={draw=Rust,->,line width=1pt}}
+\begin{document}
+\ifdefined\SourceID\special{pdf:trailerid [<\SourceID><\SourceID>]}\fi
+\input{sections/introduction}
+\input{sections/potentials}
+\input{sections/chords}
+\input{sections/extrema}
+\input{sections/motion}
+\input{sections/plane}
+\input{sections/conclusion}
+\input{sections/formal}
+\input{sections/references}
+\label{lastpage}
+\end{document}

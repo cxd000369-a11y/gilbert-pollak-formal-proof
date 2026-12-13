@@ -1,0 +1,10 @@
+cwd=/workspace/work/clean
+2026-12-13T07:36:53Z
+$ lake env lean --trust=0 -DwarningAsError=true /workspace/gilbert-pollak-formal-proof/lean/tools/PaperStatement.lean
+'PaperAudit.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperAudit.sameCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperAudit.paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP.S_eq_geometric_inf {X : Finset GP135.Plane} (hx : X.Nonempty) : GP.S X = sInf (GP.geometricCandidates X)
+'GP.gilbert_pollak_library' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-13T07:37:08Z
+exit_code=0

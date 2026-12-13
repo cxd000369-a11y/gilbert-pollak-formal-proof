@@ -1,0 +1,6 @@
+cwd=/workspace/work/final/lean
+2026-12-13T09:14:26Z
+$ python3 -B tools/guide.py /workspace/work/final/lean/runs/all.b9MZarix /workspace/work/final/lean/runs/all.b9MZarix/extra.YTtjCUYv/Guide.html
+Guide verified 73 sources 700 theorems 785 anchors 771 distinct targets
+2026-12-13T09:14:27Z
+exit_code=0

@@ -1,0 +1,33 @@
+% Parallel test edges and the affine constraint 4s=1+2t.
+\begin{tikzpicture}[x=.78cm,y=.78cm]
+ \begin{scope}[shift={(0,0)}]
+  \draw[support] (0,0)--(4,0) (1,4)--(3,4);
+  \draw[helper] (1,0)--(1,4) (3,0)--(3,4);
+  \draw[rod,->] (2,4)--(2,0);
+  \foreach \x/\y in {0/0,4/0,1/4,3/4}{\node[vertex] at (\x,\y) {};}
+  \foreach \y in {0,4}{\node[contactpoint] at (2,\y) {};}
+  \node[above=2pt] at (2,4) {$Q(t_0)$};
+  \node[below=2pt] at (2,0) {$P(s_0)$};
+  \node[Teal,left] at (2,2) {$d$};
+  \node[left] at (1,4) {$t=0$};
+  \node[right] at (3,4) {$t=1$};
+  \node[left] at (0,0) {$s=0$};
+  \node[right] at (4,0) {$s=1$};
+ \end{scope}
+ \draw[Rule] (6.05,-.22)--(6.05,4.27);
+ \begin{scope}[shift={(8.3,0)}]
+  \fill[Ink!4] (0,0) rectangle (4,4);
+  \draw[support] (0,0) rectangle (4,4);
+  \draw[rod] (1,0)--(3,4);
+  \draw[helper] (0,2)--(2,2)--(2,0);
+  \node[contactpoint] at (2,2) {};
+  \node[below right] at (2,2) {$(s_0,t_0)$};
+  \node[vertex] at (1,0) {};
+  \node[vertex] at (3,4) {};
+  \node[above] at (3,4) {$(\tfrac34,1)$};
+  \node[below] at (1,0) {$(\tfrac14,0)$};
+  \node[below left] at (0,0) {$0$};
+  \node[right] at (4,0) {$s$};
+  \node[left] at (0,4) {$t$};
+ \end{scope}
+\end{tikzpicture}

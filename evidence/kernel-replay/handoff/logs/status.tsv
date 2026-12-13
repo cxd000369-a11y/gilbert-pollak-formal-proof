@@ -1,0 +1,21 @@
+step	exit	start_utc	end_utc	command
+inputs	0	2026-12-13T07:35:51Z	2026-12-13T07:35:51Z	python3 audit/check_lock.py --inputs 
+index	0	2026-12-13T07:35:51Z	2026-12-13T07:35:51Z	python3 audit/make_checks.py --index /workspace/work/clean/runs/all.nnqPpOTt/index.tsv 
+main-build	0	2026-12-13T07:35:51Z	2026-12-13T07:35:54Z	lake build 
+main-lock	0	2026-12-13T07:35:54Z	2026-12-13T07:35:55Z	python3 audit/check_lock.py 
+main-statement	0	2026-12-13T07:35:55Z	2026-12-13T07:36:02Z	lake env lean --trust=0 -DwarningAsError=true audit/Statement.lean 
+main-guard	0	2026-12-13T07:36:02Z	2026-12-13T07:36:09Z	lake env lean --trust=0 -DwarningAsError=true audit/Guard.lean 
+clean-stage	0	2026-12-13T07:36:09Z	2026-12-13T07:36:09Z	python3 audit/stage.py stage /workspace/work/clean/runs/all.nnqPpOTt/clean 
+clean-before	0	2026-12-13T07:36:09Z	2026-12-13T07:36:09Z	ls -la .lake 
+clean-build	0	2026-12-13T07:36:09Z	2026-12-13T07:38:35Z	lake build 
+clean-lock	0	2026-12-13T07:38:35Z	2026-12-13T07:38:37Z	python3 audit/check_lock.py 
+clean-statement	0	2026-12-13T07:38:37Z	2026-12-13T07:38:46Z	lake env lean --trust=0 -DwarningAsError=true audit/Statement.lean 
+clean-guard	0	2026-12-13T07:38:46Z	2026-12-13T07:38:56Z	lake env lean --trust=0 -DwarningAsError=true audit/Guard.lean 
+clean-compare	0	2026-12-13T07:38:56Z	2026-12-13T07:38:56Z	python3 audit/stage.py compare /workspace/work/clean/runs/all.nnqPpOTt/clean 
+clean-source	0	2026-12-13T07:38:56Z	2026-12-13T07:42:31Z	lake env python3 audit/source_check.py 
+clean-axioms	0	2026-12-13T07:42:31Z	2026-12-13T07:48:09Z	lake env lean --trust=0 -DwarningAsError=true audit/Check.lean 
+clean-project	0	2026-12-13T07:48:09Z	2026-12-13T07:48:30Z	lake env lean --trust=0 -DwarningAsError=true -s 131072 --run audit/Replay.lean project /workspace/work/clean/runs/all.nnqPpOTt/clean-project.txt 
+clean-closure	0	2026-12-13T07:48:30Z	2026-12-13T07:49:45Z	lake env lean --trust=0 -DwarningAsError=true -s 131072 --run audit/Replay.lean closure /workspace/work/clean/runs/all.nnqPpOTt/clean-closure.txt 
+clean-everything	0	2026-12-13T07:49:45Z	2026-12-13T07:51:08Z	lake env lean --trust=0 -DwarningAsError=true -s 131072 --run audit/Replay.lean everything /workspace/work/clean/runs/all.nnqPpOTt/clean-everything.txt 
+clean-deps	0	2026-12-13T07:51:08Z	2026-12-13T07:52:24Z	lake env lean --trust=0 -DwarningAsError=true -s 131072 --run audit/Dependencies.lean /workspace/work/clean/runs/all.nnqPpOTt/tables 
+verify	0	2026-12-13T07:52:24Z	2026-12-13T07:52:27Z	python3 audit/verify.py /workspace/work/clean/runs/all.nnqPpOTt 

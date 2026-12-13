@@ -1,0 +1,5 @@
+export LEAN_NUM_THREADS=3 GP_CHECK_JOBS=3
+unset LEAN_PATH LEAN_SRC_PATH
+bash replay.sh all >/workspace/runs/final-driver.log 2>&1
+code=$?
+echo "$code" >/workspace/runs/final-driver.exit

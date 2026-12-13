@@ -1,0 +1,7 @@
+cwd=/workspace/work/unpacked/GP-Ordinary
+start=2026-12-13T07:40:16Z
+$ python3 audit/make_checks.py --index /workspace/work/unpacked/GP-Ordinary/runs/build.DWvNBwjd/index.tsv 
+Source theorems = 700 private = 26
+
+end=2026-12-13T07:40:16Z
+exit_code=0

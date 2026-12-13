@@ -1,0 +1,2719 @@
+cwd=/workspace/work/final/lean/runs/all.b9MZarix/clean
+start=2026-12-13T09:06:14Z
+$ lake env lean --trust=0 -DwarningAsError=true audit/Check.lean 
+@GP.GTree.reindex : ∀ {ι κ : Type} [inst : DecidableEq ι] [inst_1 : DecidableEq κ] {V : Finset ι} {E : Finset (ι × ι)},
+  GP.GTree V E → ∀ {φ : ι → κ}, Set.InjOn φ ↑V → GP.GTree (Finset.image φ V) (GP.remap φ E)
+'GP.GTree.reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.add_markers : ∀ {ι : Type} {V : Finset ℕ} {E : Finset (ℕ × ℕ)},
+  GP.GTree V E →
+    ∀ (K : Finset ι) (p h : ι → ℕ) (z : ℕ → GP135.Plane),
+      Set.InjOn p ↑K →
+        (∀ i ∈ K, h i ∈ V) →
+          (∀ i ∈ K, p i ∉ V) →
+            (∀ i ∈ K, z (h i) = z (p i)) →
+              ∃ W F, GP.GTree W F ∧ Finset.image p K ⊆ W ∧ GP.total F z = GP.total E z ∧ W = V ∪ Finset.image p K
+'GP.add_markers' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.mark_tree : ∀ {ι L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {s : Finset L}
+  {x : L → GP135.Plane} {Y : Finset GP135.Plane} {E : Finset (GP135.Plane × GP135.Plane)} (f : GP.Fees u),
+  GP.Spaced u s x →
+    GP.GTree Y E →
+      ∀ (K : Finset ι) (B : ι → Finset L) (P : ι → GP.Pin L),
+        K.Nonempty →
+          (∀ i ∈ K, (B i).Nonempty) →
+            (∀ i ∈ K, ∀ j ∈ K, i ≠ j → Disjoint (B i) (B j)) →
+              K.biUnion B = Finset.univ →
+                (∀ i ∈ K, (P i).Valid u s x) →
+                  (∀ i ∈ K, (P i).pt x ∈ Y) →
+                    ∃ r,
+                      r.Valid u ∧
+                        GP.GTree r.V r.E ∧
+                          r.k = K.card ∧
+                            r.s = s ∧ r.x = x ∧ r.R f = f.H + ∑ i ∈ K, (P i).cost f (B i) ∧ r.T = GP.total E id
+'GP.mark_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Valid.retarget : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {r : GP.Trial L}
+  {P : GP.Pin L}, r.Valid u → ∀ (i : ℕ), P.Valid u r.s r.x → (r.retarget i P).Valid u
+'GP.Trial.Valid.retarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Valid.retarget_R : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {r : GP.Trial L}
+  {P : GP.Pin L} {i : ℕ},
+  r.Valid u →
+    ∀ (f : GP.Fees u),
+      i ∈ r.K → P.Valid u r.s r.x → GP135.q * r.R f - GP135.q * (r.retarget i P).R f ≤ dist (P.pt r.x) (r.z i)
+'GP.Trial.Valid.retarget_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.retarget_T : ∀ {L : Type} {i j : ℕ} (r : GP.Trial L),
+  GP.MST.Spanning r.V r.E →
+    GP.MST.Adj r.E i j →
+      (GP.neighbors r.E i).card = 1 →
+        ∀ (P : GP.Pin L),
+          dist (P.pt r.x) (r.z j) + dist (P.pt r.x) (r.z i) = dist (r.z i) (r.z j) →
+            (r.retarget i P).T + dist (P.pt r.x) (r.z i) = r.T
+'GP.Trial.retarget_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Best.avoid_terminal : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L}
+  {r : GP.Trial L} {f : GP.Fees u} {i j : ℕ},
+  r.Best f →
+    GP.MST.Spanning r.V r.E →
+      GP.MST.Adj r.E i j →
+        i ∈ r.K →
+          (GP.neighbors r.E i).card = 1 →
+            ∀ {x : GP135.Plane},
+              dist x (r.z j) + dist x (r.z i) = dist (r.z i) (r.z j) → 0 < dist x (r.z i) → ¬GP.OnGraph u r.s r.x x
+'GP.Trial.Best.avoid_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Best.avoid_open : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {r : GP.Trial L}
+  {f : GP.Fees u},
+  r.Best f →
+    GP.GTree r.V r.E →
+      (∀ i ∈ r.I, 3 ≤ (GP.neighbors r.E i).card) →
+        3 ≤ r.k →
+          (∀ e ∈ r.E, r.z e.1 ≠ r.z e.2) →
+            ∀ e ∈ r.E, ∀ t ∈ Set.Ioo 0 1, ¬GP.OnGraph u r.s r.x ((AffineMap.lineMap (r.z e.1) (r.z e.2)) t)
+'GP.Trial.Best.avoid_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.nonneg : ∀ {L : Type} (u : GP.Ultra L) (i j : L), 0 ≤ u.d i j
+'GP.Ultra.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Pin.vertex_pt : ∀ {L : Type} (i : L) (x : L → GP135.Plane), (GP.Pin.vertex i).pt x = x i
+'GP.Pin.vertex_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Pin.vertex_cost : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} (f : GP.Fees u) (i : L)
+  (B : Finset L), (GP.Pin.vertex i).cost f B = f.p i B
+'GP.Pin.vertex_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Pin.vertex_valid : ∀ {L : Type} {u : GP.Ultra L} {s : Finset L} {x : L → GP135.Plane} {i : L},
+  i ∈ s → (GP.Pin.vertex i).Valid u s x
+'GP.Pin.vertex_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.endsA : ∀ {L : Type} [inst : DecidableEq L] {r : GP.Trial L} {i : ℕ}, i ∈ r.K → (r.P i).a ∈ r.usedEnds
+'GP.Trial.endsA' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.endsB : ∀ {L : Type} [inst : DecidableEq L] {r : GP.Trial L} {i : ℕ}, i ∈ r.K → (r.P i).b ∈ r.usedEnds
+'GP.Trial.endsB' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Valid.used_sub : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {r : GP.Trial L},
+  r.Valid u → r.usedEnds ⊆ r.s
+'GP.Trial.Valid.used_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Valid.le_total : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {f : GP.Fees u}
+  {r : GP.Trial L}, r.Valid u → 0 ≤ r.D f → r.T ≤ GP135.q * f.H
+'GP.Trial.Valid.le_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Valid.node_bound : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {f : GP.Fees u}
+  {r : GP.Trial L}, r.Valid u → 0 ≤ r.D f → ∀ {c i : ℕ}, c ∈ r.V → i ∈ r.V → dist (r.z i) (r.z c) ≤ GP135.q * f.H
+'GP.Trial.Valid.node_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Valid.end_bound : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {f : GP.Fees u}
+  {r : GP.Trial L},
+  r.Valid u → 0 ≤ r.D f → ∀ {c : ℕ}, c ∈ r.V → ∀ {a : L}, a ∈ r.usedEnds → dist (r.x a) (r.z c) ≤ f.radius
+'GP.Trial.Valid.end_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Valid.shifted_box : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {f : GP.Fees u}
+  {r : GP.Trial L}, r.Valid u → 0 ≤ r.D f → ∀ {c : ℕ}, c ∈ r.V → r.shifted c ∈ GP.Scheme.box L f.radius
+'GP.Trial.Valid.shifted_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Valid.record_mark : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {r : GP.Trial L}
+  {n : ℕ} (h : r.Valid u) (hv : r.V ⊆ Finset.range n) (c : ℕ) {i : ℕ},
+  i ∈ r.K → (h.record hv c).B i = r.B i ∧ (h.record hv c).P i = r.P i
+'GP.Trial.Valid.record_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Valid.record_node : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {r : GP.Trial L}
+  {n : ℕ} (h : r.Valid u) (hv : r.V ⊆ Finset.range n) (c : ℕ) {i : ℕ}, i ∈ r.V → (h.record hv c).z i = r.z i - r.z c
+'GP.Trial.Valid.record_node' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Valid.record_end : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {r : GP.Trial L}
+  {n : ℕ} (h : r.Valid u) (hv : r.V ⊆ Finset.range n) (c : ℕ) {a : L},
+  a ∈ r.usedEnds → (h.record hv c).x a = r.x a - r.z c
+'GP.Trial.Valid.record_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Valid.record_valid : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L}
+  {r : GP.Trial L} {n : ℕ} (h : r.Valid u) (hv : r.V ⊆ Finset.range n) (c : ℕ), (h.record hv c).Valid u
+'GP.Trial.Valid.record_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Valid.record_score : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L}
+  {r : GP.Trial L} {n : ℕ} (h : r.Valid u) (hv : r.V ⊆ Finset.range n) (c : ℕ) (f : GP.Fees u),
+  (h.record hv c).score f = r.score f
+'GP.Trial.Valid.record_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Valid.scores_of_small : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L}
+  {f : GP.Fees u} {r : GP.Trial L}, r.Valid u → 0 ≤ r.D f → r.V.card ≤ 2 * r.k → r.score f ∈ GP.scores f r.k f.radius
+'GP.Trial.Valid.scores_of_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.pin_cost_unique : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {s : Finset L}
+  {x : L → GP135.Plane} (f : GP.Fees u),
+  GP.Spaced u s x →
+    ∀ {P Q : GP.Pin L}, P.Valid u s x → Q.Valid u s x → P.pt x = Q.pt x → ∀ (B : Finset L), P.cost f B = Q.cost f B
+'GP.pin_cost_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.graphPot_pin : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {s : Finset L}
+  {x : L → GP135.Plane} (f : GP.Fees u),
+  GP.Spaced u s x → ∀ {P : GP.Pin L}, P.Valid u s x → ∀ (B : Finset L), GP.graphPot f s x B (P.pt x) = P.cost f B
+'GP.graphPot_pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.graphPot_vertex : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {s : Finset L}
+  {x : L → GP135.Plane} (f : GP.Fees u),
+  GP.Spaced u s x → ∀ {i : L}, i ∈ s → ∀ (B : Finset L), GP.graphPot f s x B (x i) = f.p i B
+'GP.graphPot_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.graphPot_chord : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {s : Finset L}
+  {x : L → GP135.Plane} (f : GP.Fees u),
+  GP.Spaced u s x →
+    ∀ {z w : GP135.Plane},
+      GP.OnGraph u s x z →
+        GP.OnGraph u s x w → ∀ (B : Finset L), GP135.q * |GP.graphPot f s x B z - GP.graphPot f s x B w| ≤ dist z w
+'GP.graphPot_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.graphPot_edge : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {s : Finset L}
+  {x : L → GP135.Plane} (f : GP.Fees u),
+  GP.Spaced u s x →
+    ∀ {b : GP135.Tri} {v : Fin 3 → L},
+      (∀ (i : Fin 3), v i ∈ s) →
+        (∀ (i : Fin 3), b i = x (v i)) →
+          (∀ (i j : Fin 3), dist (x (v i)) (x (v j)) = u.d (v i) (v j)) →
+            ∀ (B : Finset L) (i j : Fin 3),
+              i ≠ j →
+                ∀ t ∈ Set.Icc 0 1, GP.graphPot f s x B (GP135.edge b i j t) = GP135.interp (fun k => f.p (v k) B) i j t
+'GP.graphPot_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.triangle_chord : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {s : Finset L}
+  {x : L → GP135.Plane} (f : GP.Fees u),
+  GP.Spaced u s x →
+    ∀ {b : GP135.Tri} {v : Fin 3 → L},
+      (∀ (i : Fin 3), v i ∈ s) →
+        (∀ (i : Fin 3), b i = x (v i)) →
+          (∀ (i j : Fin 3), dist (x (v i)) (x (v j)) = u.d (v i) (v j)) →
+            ∀ (B : Finset L), GP135.BoundaryChord b fun i => f.p (v i) B
+'GP.triangle_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.triangle_contact : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {s : Finset L}
+  {x : L → GP135.Plane} (f : GP.Fees u),
+  GP.Spaced u s x →
+    ∀ {b : GP135.Tri} {v : Fin 3 → L},
+      (∀ (i : Fin 3), v i ∈ s) →
+        (∀ (i : Fin 3), b i = x (v i)) →
+          (∀ (i j : Fin 3), dist (x (v i)) (x (v j)) = u.d (v i) (v j)) →
+            ∀ (T : GP135.Tree L),
+              T.Partition → GP135.Tree.Placed b T → GP135.q * GP135.Tree.R f.H (GP.graphPot f s x) T ≤ T.length
+'GP.triangle_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Pin.Valid.as_vertex : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {s : Finset L}
+  {x : L → GP135.Plane} {P : GP.Pin L},
+  P.Valid u s x → ¬P.Open → ∃ i ∈ s, P.pt x = x i ∧ ∀ (f : GP.Fees u) (B : Finset L), P.cost f B = f.p i B
+'GP.Pin.Valid.as_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.chord : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {s : Finset L}
+  {x : L → GP135.Plane} (f : GP.Fees u),
+  GP.Spaced u s x →
+    ∀ {P Q : GP.Pin L},
+      P.Valid u s x → Q.Valid u s x → ∀ (B : Finset L), GP135.q * |P.cost f B - Q.cost f B| ≤ dist (P.pt x) (Q.pt x)
+'GP.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP.q_sq : GP135.q ^ 2 = 3 / 4
+'GP.q_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.vertex_chord : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {s : Finset L}
+  {x : L → GP135.Plane} (f : GP.Fees u),
+  GP.Spaced u s x →
+    ∀ {i : L},
+      i ∈ s → ∀ {P : GP.Pin L}, P.Valid u s x → ∀ (B : Finset L), GP135.q * |f.p i B - P.cost f B| ≤ dist (x i) (P.pt x)
+'GP.vertex_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.geometric_contact : ∀ {L ι J : Type} [inst : Fintype L] [inst_1 : DecidableEq L] (u : GP.Ultra L) {s : Finset L}
+  {x : L → GP135.Plane},
+  GP.Spaced u s x →
+    ∀ (K : Finset ι) (B : ι → Finset L) (P : ι → GP.Pin L),
+      K.Nonempty →
+        (∀ i ∈ K, (B i).Nonempty) →
+          (∀ i ∈ K, ∀ j ∈ K, i ≠ j → Disjoint (B i) (B j)) →
+            K.biUnion B = Finset.univ →
+              (∀ i ∈ K, (P i).Valid u s x) →
+                ∀ (F : Finset J) (a b : J → GP135.Plane),
+                  IsConnected (GP.rodUnion F a b) →
+                    (∀ i ∈ K, (P i).pt x ∈ GP.rodUnion F a b) →
+                      GP135.q * (u.H + ∑ i ∈ K, (P i).cost u.fees (B i)) ≤ ∑ j ∈ F, dist (a j) (b j)
+'GP.geometric_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Best.piece_bound : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {r : GP.Trial L}
+  {f : GP.Fees u} {P : GP.Pin L} {M V : Finset ℕ} {E : Finset (ℕ × ℕ)} {i : ℕ},
+  r.Best f →
+    GP.Ends V E →
+      GP.Linked V E →
+        M ⊆ r.K →
+          M ⊆ V →
+            i ∈ V →
+              i ∉ M →
+                M.card + 1 < r.k →
+                  P.Valid u r.s r.x → GP135.q * r.payable f P M ≤ GP.total E (Function.update r.z i (P.pt r.x))
+'GP.Trial.Best.piece_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Best.limb_bound : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {r : GP.Trial L}
+  {f : GP.Fees u} {P : GP.Pin L} {i j : ℕ},
+  r.Best f →
+    GP.MST.Spanning r.V r.E →
+      (∀ i ∈ r.I, 3 ≤ (GP.neighbors r.E i).card) →
+        2 ≤ (GP.neighbors r.E i).card →
+          GP.MST.Adj r.E i j →
+            P.Valid u r.s r.x →
+              GP135.q * r.payable f P (GP.Cut.marks r.K r.V r.E i j) ≤
+                GP.total (GP.Cut.limb r.V r.E i j) (Function.update r.z i (P.pt r.x))
+'GP.Trial.Best.limb_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Valid.payable_biUnion : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L}
+  {r : GP.Trial L} {P : GP.Pin L},
+  r.Valid u →
+    ∀ (f : GP.Fees u),
+      P.Valid u r.s r.x →
+        ∀ {S : Finset ℕ} {A : ℕ → Finset ℕ},
+          (∀ i ∈ S, A i ⊆ r.K) → (↑S).PairwiseDisjoint A → r.payable f P (S.biUnion A) ≤ ∑ i ∈ S, r.payable f P (A i)
+'GP.Trial.Valid.payable_biUnion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Best.no_branch_contact : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L}
+  {r : GP.Trial L} {f : GP.Fees u} {i : ℕ},
+  r.Best f →
+    GP.MST.Spanning r.V r.E →
+      (∀ i ∈ r.I, 3 ≤ (GP.neighbors r.E i).card) →
+        i ∈ r.V → 2 ≤ (GP.neighbors r.E i).card → ¬GP.OnGraph u r.s r.x (r.z i)
+'GP.Trial.Best.no_branch_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Best.leaves : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {r : GP.Trial L}
+  {f : GP.Fees u},
+  r.Best f →
+    GP.GTree r.V r.E → (∀ i ∈ r.I, 3 ≤ (GP.neighbors r.E i).card) → 3 ≤ r.k → ∀ i ∈ r.K, (GP.neighbors r.E i).card = 1
+'GP.Trial.Best.leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Best.avoid_inner : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {r : GP.Trial L}
+  {f : GP.Fees u},
+  r.Best f →
+    GP.GTree r.V r.E → (∀ i ∈ r.I, 3 ≤ (GP.neighbors r.E i).card) → 3 ≤ r.k → ∀ i ∈ r.I, ¬GP.OnGraph u r.s r.x (r.z i)
+'GP.Trial.Best.avoid_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Valid.payable_two : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {r : GP.Trial L}
+  {P : GP.Pin L} {M N : Finset ℕ},
+  r.Valid u →
+    ∀ (f : GP.Fees u), P.Valid u r.s r.x → Disjoint M N → M ∪ N = r.K → r.payable f P M + r.payable f P N = r.R f
+'GP.Trial.Valid.payable_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Best.avoid_between : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L}
+  {r : GP.Trial L} {f : GP.Fees u} {i j : ℕ},
+  r.Best f →
+    GP.MST.Spanning r.V r.E →
+      (∀ i ∈ r.I, 3 ≤ (GP.neighbors r.E i).card) →
+        GP.MST.Adj r.E i j →
+          i ∈ r.I →
+            j ∈ r.I →
+              ∀ {x : GP135.Plane}, dist x (r.z j) + dist x (r.z i) = dist (r.z i) (r.z j) → ¬GP.OnGraph u r.s r.x x
+'GP.Trial.Best.avoid_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP.Cut.marks_sub : ∀ (K V : Finset ℕ) (E : Finset (ℕ × ℕ)) (i j : ℕ), GP.Cut.marks K V E i j ⊆ K
+'GP.Cut.marks_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Cut.marks_disjoint : ∀ {V : Finset ℕ} {E : Finset (ℕ × ℕ)} {i j : ℕ},
+  GP.MST.Spanning V E → GP.MST.Adj E i j → ∀ (K : Finset ℕ), Disjoint (GP.Cut.marks K V E i j) (GP.Cut.marks K V E j i)
+'GP.Cut.marks_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Cut.marks_cover : ∀ {V K : Finset ℕ} {E : Finset (ℕ × ℕ)} {i j : ℕ},
+  GP.MST.Spanning V E → GP.MST.Adj E i j → K ⊆ V → GP.Cut.marks K V E i j ∪ GP.Cut.marks K V E j i = K
+'GP.Cut.marks_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Cut.marks_card : ∀ {V K : Finset ℕ} {E : Finset (ℕ × ℕ)} {i j : ℕ},
+  GP.MST.Spanning V E →
+    GP.MST.Adj E i j → K ⊆ V → (GP.Cut.marks K V E i j).card + (GP.Cut.marks K V E j i).card = K.card
+'GP.Cut.marks_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Cut.fan_sides : ∀ {V : Finset ℕ} {E : Finset (ℕ × ℕ)} {i : ℕ},
+  GP.MST.Spanning V E → i ∈ V → (GP.neighbors E i).biUnion (GP.Cut.side V E i) = V.erase i
+'GP.Cut.fan_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Cut.fan_limbs : ∀ {V : Finset ℕ} {E : Finset (ℕ × ℕ)} {i : ℕ},
+  GP.MST.Spanning V E → i ∈ V → (GP.neighbors E i).biUnion (GP.Cut.limb V E i) = E
+'GP.Cut.fan_limbs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Cut.fan_marks : ∀ {V K : Finset ℕ} {E : Finset (ℕ × ℕ)} {i : ℕ},
+  GP.MST.Spanning V E → i ∈ V → K ⊆ V → (GP.neighbors E i).biUnion (GP.Cut.marks K V E i) = K.erase i
+'GP.Cut.fan_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Cut.disjoint_limbs : ∀ {V : Finset ℕ} {E : Finset (ℕ × ℕ)},
+  GP.MST.Spanning V E → ∀ (i : ℕ) {S : Finset ℕ}, S ⊆ GP.neighbors E i → (↑S).PairwiseDisjoint (GP.Cut.limb V E i)
+'GP.Cut.disjoint_limbs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Cut.disjoint_marks : ∀ {V : Finset ℕ} {E : Finset (ℕ × ℕ)},
+  GP.MST.Spanning V E →
+    ∀ (i : ℕ) (K : Finset ℕ) {S : Finset ℕ}, S ⊆ GP.neighbors E i → (↑S).PairwiseDisjoint (GP.Cut.marks K V E i)
+'GP.Cut.disjoint_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Cut.fan_total : ∀ {V : Finset ℕ} {E : Finset (ℕ × ℕ)} {i : ℕ},
+  GP.MST.Spanning V E →
+    i ∈ V → ∀ (z : ℕ → GP135.Plane), ∑ j ∈ GP.neighbors E i, GP.total (GP.Cut.limb V E i j) z = GP.total E z
+'GP.Cut.fan_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Cut.fan_sum : ∀ {V K : Finset ℕ} {E : Finset (ℕ × ℕ)} {i : ℕ},
+  GP.MST.Spanning V E →
+    i ∈ V → K ⊆ V → ∀ (g : ℕ → ℝ), ∑ j ∈ GP.neighbors E i, ∑ k ∈ GP.Cut.marks K V E i j, g k = ∑ k ∈ K.erase i, g k
+'GP.Cut.fan_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Cut.child_marks : ∀ {V K : Finset ℕ} {E : Finset (ℕ × ℕ)} {i j : ℕ},
+  GP.MST.Spanning V E →
+    GP.MST.Adj E i j →
+      K ⊆ V → ((GP.neighbors E j).erase i).biUnion (GP.Cut.marks K V E j) = (GP.Cut.marks K V E i j).erase j
+'GP.Cut.child_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Cut.child_limbs : ∀ {V : Finset ℕ} {E : Finset (ℕ × ℕ)} {i j : ℕ},
+  GP.MST.Spanning V E →
+    GP.MST.Adj E i j →
+      ((GP.neighbors E j).erase i).biUnion (GP.Cut.limb V E j) = (GP.Cut.limb V E i j).erase (GP.Cut.rod E i j)
+'GP.Cut.child_limbs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Cut.marks_nonempty : ∀ {V K : Finset ℕ} {E : Finset (ℕ × ℕ)} {i j : ℕ},
+  GP.MST.Spanning V E →
+    (∀ a ∈ V \ K, 3 ≤ (GP.neighbors E a).card) → GP.MST.Adj E i j → (GP.Cut.marks K V E i j).Nonempty
+'GP.Cut.marks_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Cut.marks_two : ∀ {V K : Finset ℕ} {E : Finset (ℕ × ℕ)} {i j : ℕ},
+  GP.MST.Spanning V E →
+    (∀ a ∈ V \ K, 3 ≤ (GP.neighbors E a).card) →
+      GP.MST.Adj E i j → 2 ≤ (GP.neighbors E j).card → 2 ≤ (GP.Cut.marks K V E i j).card
+'GP.Cut.marks_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Valid.group_disjoint : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L}
+  {r : GP.Trial L} {M N : Finset ℕ},
+  r.Valid u → M ⊆ r.K → N ⊆ r.K → Disjoint M N → Disjoint (M.biUnion r.B) (N.biUnion r.B)
+'GP.Trial.Valid.group_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Valid.complement : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {r : GP.Trial L}
+  {M : Finset ℕ}, r.Valid u → M ⊆ r.K → (r.K \ M).biUnion r.B = Finset.univ \ M.biUnion r.B
+'GP.Trial.Valid.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Valid.missing : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {r : GP.Trial L}
+  {M : Finset ℕ}, r.Valid u → M ⊆ r.K → M.card < r.k → (Finset.univ \ M.biUnion r.B).Nonempty
+'GP.Trial.Valid.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Valid.piece : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {r : GP.Trial L}
+  {P : GP.Pin L} {M V : Finset ℕ} {E : Finset (ℕ × ℕ)} {i : ℕ},
+  r.Valid u →
+    GP.Ends V E →
+      GP.Linked V E → M ⊆ r.K → M ⊆ V → i ∈ V → i ∉ M → M.card < r.k → P.Valid u r.s r.x → (r.piece V E M i P).Valid u
+'GP.Trial.Valid.piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.piece_k : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {M : Finset ℕ} {i : ℕ} (r : GP.Trial L)
+  (V : Finset ℕ) (E : Finset (ℕ × ℕ)) (P : GP.Pin L), i ∉ M → (r.piece V E M i P).k = M.card + 1
+'GP.Trial.piece_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.piece_R : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {P : GP.Pin L}
+  {M : Finset ℕ} {i : ℕ} (r : GP.Trial L) (f : GP.Fees u) (V : Finset ℕ) (E : Finset (ℕ × ℕ)),
+  P.Valid u r.s r.x → i ∉ M → (r.piece V E M i P).R f = r.payable f P M
+'GP.Trial.piece_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Valid.merge_le : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {r : GP.Trial L}
+  {P : GP.Pin L} {M : Finset ℕ},
+  r.Valid u →
+    ∀ (f : GP.Fees u), P.Valid u r.s r.x → M ⊆ r.K → (∀ a ∈ r.K \ M, r.z a = P.pt r.x) → r.R f ≤ r.payable f P M
+'GP.Trial.Valid.merge_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Best.marks_inj : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {r : GP.Trial L}
+  {f : GP.Fees u}, r.Best f → Set.InjOn r.z ↑r.K
+'GP.Trial.Best.marks_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP.Cut.rod_cases : ∀ (E : Finset (ℕ × ℕ)) (i j : ℕ), GP.Cut.rod E i j = (i, j) ∨ GP.Cut.rod E i j = (j, i)
+'GP.Cut.rod_cases' depends on axioms: [propext, Quot.sound]
+@GP.Cut.rod_mem : ∀ {E : Finset (ℕ × ℕ)} {i j : ℕ}, GP.MST.Adj E i j → GP.Cut.rod E i j ∈ E
+'GP.Cut.rod_mem' depends on axioms: [propext, Quot.sound]
+@GP.Cut.rod_swap : ∀ {V : Finset ℕ} {E : Finset (ℕ × ℕ)} {i j : ℕ},
+  GP.MST.Spanning V E → GP.MST.Adj E i j → GP.Cut.rod E j i = GP.Cut.rod E i j
+'GP.Cut.rod_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Cut.adj_ne : ∀ {V : Finset ℕ} {E : Finset (ℕ × ℕ)} {i j : ℕ}, GP.MST.Spanning V E → GP.MST.Adj E i j → i ≠ j
+'GP.Cut.adj_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Cut.sep : ∀ {V : Finset ℕ} {E : Finset (ℕ × ℕ)} {i j : ℕ},
+  GP.MST.Spanning V E → GP.MST.Adj E i j → ¬GP.MST.Reach (E.erase (GP.Cut.rod E i j)) i j
+'GP.Cut.sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Cut.mem_side : ∀ {V : Finset ℕ} {E : Finset (ℕ × ℕ)} {i j k : ℕ},
+  k ∈ GP.Cut.side V E i j ↔ k ∈ V ∧ GP.MST.Reach (E.erase (GP.Cut.rod E i j)) j k
+'GP.Cut.mem_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP.Cut.side_subset : ∀ (V : Finset ℕ) (E : Finset (ℕ × ℕ)) (i j : ℕ), GP.Cut.side V E i j ⊆ V
+'GP.Cut.side_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Cut.side_self : ∀ {V : Finset ℕ} {E : Finset (ℕ × ℕ)} {i j : ℕ},
+  GP.MST.Spanning V E → GP.MST.Adj E i j → j ∈ GP.Cut.side V E i j
+'GP.Cut.side_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Cut.side_excl : ∀ {V : Finset ℕ} {E : Finset (ℕ × ℕ)} {i j : ℕ},
+  GP.MST.Spanning V E → GP.MST.Adj E i j → i ∉ GP.Cut.side V E i j
+'GP.Cut.side_excl' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Cut.side_other : ∀ {V : Finset ℕ} {E : Finset (ℕ × ℕ)},
+  GP.MST.Spanning V E →
+    ∀ {i j : ℕ} {e : ℕ × ℕ}, e ∈ E → e ≠ GP.Cut.rod E i j → (e.1 ∈ GP.Cut.side V E i j ↔ e.2 ∈ GP.Cut.side V E i j)
+'GP.Cut.side_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Cut.side_step : ∀ {V : Finset ℕ} {E : Finset (ℕ × ℕ)} {i j a b : ℕ},
+  GP.MST.Spanning V E →
+    GP.MST.Adj E i j → GP.MST.Adj E a b → a ∈ GP.Cut.side V E i j → b ∈ GP.Cut.side V E i j ∨ a = j ∧ b = i
+'GP.Cut.side_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Cut.side_disjoint : ∀ {V : Finset ℕ} {E : Finset (ℕ × ℕ)} {i j : ℕ},
+  GP.MST.Spanning V E → GP.MST.Adj E i j → Disjoint (GP.Cut.side V E i j) (GP.Cut.side V E j i)
+'GP.Cut.side_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Cut.side_cover : ∀ {V : Finset ℕ} {E : Finset (ℕ × ℕ)} {i j : ℕ},
+  GP.MST.Spanning V E → GP.MST.Adj E i j → GP.Cut.side V E i j ∪ GP.Cut.side V E j i = V
+'GP.Cut.side_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Cut.mem_side_opp : ∀ {V : Finset ℕ} {E : Finset (ℕ × ℕ)} {i j k : ℕ},
+  GP.MST.Spanning V E → GP.MST.Adj E i j → k ∈ V → (k ∈ GP.Cut.side V E i j ↔ k ∉ GP.Cut.side V E j i)
+'GP.Cut.mem_side_opp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Cut.sibling_disjoint : ∀ {V : Finset ℕ} {E : Finset (ℕ × ℕ)} {i j k : ℕ},
+  GP.MST.Spanning V E →
+    GP.MST.Adj E i j → GP.MST.Adj E i k → j ≠ k → Disjoint (GP.Cut.side V E i j) (GP.Cut.side V E i k)
+'GP.Cut.sibling_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Cut.side_strict : ∀ {V : Finset ℕ} {E : Finset (ℕ × ℕ)} {i j k : ℕ},
+  GP.MST.Spanning V E → GP.MST.Adj E i j → GP.MST.Adj E j k → k ≠ i → GP.Cut.side V E j k ⊂ GP.Cut.side V E i j
+'GP.Cut.side_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Cut.neighbor_of_side : ∀ {V : Finset ℕ} {E : Finset (ℕ × ℕ)} {i j k : ℕ},
+  GP.MST.Spanning V E → GP.MST.Adj E i j → GP.MST.Adj E i k → k ∈ GP.Cut.side V E i j → k = j
+'GP.Cut.neighbor_of_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Cut.side_exists : ∀ {V : Finset ℕ} {E : Finset (ℕ × ℕ)} {i k : ℕ},
+  GP.MST.Spanning V E → i ∈ V → k ∈ V → k ≠ i → ∃ j, GP.MST.Adj E i j ∧ k ∈ GP.Cut.side V E i j
+'GP.Cut.side_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Cut.mem_limb : ∀ {V : Finset ℕ} {E : Finset (ℕ × ℕ)} {i j : ℕ} {e : ℕ × ℕ},
+  e ∈ GP.Cut.limb V E i j ↔ e ∈ E ∧ (e.1 ∈ GP.Cut.side V E i j ∨ e.2 ∈ GP.Cut.side V E i j)
+'GP.Cut.mem_limb' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP.Cut.limb_subset : ∀ (V : Finset ℕ) (E : Finset (ℕ × ℕ)) (i j : ℕ), GP.Cut.limb V E i j ⊆ E
+'GP.Cut.limb_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Cut.rod_limb : ∀ {V : Finset ℕ} {E : Finset (ℕ × ℕ)} {i j : ℕ},
+  GP.MST.Spanning V E → GP.MST.Adj E i j → GP.Cut.rod E i j ∈ GP.Cut.limb V E i j
+'GP.Cut.rod_limb' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Cut.limb_ends_aux : ∀ {V : Finset ℕ} {E : Finset (ℕ × ℕ)} {i j a b : ℕ},
+  GP.MST.Spanning V E →
+    GP.MST.Adj E i j →
+      GP.MST.Adj E a b → a ∈ GP.Cut.side V E i j ∨ b ∈ GP.Cut.side V E i j → a ∈ insert i (GP.Cut.side V E i j)
+'GP.Cut.limb_ends_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Cut.limb_ends : ∀ {V : Finset ℕ} {E : Finset (ℕ × ℕ)} {i j : ℕ},
+  GP.MST.Spanning V E → GP.MST.Adj E i j → GP.Ends (insert i (GP.Cut.side V E i j)) (GP.Cut.limb V E i j)
+'GP.Cut.limb_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Cut.limb_link : ∀ {V : Finset ℕ} {E : Finset (ℕ × ℕ)} {i j : ℕ},
+  GP.MST.Spanning V E → GP.MST.Adj E i j → GP.Linked (insert i (GP.Cut.side V E i j)) (GP.Cut.limb V E i j)
+'GP.Cut.limb_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Cut.limb_disjoint : ∀ {V : Finset ℕ} {E : Finset (ℕ × ℕ)} {i j k : ℕ},
+  GP.MST.Spanning V E →
+    GP.MST.Adj E i j → GP.MST.Adj E i k → j ≠ k → Disjoint (GP.Cut.limb V E i j) (GP.Cut.limb V E i k)
+'GP.Cut.limb_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Cut.limb_exists : ∀ {V : Finset ℕ} {E : Finset (ℕ × ℕ)} {i : ℕ},
+  GP.MST.Spanning V E → i ∈ V → ∀ {e : ℕ × ℕ}, e ∈ E → ∃ j, GP.MST.Adj E i j ∧ e ∈ GP.Cut.limb V E i j
+'GP.Cut.limb_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Cut.mem_strip : ∀ {V : Finset ℕ} {E : Finset (ℕ × ℕ)} {i j : ℕ},
+  GP.MST.Spanning V E →
+    GP.MST.Adj E i j →
+      ∀ {e : ℕ × ℕ},
+        e ∈ (GP.Cut.limb V E i j).erase (GP.Cut.rod E i j) ↔
+          e ∈ E ∧ e.1 ∈ GP.Cut.side V E i j ∧ e.2 ∈ GP.Cut.side V E i j
+'GP.Cut.mem_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Cut.limb_union_strip : ∀ {V : Finset ℕ} {E : Finset (ℕ × ℕ)} {i j : ℕ},
+  GP.MST.Spanning V E → GP.MST.Adj E i j → GP.Cut.limb V E i j ∪ (GP.Cut.limb V E j i).erase (GP.Cut.rod E j i) = E
+'GP.Cut.limb_union_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Cut.limb_disjoint_strip : ∀ {V : Finset ℕ} {E : Finset (ℕ × ℕ)} {i j : ℕ},
+  GP.MST.Spanning V E →
+    GP.MST.Adj E i j → Disjoint (GP.Cut.limb V E i j) ((GP.Cut.limb V E j i).erase (GP.Cut.rod E j i))
+'GP.Cut.limb_disjoint_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP.Cut.rod_dist : ∀ (E : Finset (ℕ × ℕ)) (z : ℕ → GP135.Plane) (i j : ℕ),
+  dist (z (GP.Cut.rod E i j).1) (z (GP.Cut.rod E i j).2) = dist (z i) (z j)
+'GP.Cut.rod_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Cut.limb_total : ∀ {V : Finset ℕ} {E : Finset (ℕ × ℕ)} {i j : ℕ},
+  GP.MST.Spanning V E →
+    GP.MST.Adj E i j →
+      ∀ (z : ℕ → GP135.Plane),
+        GP.total (GP.Cut.limb V E i j) z =
+          dist (z i) (z j) + GP.total ((GP.Cut.limb V E i j).erase (GP.Cut.rod E i j)) z
+'GP.Cut.limb_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Cut.limb_total_update : ∀ {V : Finset ℕ} {E : Finset (ℕ × ℕ)} {i j : ℕ},
+  GP.MST.Spanning V E →
+    GP.MST.Adj E i j →
+      ∀ (z : ℕ → GP135.Plane) (x : GP135.Plane),
+        GP.total (GP.Cut.limb V E i j) (Function.update z i x) =
+          dist x (z j) + GP.total ((GP.Cut.limb V E i j).erase (GP.Cut.rod E i j)) z
+'GP.Cut.limb_total_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Cut.split_total : ∀ {V : Finset ℕ} {E : Finset (ℕ × ℕ)} {i j : ℕ},
+  GP.MST.Spanning V E →
+    GP.MST.Adj E i j →
+      ∀ (z : ℕ → GP135.Plane) {x : GP135.Plane},
+        dist x (z j) + dist x (z i) = dist (z i) (z j) →
+          GP.total (GP.Cut.limb V E i j) (Function.update z i x) +
+              GP.total (GP.Cut.limb V E j i) (Function.update z j x) =
+            GP.total E z
+'GP.Cut.split_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Valid.join : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {r : GP.Trial L}
+  {b : GP135.Tri} {i : ℕ},
+  r.Valid u →
+    GP.MST.Spanning r.V r.E →
+      GP135.Inside b (r.z i) →
+        ∀ {S : Finset ℕ},
+          S ⊆ GP.neighbors r.E i →
+            S.Nonempty →
+              (∀ j ∈ S,
+                  r.Encoded b j (GP.Cut.marks r.K r.V r.E i j) ((GP.Cut.limb r.V r.E i j).erase (GP.Cut.rod r.E i j))) →
+                r.Encoded b i (S.biUnion (GP.Cut.marks r.K r.V r.E i)) (S.biUnion (GP.Cut.limb r.V r.E i))
+'GP.Trial.Valid.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Valid.as_subtree : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {r : GP.Trial L}
+  {b : GP135.Tri} {i j : ℕ},
+  r.Valid u →
+    r.Full →
+      GP.MST.Spanning r.V r.E →
+        (∀ i ∈ r.I, GP135.Inside b (r.z i)) →
+          (∀ i ∈ r.K, GP135.OnSide b (r.z i)) →
+            GP.MST.Adj r.E i j →
+              r.Encoded b j (GP.Cut.marks r.K r.V r.E i j) ((GP.Cut.limb r.V r.E i j).erase (GP.Cut.rod r.E i j))
+'GP.Trial.Valid.as_subtree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Valid.as_tree : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {r : GP.Trial L},
+  r.Valid u →
+    r.Full →
+      GP.GTree r.V r.E →
+        ∀ {b : GP135.Tri},
+          (∀ i ∈ r.I, GP135.Inside b (r.z i)) →
+            (∀ i ∈ r.K, GP135.OnSide b (r.z i)) →
+              ∃ t,
+                t.Partition ∧
+                  GP135.Tree.Placed b t ∧
+                    t.length = r.T ∧ ∀ (g : GP135.Pot L), GP135.Tree.leafSum g t = ∑ i ∈ r.K, g (r.B i) (r.z i)
+'GP.Trial.Valid.as_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.outside_off : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane},
+  GP.Drawing s E x → ∀ {z : GP135.Plane}, z ∈ GP.StrictOutside s x → ¬GP.OnDrawing s E x z
+'GP.Wind.outside_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.far_abscissa : ∀ {L : Type} (s : Finset L) (x : L → GP135.Plane) (c : ℝ) (f : GP135.Plane →ₗ[ℝ] ℝ)
+  (z : GP135.Plane), ∃ p k, f z ≤ f p ∧ ∀ i ∈ s, GP.Wind.cut c (x i) p = k
+'GP.Wind.far_abscissa' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.Chart.outer_tag : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane}
+  (D : GP.Wind.Chart s E x) {z : GP135.Plane}, z ∈ GP.StrictOutside s x \ D.K → z ∈ D.carrier (GP.Wind.outer s E)
+'GP.Wind.Chart.outer_tag' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Drawing.face_bound : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane} {C : Set GP135.Plane},
+  GP.Drawing s E x →
+    3 ≤ s.card →
+      GP.NoIsolates s E →
+        IsConnected C → (∀ z ∈ C, ¬GP.OnDrawing s E x z) → GP.SeesAll s E x C → E.card + 3 ≤ 2 * s.card
+'GP.Drawing.face_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Drawing.two_face_bound : ∀ {L : Type} {s w : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane}
+  {C K : Set GP135.Plane},
+  GP.Drawing s E x →
+    3 ≤ s.card →
+      GP.NoIsolates s E →
+        IsConnected C →
+          (∀ z ∈ C, ¬GP.OnDrawing s E x z) →
+            GP.SeesAll s E x C →
+              C ⊆ K →
+                (∀ (z : GP135.Plane), ¬GP.OnDrawing s E x z → ∀ᶠ (z' : GP135.Plane) in nhds z, z' ∈ K ↔ z ∈ K) →
+                  w ⊆ s → (∀ i ∈ w, x i ∈ closure (GP.StrictOutside s x \ K)) → E.card + w.card ≤ 2 * s.card
+'GP.Drawing.two_face_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Drawing.exterior_bound : ∀ {L : Type} {s w : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane}
+  {C K : Set GP135.Plane},
+  GP.Drawing s E x →
+    3 ≤ s.card →
+      GP.NoIsolates s E →
+        IsConnected C →
+          (∀ z ∈ C, ¬GP.OnDrawing s E x z) →
+            GP.SeesAll s E x C →
+              C ⊆ K →
+                (∀ (z : GP135.Plane), ¬GP.OnDrawing s E x z → ∀ᶠ (z' : GP135.Plane) in nhds z, z' ∈ K ↔ z ∈ K) →
+                  w ⊆ s → (∀ i ∈ w, x i ∈ closure (GP.StrictOutside s x \ K)) → 2 * s.card ≤ E.card + 3 → w.card ≤ 3
+'GP.Drawing.exterior_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.two_ends : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane},
+  GP.Drawing s E x → ∀ {e d : { x // x ∈ E }}, GP.Wind.Touch (↑e).1 d → GP.Wind.Touch (↑e).2 d → d = e
+'GP.Wind.two_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.Chart.significant_iff : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane}
+  (D : GP.Wind.Chart s E x) {A : GP.Wind.Tag s E}, A ∈ D.significant ↔ 3 ≤ D.degree A
+'GP.Wind.Chart.significant_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.Chart.total_degree : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane}
+  (D : GP.Wind.Chart s E x) (T : Finset (GP.Wind.Tag s E)), ∑ A ∈ T, D.degree A ≤ 2 * E.card
+'GP.Wind.Chart.total_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.Chart.incidence : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane}
+  (D : GP.Wind.Chart s E x) (p : { x // x ∈ E } × Bool) (A : GP.Wind.Tag s E),
+  (∑ i ∈ s, if D.Hit A i p then 1 else 0) = if D.side p = A then 2 else 0
+'GP.Wind.Chart.incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.Chart.incidence_count : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane}
+  (D : GP.Wind.Chart s E x) (A : GP.Wind.Tag s E), ∑ i ∈ s, D.localDegree A i = 2 * D.degree A
+'GP.Wind.Chart.incidence_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.Chart.degree_of_closure : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane}
+  (D : GP.Wind.Chart s E x),
+  GP.NoIsolates s E →
+    ∀ {w : Finset L}, w ⊆ s → ∀ {A : GP.Wind.Tag s E}, (∀ i ∈ w, x i ∈ closure (D.carrier A)) → w.card ≤ D.degree A
+'GP.Wind.Chart.degree_of_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.Chart.other_side : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane}
+  (D : GP.Wind.Chart s E x) (e : { x // x ∈ E }) (b : Bool),
+  D.side (e, true) ≠ D.side (e, false) → ∀ {i : L}, i ∈ s → GP.Wind.Touch i e → ∃ p, p.1 ≠ e ∧ D.Hit (D.side (e, b)) i p
+'GP.Wind.Chart.other_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.Chart.active_significant : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane}
+  (D : GP.Wind.Chart s E x) (e : { x // x ∈ E }) (b : Bool),
+  D.side (e, true) ≠ D.side (e, false) → D.side (e, b) ∈ D.significant
+'GP.Wind.Chart.active_significant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.segment_constant : ∀ {A : Type} (g : GP135.Plane → A) (p q : GP135.Plane),
+  (∀ t ∈ Set.Icc 0 1, ∀ᶠ (z : GP135.Plane) in nhds ((AffineMap.lineMap p q) t), g z = g ((AffineMap.lineMap p q) t)) →
+    g p = g q
+'GP.Wind.segment_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP.Wind.near_segment : ∀ (a b z : GP135.Plane),
+  ∀ᶠ (w : GP135.Plane) in nhds z, GP.Wind.Joins a b w → GP.Wind.Joins a b z
+'GP.Wind.near_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.near_drawing : ∀ {L : Type} (s : Finset L) (E : Finset (L × L)) (x : L → GP135.Plane) (z : GP135.Plane),
+  ∀ᶠ (w : GP135.Plane) in nhds z,
+    (∀ i ∈ s, x i = w → x i = z) ∧ ∀ e ∈ E, GP.Wind.Joins (x e.1) (x e.2) w → GP.Wind.Joins (x e.1) (x e.2) z
+'GP.Wind.near_drawing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.Chart.hgt_zero : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane}
+  (D : GP.Wind.Chart s E x) (e : { x // x ∈ E }) (t : ℝ), D.hgt e (GP.Wind.Chart.point x e t) = 0
+'GP.Wind.Chart.hgt_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.Chart.near_interior : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane}
+  (D : GP.Wind.Chart s E x) (e : { x // x ∈ E }) {t : ℝ},
+  t ∈ Set.Ioo 0 1 → ∀ᶠ (w : GP135.Plane) in nhds (GP.Wind.Chart.point x e t), GP.OnDrawing s E x w ↔ D.hgt e w = 0
+'GP.Wind.Chart.near_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.Chart.adjacent_exists : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane}
+  (D : GP.Wind.Chart s E x) (e : { x // x ∈ E }) {t : ℝ},
+  t ∈ Set.Ioo 0 1 → ∃ A B, D.Adjacent e (GP.Wind.Chart.point x e t) A B
+'GP.Wind.Chart.adjacent_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.Chart.adjacent_unique : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane}
+  (D : GP.Wind.Chart s E x) {e : { x // x ∈ E }} {t : ℝ} {A B A' B' : GP.Wind.Tag s E},
+  D.Adjacent e (GP.Wind.Chart.point x e t) A B → D.Adjacent e (GP.Wind.Chart.point x e t) A' B' → A = A' ∧ B = B'
+'GP.Wind.Chart.adjacent_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.Chart.adjacent_all : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane}
+  (D : GP.Wind.Chart s E x) (e : { x // x ∈ E }), ∃ A B, ∀ t ∈ Set.Ioo 0 1, D.Adjacent e (GP.Wind.Chart.point x e t) A B
+'GP.Wind.Chart.adjacent_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.Chart.adjacent : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane}
+  (D : GP.Wind.Chart s E x) (e : { x // x ∈ E }) {t : ℝ},
+  t ∈ Set.Ioo 0 1 → D.Adjacent e (GP.Wind.Chart.point x e t) (D.upper e) (D.lower e)
+'GP.Wind.Chart.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.Chart.side_true : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane}
+  (D : GP.Wind.Chart s E x) (e : { x // x ∈ E }), D.side (e, true) = D.upper e
+'GP.Wind.Chart.side_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.Chart.side_false : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane}
+  (D : GP.Wind.Chart s E x) (e : { x // x ∈ E }), D.side (e, false) = D.lower e
+'GP.Wind.Chart.side_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.Chart.jump_zero : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane}
+  (D : GP.Wind.Chart s E x) (e : { x // x ∈ E }) (f : GP.Wind.Flow s E),
+  (D.side (e, true)).1 f = (D.side (e, false)).1 f → ↑f e = 0
+'GP.Wind.Chart.jump_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.Chart.near_sides : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane}
+  (D : GP.Wind.Chart s E x) (e : { x // x ∈ E }) {t : ℝ},
+  t ∈ Set.Ioo 0 1 →
+    ∀ᶠ (w : GP135.Plane) in nhds (GP.Wind.Chart.point x e t),
+      ¬GP.OnDrawing s E x w → D.tag w = D.upper e ∨ D.tag w = D.lower e
+'GP.Wind.Chart.near_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.Chart.side_of_closure : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane}
+  (D : GP.Wind.Chart s E x) (e : { x // x ∈ E }) {t : ℝ},
+  t ∈ Set.Ioo 0 1 → ∀ {A : GP.Wind.Tag s E}, GP.Wind.Chart.point x e t ∈ closure (D.carrier A) → ∃ b, D.side (e, b) = A
+'GP.Wind.Chart.side_of_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.Chart.closure_side_open : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane}
+  (D : GP.Wind.Chart s E x) (e : { x // x ∈ E }) (b : Bool) {t : ℝ},
+  t ∈ Set.Ioo 0 1 → GP.Wind.Chart.point x e t ∈ closure (D.carrier (D.side (e, b)))
+'GP.Wind.Chart.closure_side_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.Chart.closure_side : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane}
+  (D : GP.Wind.Chart s E x) (e : { x // x ∈ E }) (b : Bool) {t : ℝ},
+  t ∈ Set.Icc 0 1 → GP.Wind.Chart.point x e t ∈ closure (D.carrier (D.side (e, b)))
+'GP.Wind.Chart.closure_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.Chart.carrier_end : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane}
+  (D : GP.Wind.Chart s E x) (e : { x // x ∈ E }) (b : Bool) {i : L},
+  (↑e).1 = i ∨ (↑e).2 = i → x i ∈ closure (D.carrier (D.side (e, b)))
+'GP.Wind.Chart.carrier_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.Chart.common_face : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane}
+  (D : GP.Wind.Chart s E x) {C : Set GP135.Plane},
+  IsConnected C →
+    (∀ z ∈ C, ¬GP.OnDrawing s E x z) → GP.SeesAll s E x C → ∃ A, C ⊆ D.carrier A ∧ ∀ i ∈ s, x i ∈ closure (D.carrier A)
+'GP.Wind.Chart.common_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.Chart.sample_tag : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane}
+  (D : GP.Wind.Chart s E x) {A : GP.Wind.Tag s E}, A ∈ D.significant → D.tag (D.sample A) = A
+'GP.Wind.Chart.sample_tag' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.Chart.measurements_injective : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane}
+  (D : GP.Wind.Chart s E x) {i : L} {A : GP.Wind.Tag s E},
+  i ∈ s → A ∈ D.significant → Function.Injective ⇑(D.measurements i A)
+'GP.Wind.Chart.measurements_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.Chart.euler_lower : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane}
+  (D : GP.Wind.Chart s E x) {i : L} {A : GP.Wind.Tag s E},
+  i ∈ s → A ∈ D.significant → E.card + 2 ≤ s.card + D.significant.card
+'GP.Wind.Chart.euler_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.Chart.count_except : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane}
+  (D : GP.Wind.Chart s E x) {A : GP.Wind.Tag s E},
+  A ∈ D.significant → 3 * D.significant.card + D.degree A ≤ 2 * E.card + 3
+'GP.Wind.Chart.count_except' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.Chart.count_except_two : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane}
+  (D : GP.Wind.Chart s E x) {A B : GP.Wind.Tag s E},
+  A ∈ D.significant → B ∈ D.significant → A ≠ B → 3 * D.significant.card + D.degree A + D.degree B ≤ 2 * E.card + 6
+'GP.Wind.Chart.count_except_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.Chart.one_face : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane}
+  (D : GP.Wind.Chart s E x),
+  3 ≤ s.card →
+    GP.NoIsolates s E → ∀ {A : GP.Wind.Tag s E}, (∀ i ∈ s, x i ∈ closure (D.carrier A)) → E.card + 3 ≤ 2 * s.card
+'GP.Wind.Chart.one_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.Chart.two_faces : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane}
+  (D : GP.Wind.Chart s E x),
+  3 ≤ s.card →
+    GP.NoIsolates s E →
+      ∀ {A B : GP.Wind.Tag s E},
+        (∀ i ∈ s, x i ∈ closure (D.carrier A)) →
+          ∀ {w : Finset L}, w ⊆ s → (∀ i ∈ w, x i ∈ closure (D.carrier B)) → A ≠ B → E.card + w.card ≤ 2 * s.card
+'GP.Wind.Chart.two_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.joins_rev : ∀ {a b z : GP135.Plane}, GP.Wind.Joins a b z → GP.Wind.Joins b a z
+'GP.Wind.joins_rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.ray_near : ∀ {a b : GP135.Plane} {c : ℝ},
+  (GP.Wind.X c) a ≠ (GP.Wind.X c) b → ∀ᶠ (w : GP135.Plane) in nhds a, GP.Wind.Ray a b w → GP.Wind.Joins a b w
+'GP.Wind.ray_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.ray_star : ∀ {a b : GP135.Plane},
+  a ≠ b →
+    ∀ {u : ℝ},
+      u < 0 →
+        ∀ {z : GP135.Plane},
+          ¬GP.Wind.Ray a b z →
+            ∀ {t : ℝ}, t ∈ Set.Icc 0 1 → ¬GP.Wind.Ray a b ((AffineMap.lineMap ((AffineMap.lineMap a b) u) z) t)
+'GP.Wind.ray_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.slit_constant : ∀ {a b : GP135.Plane} {T : Type} {g : GP135.Plane → T} {r : ℝ},
+  a ≠ b →
+    0 < r →
+      (∀ z ∈ Metric.ball a r, ¬GP.Wind.Ray a b z → ∀ᶠ (w : GP135.Plane) in nhds z, g w = g z) →
+        ∀ {p q : GP135.Plane},
+          p ∈ Metric.ball a r → q ∈ Metric.ball a r → ¬GP.Wind.Ray a b p → ¬GP.Wind.Ray a b q → g p = g q
+'GP.Wind.slit_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.vertex_joins : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane},
+  GP.Drawing s E x →
+    ∀ {i : L}, i ∈ s → ∀ {e : { x // x ∈ E }}, GP.Wind.Joins (x (↑e).1) (x (↑e).2) (x i) → GP.Wind.Touch i e
+'GP.Wind.vertex_joins' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.near_vertex : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane},
+  GP.Drawing s E x →
+    ∀ {i : L},
+      i ∈ s →
+        ∀ᶠ (w : GP135.Plane) in nhds (x i),
+          w ≠ x i → GP.OnDrawing s E x w → ∃ e, GP.Wind.Touch i e ∧ ∃ t ∈ Set.Ioo 0 1, GP.Wind.Chart.point x e t = w
+'GP.Wind.near_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.near_outside : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane},
+  GP.Drawing s E x → ∀ {z : GP135.Plane}, ¬GP.OnDrawing s E x z → ∀ᶠ (w : GP135.Plane) in nhds z, ¬GP.OnDrawing s E x w
+'GP.Wind.near_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.Chart.near_not_face : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane}
+  (D : GP.Wind.Chart s E x) {A : GP.Wind.Tag s E} {e : { x // x ∈ E }},
+  (∀ (b : Bool), D.side (e, b) ≠ A) →
+    ∀ {t : ℝ}, t ∈ Set.Ioo 0 1 → ∀ᶠ (w : GP135.Plane) in nhds (GP.Wind.Chart.point x e t), w ∉ D.carrier A
+'GP.Wind.Chart.near_not_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.Chart.face_locally_constant : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane}
+  (D : GP.Wind.Chart s E x) {z : GP135.Plane},
+  ¬GP.OnDrawing s E x z → ∀ (A : GP.Wind.Tag s E), ∀ᶠ (w : GP135.Plane) in nhds z, (w ∈ D.carrier A) = (z ∈ D.carrier A)
+'GP.Wind.Chart.face_locally_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.Chart.both_sides : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane}
+  (D : GP.Wind.Chart s E x) {i : L} {A : GP.Wind.Tag s E},
+  i ∈ s →
+    x i ∈ closure (D.carrier A) →
+      ∀ (e : { x // x ∈ E }),
+        GP.Wind.Touch i e →
+          (∀ (d : { x // x ∈ E }), GP.Wind.Touch i d → d ≠ e → ∀ (b : Bool), D.side (d, b) ≠ A) →
+            ∀ (b : Bool), D.side (e, b) = A
+'GP.Wind.Chart.both_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.Chart.two_at : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane} (D : GP.Wind.Chart s E x)
+  {i : L} {A : GP.Wind.Tag s E},
+  i ∈ s → (∃ e, GP.Wind.Touch i e) → x i ∈ closure (D.carrier A) → ∃ p q, p ≠ q ∧ D.Hit A i p ∧ D.Hit A i q
+'GP.Wind.Chart.two_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.fee.of_disjoint : ∀ {L : Type} [inst : DecidableEq L] {C B : Finset L}, Disjoint C B → GP.fee C B = 0
+'GP.fee.of_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.fee.of_subset : ∀ {L : Type} [inst : DecidableEq L] {C B : Finset L}, C.Nonempty → C ⊆ B → GP.fee C B = 1
+'GP.fee.of_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.fee.nonneg : ∀ {L : Type} [inst : DecidableEq L] (C B : Finset L), 0 ≤ GP.fee C B
+'GP.fee.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.fee.le_one : ∀ {L : Type} [inst : DecidableEq L] (C B : Finset L), GP.fee C B ≤ 1
+'GP.fee.le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.fee.half_le : ∀ {L : Type} [inst : DecidableEq L] {C B : Finset L}, ¬Disjoint C B → 1 / 2 ≤ GP.fee C B
+'GP.fee.half_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.fee.union_of_disjoint : ∀ {L : Type} [inst : DecidableEq L] {C B : Finset L} (A : Finset L),
+  Disjoint C B → GP.fee C (A ∪ B) = GP.fee C A
+'GP.fee.union_of_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.fee.subadd : ∀ {L : Type} [inst : DecidableEq L] (C A B : Finset L), GP.fee C (A ∪ B) ≤ GP.fee C A + GP.fee C B
+'GP.fee.subadd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.fee.compl : ∀ {L : Type} [inst : DecidableEq L] {C : Finset L} [inst_1 : Fintype L],
+  C.Nonempty → ∀ (B : Finset L), GP.fee C B + GP.fee C (Finset.univ \ B) = 1
+'GP.fee.compl' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.charge_on_interval : ∀ {L : Type} [inst : DecidableEq L] [inst_1 : Fintype L] (u : GP.Ultra L) {h t : ℝ},
+  t ∈ Set.Ico h (u.nextLevel h) → ∀ (i : L) (B : Finset L), u.charge i B t = u.charge i B h
+'GP.Ultra.charge_on_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.charge_of_topLevel_le : ∀ {L : Type} [inst : DecidableEq L] [inst_1 : Fintype L] (u : GP.Ultra L) {h : ℝ},
+  u.topLevel ≤ h → ∀ (i : L) (B : Finset L), u.charge i B h = 0
+'GP.Ultra.charge_of_topLevel_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.charge_add_fee : ∀ {L : Type} [inst : DecidableEq L] [inst_1 : Fintype L] (u : GP.Ultra L) (i : L)
+  (B : Finset L) (h : ℝ), u.charge i B h + GP.fee (u.cls h i) B = ∑ C ∈ u.classes h, GP.fee C B
+'GP.Ultra.charge_add_fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.charge_nonneg : ∀ {L : Type} [inst : DecidableEq L] [inst_1 : Fintype L] (u : GP.Ultra L) (i : L)
+  (B : Finset L) (h : ℝ), 0 ≤ u.charge i B h
+'GP.Ultra.charge_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.charge_empty : ∀ {L : Type} [inst : DecidableEq L] [inst_1 : Fintype L] (u : GP.Ultra L) (i : L) (h : ℝ),
+  u.charge i ∅ h = 0
+'GP.Ultra.charge_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.charge_singleton : ∀ {L : Type} [inst : DecidableEq L] [inst_1 : Fintype L] (u : GP.Ultra L) (i : L) (h : ℝ),
+  u.charge i {i} h = 0
+'GP.Ultra.charge_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.sum_ones : ∀ {L : Type} [inst : DecidableEq L] [inst_1 : Fintype L] (u : GP.Ultra L) (i : L) (h : ℝ),
+  ∑ _C ∈ (u.classes h).erase (u.cls h i), 1 = u.layer h
+'GP.Ultra.sum_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.charge_full : ∀ {L : Type} [inst : DecidableEq L] [inst_1 : Fintype L] (u : GP.Ultra L) (i : L) {h : ℝ},
+  0 ≤ h → u.charge i Finset.univ h = u.layer h
+'GP.Ultra.charge_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.charge_compl : ∀ {L : Type} [inst : DecidableEq L] [inst_1 : Fintype L] (u : GP.Ultra L) (i : L)
+  (B : Finset L) {h : ℝ}, 0 ≤ h → u.charge i B h + u.charge i (Finset.univ \ B) h = u.layer h
+'GP.Ultra.charge_compl' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.charge_union : ∀ {L : Type} [inst : DecidableEq L] [inst_1 : Fintype L] (u : GP.Ultra L) (i : L)
+  (A B : Finset L) (h : ℝ), u.charge i (A ∪ B) h ≤ u.charge i A h + u.charge i B h
+'GP.Ultra.charge_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.p_singleton : ∀ {L : Type} [inst : DecidableEq L] [inst_1 : Fintype L] (u : GP.Ultra L) (i : L), u.p i {i} = 0
+'GP.Ultra.p_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.p_rules : ∀ {L : Type} [inst : DecidableEq L] [inst_1 : Fintype L] (u : GP.Ultra L) (i : L),
+  GP135.Rules u.H (u.p i)
+'GP.Ultra.p_rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.p_sub : ∀ {L : Type} [inst : DecidableEq L] [inst_1 : Fintype L] (u : GP.Ultra L) (i j : L) (B : Finset L),
+  u.p i B - u.p j B = u.int fun h => GP.fee (u.cls h i) B - GP.fee (u.cls h j) B
+'GP.Ultra.p_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.fee_diff_le : ∀ {L : Type} [inst : DecidableEq L] [inst_1 : Fintype L] (u : GP.Ultra L) (i j : L)
+  (B : Finset L) (h : ℝ), |GP.fee (u.cls h i) B - GP.fee (u.cls h j) B| ≤ if h < u.d i j then 1 else 0
+'GP.Ultra.fee_diff_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.p_diff : ∀ {L : Type} [inst : DecidableEq L] [inst_1 : Fintype L] (u : GP.Ultra L) (i j : L) (B : Finset L),
+  |u.p i B - u.p j B| ≤ u.d i j
+'GP.Ultra.p_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.exists_fee_ne : ∀ {L : Type} [inst : DecidableEq L] [inst_1 : Fintype L] (u : GP.Ultra L) {i j : L}
+  {B : Finset L}, u.p i B ≠ u.p j B → ∃ h, 0 ≤ h ∧ h < u.d i j ∧ GP.fee (u.cls h i) B ≠ GP.fee (u.cls h j) B
+'GP.Ultra.exists_fee_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.merged_half : ∀ {L : Type} [inst : DecidableEq L] [inst_1 : Fintype L] (u : GP.Ultra L) {i j : L}
+  {B : Finset L}, u.p i B ≠ u.p j B → ∀ {h : ℝ}, u.d i j ≤ h → GP.fee (u.cls h i) B = 1 / 2
+'GP.Ultra.merged_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.p_sharp : ∀ {L : Type} [inst : DecidableEq L] [inst_1 : Fintype L] (u : GP.Ultra L) (i j k : L)
+  (B : Finset L), u.d i j < u.d j k → u.p i B ≠ u.p j B → |u.p i B - u.p k B| ≤ u.d i j + (u.d j k - u.d i j) / 2
+'GP.Ultra.p_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Pin.cost_rules : ∀ {L : Type} [inst : DecidableEq L] [inst_1 : Fintype L] {u : GP.Ultra L} (P : GP.Pin L)
+  (f : GP.Fees u), P.t ∈ Set.Icc 0 1 → GP135.Rules f.H (P.cost f)
+'GP.Pin.cost_rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Fork.kept : ∀ {E : Finset (ℕ × ℕ)} {i a b : ℕ}, GP.Fork.keep E i a b ⊆ E
+'GP.Fork.kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Fork.ends : ∀ {V : Finset ℕ} {E : Finset (ℕ × ℕ)} {i a b : ℕ},
+  GP.Ends V E → i ∈ V → a ∈ V → b ∈ V → ∀ (g : ℕ), GP.Ends (insert g V) (GP.Fork.rods E i a b g)
+'GP.Fork.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Fork.link : ∀ {V : Finset ℕ} {E : Finset (ℕ × ℕ)} {i : ℕ},
+  GP.Linked V E → i ∈ V → ∀ (a b g : ℕ), GP.Linked (insert g V) (GP.Fork.rods E i a b g)
+'GP.Fork.link' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Fork.original : ∀ {V : Finset ℕ} {E : Finset (ℕ × ℕ)} {i a b : ℕ},
+  GP.GTree V E →
+    a ∈ GP.neighbors E i →
+      b ∈ GP.neighbors E i →
+        a ≠ b →
+          ∀ (z : ℕ → GP135.Plane),
+            GP.total E z = dist (z i) (z a) + dist (z i) (z b) + GP.total (GP.Fork.keep E i a b) z
+'GP.Fork.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Fork.new_length : ∀ {V : Finset ℕ} {E : Finset (ℕ × ℕ)} {i a b g : ℕ},
+  GP.Ends V E →
+    i ∈ V →
+      a ∈ V →
+        b ∈ V →
+          a ≠ b →
+            g ∉ V →
+              ∀ (z : ℕ → GP135.Plane) (y : GP135.Plane),
+                GP.total (GP.Fork.rods E i a b g) (Function.update z g y) =
+                  dist (z i) y + dist y (z a) + dist y (z b) + GP.total (GP.Fork.keep E i a b) z
+'GP.Fork.new_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Valid.add_node : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {r : GP.Trial L},
+  r.Valid u →
+    ∀ {V : Finset ℕ} {E : Finset (ℕ × ℕ)},
+      r.K ⊆ V →
+        GP.Ends V E →
+          GP.Linked V E →
+            ∀ {g : ℕ},
+              g ∉ r.V →
+                ∀ (y : GP135.Plane),
+                  { V := V, E := E, K := r.K, B := r.B, P := r.P, s := r.s, x := r.x,
+                        z := Function.update r.z g y }.Valid
+                    u
+'GP.Trial.Valid.add_node' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Best.pair_min : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {r : GP.Trial L}
+  {f : GP.Fees u},
+  r.Best f →
+    GP.GTree r.V r.E →
+      ∀ i ∈ r.V,
+        ∀ a ∈ GP.neighbors r.E i,
+          ∀ b ∈ GP.neighbors r.E i,
+            a ≠ b →
+              ∀ (y : GP135.Plane),
+                dist (r.z i) (r.z a) + dist (r.z i) (r.z b) ≤ dist (r.z i) y + dist y (r.z a) + dist y (r.z b)
+'GP.Trial.Best.pair_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.mem_rodUnion : ∀ {ι : Type} {F : Finset ι} {a b : ι → GP135.Plane} {p : GP135.Plane},
+  p ∈ GP.rodUnion F a b ↔ ∃ i ∈ F, p ∈ segment ℝ (a i) (b i)
+'GP.mem_rodUnion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.closed_rodUnion : ∀ {ι : Type} (F : Finset ι) (a b : ι → GP135.Plane), IsClosed (GP.rodUnion F a b)
+'GP.closed_rodUnion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Geometric.along : ∀ {a b p q : GP135.Plane},
+  p ∈ segment ℝ a b → q ∈ segment ℝ a b → dist p q = |dist p a - dist q a|
+'GP.Geometric.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Geometric.chain : ∀ {a b : GP135.Plane} {V : Finset GP135.Plane},
+  a ∈ V → (∀ p ∈ V, p ∈ segment ℝ a b) → ∀ {R : ℝ}, (∀ p ∈ V, dist p a ≤ R) → ∃ E, GP.GTree V E ∧ GP.total E id ≤ R
+'GP.Geometric.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Geometric.segment_tree : ∀ {a b : GP135.Plane} {V : Finset GP135.Plane},
+  a ∈ V → (∀ p ∈ V, p ∈ segment ℝ a b) → ∃ E, GP.GTree V E ∧ GP.total E id ≤ dist a b
+'GP.Geometric.segment_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Geometric.constant_color : ∀ {ι : Type} {F : Finset ι} {A B : ι → GP135.Plane},
+  IsConnected (GP.rodUnion F A B) →
+    ∀ (c : ι → Prop),
+      (∀ i ∈ F, ∀ j ∈ F, (segment ℝ (A i) (B i) ∩ segment ℝ (A j) (B j)).Nonempty → (c i ↔ c j)) →
+        ∀ i ∈ F, ∀ j ∈ F, c i ↔ c j
+'GP.Geometric.constant_color' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Geometric.union_total : ∀ {ι : Type} (F : Finset ι) (E : ι → Finset (GP135.Plane × GP135.Plane)),
+  GP.total (F.biUnion E) id ≤ ∑ j ∈ F, GP.total (E j) id
+'GP.Geometric.union_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Geometric.samples : ∀ {ι : Type} (F : Finset ι) (A B : ι → GP135.Plane) (K : Finset GP135.Plane),
+  (∀ p ∈ K, p ∈ GP.rodUnion F A B) →
+    ∃ V,
+      (∀ i ∈ F, A i ∈ V i ∧ B i ∈ V i ∧ ∀ p ∈ V i, p ∈ segment ℝ (A i) (B i)) ∧
+        K ⊆ F.biUnion V ∧
+          ∀ i ∈ F, ∀ j ∈ F, (segment ℝ (A i) (B i) ∩ segment ℝ (A j) (B j)).Nonempty → ∃ p ∈ V i, p ∈ V j
+'GP.Geometric.samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Geometric.merge : ∀ {ι : Type} {F : Finset ι} {A B : ι → GP135.Plane},
+  IsConnected (GP.rodUnion F A B) →
+    ∀ {V : ι → Finset GP135.Plane} {E : ι → Finset (GP135.Plane × GP135.Plane)},
+      (∀ i ∈ F, A i ∈ V i) →
+        (∀ i ∈ F, ∀ j ∈ F, (segment ℝ (A i) (B i) ∩ segment ℝ (A j) (B j)).Nonempty → ∃ p ∈ V i, p ∈ V j) →
+          (∀ i ∈ F, GP.GTree (V i) (E i)) → GP.Linked (F.biUnion V) (F.biUnion E)
+'GP.Geometric.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.geometric_tree : ∀ {ι : Type} (F : Finset ι) (a b : ι → GP135.Plane),
+  IsConnected (GP.rodUnion F a b) →
+    ∀ (K : Finset GP135.Plane),
+      (∀ p ∈ K, p ∈ GP.rodUnion F a b) → ∃ V E, K ⊆ V ∧ GP.GTree V E ∧ GP.total E id ≤ ∑ j ∈ F, dist (a j) (b j)
+'GP.geometric_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.S_le_geometric : ∀ {ι : Type} {F : Finset ι} {a b : ι → GP135.Plane} {X : Finset GP135.Plane},
+  IsConnected (GP.rodUnion F a b) → (∀ p ∈ X, p ∈ GP.rodUnion F a b) → GP.S X ≤ ∑ i ∈ F, dist (a i) (b i)
+'GP.S_le_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.rodUnion_insert : ∀ {ι : Type} [inst : DecidableEq ι] {F : Finset ι} {a b : ι → GP135.Plane} {i : ι},
+  GP.rodUnion (insert i F) a b = segment ℝ (a i) (b i) ∪ GP.rodUnion F a b
+'GP.rodUnion_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.GTree.realize : ∀ {V : Finset GP135.Plane} {E : Finset (GP135.Plane × GP135.Plane)},
+  GP.GTree V E →
+    ∃ F,
+      GP.Ends V F ∧
+        IsConnected (GP.rodUnion F Prod.fst Prod.snd) ∧
+          (∀ p ∈ V, p ∈ GP.rodUnion F Prod.fst Prod.snd) ∧ GP.total F id = GP.total E id
+'GP.GTree.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.geometric_of_superset : ∀ {X Y : Finset GP135.Plane}, Y.Nonempty → X ⊆ Y → GP.M Y ∈ GP.geometricCandidates X
+'GP.geometric_of_superset' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.geometricCandidates_nonempty : ∀ {X : Finset GP135.Plane}, X.Nonempty → (GP.geometricCandidates X).Nonempty
+'GP.geometricCandidates_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP.geometricCandidates_bddBelow : ∀ (X : Finset GP135.Plane), BddBelow (GP.geometricCandidates X)
+'GP.geometricCandidates_bddBelow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.S_eq_geometric_inf : ∀ {X : Finset GP135.Plane}, X.Nonempty → GP.S X = sInf (GP.geometricCandidates X)
+'GP.S_eq_geometric_inf' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Drawing.tight_triangle : ∀ {L : Type} {s : Finset L} {x : L → GP135.Plane} {E : Finset (L × L)}
+  {C : Set GP135.Plane} {u : GP.Ultra L},
+  GP.Drawing s E x →
+    3 ≤ s.card →
+      GP.NoIsolates s E →
+        IsConnected C →
+          (∀ z ∈ C, ¬GP.OnDrawing s E x z) →
+            GP.SeesAll s E x C →
+              (∀ z ∈ C, ∀ (l : GP135.Plane →ₗ[ℝ] ℝ), l ≠ 0 → ∃ i ∈ s, l z < l (x i)) →
+                2 * s.card ≤ E.card + 3 →
+                  GP.TightSet u s x E →
+                    GP.Spaced u s x →
+                      s.card = 3 ∧
+                        ∃ b a,
+                          (∀ (i : Fin 3), a i ∈ s) ∧
+                            (∀ i ∈ s, ∃ j, a j = i) ∧
+                              (∀ (i : Fin 3), b i = x (a i)) ∧ ∀ (i j : Fin 3), dist (b i) (b j) = u.d (a i) (a j)
+'GP.Drawing.tight_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Hull.convex_region : ∀ {L : Type} (s : Finset L) (x : L → GP135.Plane), Convex ℝ (GP.Hull.region s x)
+'GP.Hull.convex_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Hull.closed_region : ∀ {L : Type} (s : Finset L) (x : L → GP135.Plane), IsClosed (GP.Hull.region s x)
+'GP.Hull.closed_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Hull.mem_region : ∀ {L : Type} {s : Finset L} {x : L → GP135.Plane} {i : L}, i ∈ s → x i ∈ GP.Hull.region s x
+'GP.Hull.mem_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Hull.InsideAll.interior_nonempty : ∀ {L : Type} {s : Finset L} {x : L → GP135.Plane} {z : GP135.Plane},
+  GP.Hull.InsideAll s x z → (interior (GP.Hull.region s x)).Nonempty
+'GP.Hull.InsideAll.interior_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Hull.support_of_not_interior : ∀ {L : Type} {s : Finset L} {x : L → GP135.Plane} {z : GP135.Plane},
+  (interior (GP.Hull.region s x)).Nonempty → z ∉ interior (GP.Hull.region s x) → ∃ f, f ≠ 0 ∧ ∀ i ∈ s, f (x i) ≤ f z
+'GP.Hull.support_of_not_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Hull.InsideAll.mem_interior : ∀ {L : Type} {s : Finset L} {x : L → GP135.Plane} {z : GP135.Plane},
+  GP.Hull.InsideAll s x z → z ∈ interior (GP.Hull.region s x)
+'GP.Hull.InsideAll.mem_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Hull.wall_visible : ∀ {L : Type} {s : Finset L} {x : L → GP135.Plane} {i : L},
+  i ∈ GP.Hull.wall s x → x i ∈ closure (GP.StrictOutside s x \ GP.Hull.region s x)
+'GP.Hull.wall_visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP.Hull.lex_convex : ∀ (f g : GP.Hull.Form) (z : GP135.Plane), Convex ℝ {v | f v ≤ f z ∧ (f v = f z → g v < g z)}
+'GP.Hull.lex_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Hull.exists_face_le : ∀ {L : Type} {s : Finset L} {x : L → GP135.Plane} {z : GP135.Plane} {f : GP.Hull.Form},
+  z ∈ GP.Hull.region s x → (∀ k ∈ s, f (x k) ≤ f z) → ∀ (g : GP.Hull.Form), ∃ j ∈ s, f (x j) = f z ∧ g z ≤ g (x j)
+'GP.Hull.exists_face_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Hull.boundary_on_drawing : ∀ {L : Type} {s : Finset L} {x : L → GP135.Plane} {E : Finset (L × L)} {z : GP135.Plane},
+  GP.Hull.Saturated s E x →
+    (interior (GP.Hull.region s x)).Nonempty →
+      z ∈ GP.Hull.region s x → z ∉ interior (GP.Hull.region s x) → GP.OnDrawing s E x z
+'GP.Hull.boundary_on_drawing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Hull.region_locally_constant : ∀ {L : Type} {s : Finset L} {x : L → GP135.Plane} {E : Finset (L × L)},
+  GP.Hull.Saturated s E x →
+    (interior (GP.Hull.region s x)).Nonempty →
+      ∀ (z : GP135.Plane),
+        ¬GP.OnDrawing s E x z → ∀ᶠ (z' : GP135.Plane) in nhds z, z' ∈ GP.Hull.region s x ↔ z ∈ GP.Hull.region s x
+'GP.Hull.region_locally_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Hull.inside_triangle : ∀ {L : Type} {s : Finset L} {x : L → GP135.Plane} {b : GP135.Tri} {v : Fin 3 → L},
+  (∀ (i : Fin 3), v i ∈ s) →
+    (∀ i ∈ s, ∃ j, v j = i) →
+      (∀ (i : Fin 3), b i = x (v i)) →
+        ∀ {z : GP135.Plane}, (∀ (l : GP135.Plane →ₗ[ℝ] ℝ), l ≠ 0 → ∃ i ∈ s, l z < l (x i)) → GP135.Inside b z
+'GP.Hull.inside_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Hull.onSide_of_valid : ∀ {L : Type} {s : Finset L} {x : L → GP135.Plane} {b : GP135.Tri} {v : Fin 3 → L},
+  (∀ i ∈ s, ∃ j, v j = i) →
+    (∀ (i : Fin 3), b i = x (v i)) → ∀ {P : GP.Pin L} {u : GP.Ultra L}, P.Valid u s x → GP135.OnSide b (P.pt x)
+'GP.Hull.onSide_of_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Hull.transverse : ∀ {f : GP.Hull.Form}, f ≠ 0 → ∃ g, ∀ (y z : GP135.Plane), f y = f z → g y = g z → y = z
+'GP.Hull.transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Hull.mem_wall : ∀ {L : Type} {s : Finset L} {x : L → GP135.Plane} {i : L},
+  i ∈ GP.Hull.wall s x ↔ i ∈ s ∧ ∃ l, l ≠ 0 ∧ ∀ j ∈ s, l (x j) ≤ l (x i)
+'GP.Hull.mem_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Hull.wall_subset : ∀ {L : Type} (s : Finset L) (x : L → GP135.Plane), GP.Hull.wall s x ⊆ s
+'GP.Hull.wall_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Hull.exists_wall_max : ∀ {L : Type} {s : Finset L} {x : L → GP135.Plane},
+  s.Nonempty → ∀ {f : GP.Hull.Form}, f ≠ 0 → ∃ i ∈ GP.Hull.wall s x, ∀ j ∈ s, f (x j) ≤ f (x i)
+'GP.Hull.exists_wall_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Hull.InsideAll.wall : ∀ {L : Type} {s : Finset L} {x : L → GP135.Plane} {z : GP135.Plane},
+  GP.Hull.InsideAll s x z → GP.Hull.InsideAll (GP.Hull.wall s x) x z
+'GP.Hull.InsideAll.wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Hull.InsideAll.span : ∀ {L : Type} {s : Finset L} {x : L → GP135.Plane} {z : GP135.Plane},
+  GP.Hull.InsideAll s x z → vectorSpan ℝ (x '' ↑s) = ⊤
+'GP.Hull.InsideAll.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Hull.InsideAll.affine : ∀ {L : Type} {s : Finset L} {x : L → GP135.Plane} {z : GP135.Plane},
+  GP.Hull.InsideAll s x z → affineSpan ℝ (x '' ↑s) = ⊤
+'GP.Hull.InsideAll.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Hull.InsideAll.card : ∀ {L : Type} {s : Finset L} {x : L → GP135.Plane} {z : GP135.Plane},
+  GP.Hull.InsideAll s x z → 3 ≤ s.card
+'GP.Hull.InsideAll.card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Hull.InsideAll.triangle : ∀ {L : Type} {s : Finset L} {x : L → GP135.Plane} {z : GP135.Plane},
+  GP.Hull.InsideAll s x z →
+    s.card = 3 → ∃ b a, (∀ (i : Fin 3), a i ∈ s) ∧ (∀ i ∈ s, ∃ j, a j = i) ∧ ∀ (i : Fin 3), b i = x (a i)
+'GP.Hull.InsideAll.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Hull.Saturated.no_missing : ∀ {L : Type} {s : Finset L} {x : L → GP135.Plane} {E : Finset (L × L)},
+  GP.Hull.Saturated s E x → (GP.Hull.missing s E x).card = 0
+'GP.Hull.Saturated.no_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Drawing.hull_count : ∀ {L : Type} {s : Finset L} {x : L → GP135.Plane} {E : Finset (L × L)} {C : Set GP135.Plane},
+  GP.Drawing s E x →
+    3 ≤ s.card →
+      GP.NoIsolates s E →
+        IsConnected C →
+          (∀ z ∈ C, ¬GP.OnDrawing s E x z) →
+            GP.SeesAll s E x C →
+              (∀ z ∈ C, GP.Hull.InsideAll s x z) →
+                2 * s.card ≤ E.card + 3 →
+                  (GP.Hull.wall s x).card = 3 ∧ (GP.Hull.missing s E x).card = 0 ∧ GP.Hull.Saturated s E x
+'GP.Drawing.hull_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP.Hull.form_line : ∀ (f : GP.Hull.Form) (a b : GP135.Plane) (t : ℝ),
+  f ((AffineMap.lineMap a b) t) = (1 - t) * f a + t * f b
+'GP.Hull.form_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Hull.on_line : ∀ {f g : GP.Hull.Form} {a b z : GP135.Plane},
+  (∀ (y z : GP135.Plane), f y = f z → g y = g z → y = z) →
+    f b = f a → f z = f a → g a < g z → g z < g b → ∃ t ∈ Set.Ioo 0 1, (AffineMap.lineMap a b) t = z
+'GP.Hull.on_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Hull.both_eq_max : ∀ {a b m t : ℝ}, a ≤ m → b ≤ m → t ∈ Set.Ioo 0 1 → (1 - t) * a + t * b = m → a = m ∧ b = m
+'GP.Hull.both_eq_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Hull.Side.ne : ∀ {L : Type} {s : Finset L} {x : L → GP135.Plane} {f g : GP.Hull.Form} {i j : L},
+  GP.Hull.Side s x f g i j → i ≠ j
+'GP.Hull.Side.ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Hull.Side.height : ∀ {L : Type} {s : Finset L} {x : L → GP135.Plane} {f g : GP.Hull.Form} {i j : L},
+  GP.Hull.Side s x f g i j → ∀ (t : ℝ), f ((AffineMap.lineMap (x i) (x j)) t) = f (x i)
+'GP.Hull.Side.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Hull.Side.between : ∀ {L : Type} {s : Finset L} {x : L → GP135.Plane} {f g : GP.Hull.Form} {i j : L},
+  GP.Hull.Side s x f g i j →
+    ∀ {t : ℝ}, t ∈ Set.Ioo 0 1 → g ((AffineMap.lineMap (x i) (x j)) t) ∈ Set.Ioo (g (x i)) (g (x j))
+'GP.Hull.Side.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Hull.Side.clear : ∀ {L : Type} {s : Finset L} {x : L → GP135.Plane} {f g : GP.Hull.Form} {i j : L},
+  GP.Hull.Side s x f g i j → ∀ k ∈ s, ∀ t ∈ Set.Ioo 0 1, (AffineMap.lineMap (x i) (x j)) t ≠ x k
+'GP.Hull.Side.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Hull.Side.unique_segment : ∀ {L : Type} {s : Finset L} {x : L → GP135.Plane} {E : Finset (L × L)}
+  {f g : GP.Hull.Form} {i j : L},
+  GP.Hull.Side s x f g i j →
+    GP.Drawing s E x →
+      ∀ {p q : L},
+        p ∈ s →
+          q ∈ s →
+            (∀ k ∈ s, ∀ t ∈ Set.Ioo 0 1, (AffineMap.lineMap (x p) (x q)) t ≠ x k) →
+              f (x p) = f (x i) → f (x q) = f (x i) → g (x p) ≤ g (x i) → g (x j) ≤ g (x q) → p = i ∧ q = j
+'GP.Hull.Side.unique_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Hull.Side.crossing : ∀ {L : Type} {s : Finset L} {x : L → GP135.Plane} {E : Finset (L × L)} {f g : GP.Hull.Form}
+  {i j : L},
+  GP.Hull.Side s x f g i j →
+    GP.Drawing s E x →
+      ∀ {e : L × L},
+        e ∈ E →
+          ∀ {t u : ℝ},
+            t ∈ Set.Ioo 0 1 →
+              u ∈ Set.Ioo 0 1 →
+                (AffineMap.lineMap (x i) (x j)) t = (AffineMap.lineMap (x e.1) (x e.2)) u → (i, j) ∈ E ∨ (j, i) ∈ E
+'GP.Hull.Side.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Hull.Side.insert_drawing : ∀ {L : Type} {s : Finset L} {x : L → GP135.Plane} {E : Finset (L × L)}
+  {f g : GP.Hull.Form} {i j : L},
+  GP.Hull.Side s x f g i j →
+    ∀ [inst : DecidableEq L], GP.Drawing s E x → ¬((i, j) ∈ E ∨ (j, i) ∈ E) → GP.Drawing s (insert (i, j) E) x
+'GP.Hull.Side.insert_drawing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Hull.Side.off_insert : ∀ {L : Type} {s : Finset L} {x : L → GP135.Plane} {E : Finset (L × L)} {C : Set GP135.Plane}
+  {f g : GP.Hull.Form} {i j : L},
+  GP.Hull.Side s x f g i j →
+    ∀ [inst : DecidableEq L],
+      (∀ z ∈ C, ¬GP.OnDrawing s E x z) →
+        (∀ z ∈ C, GP.Hull.InsideAll s x z) → ∀ z ∈ C, ¬GP.OnDrawing s (insert (i, j) E) x z
+'GP.Hull.Side.off_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Hull.saturated_of_count : ∀ {L : Type} {s : Finset L} {x : L → GP135.Plane} {E : Finset (L × L)}
+  {C : Set GP135.Plane},
+  GP.Drawing s E x →
+    GP.NoIsolates s E →
+      (∀ z ∈ C, ¬GP.OnDrawing s E x z) →
+        GP.SeesAll s E x C →
+          (∀ z ∈ C, GP.Hull.InsideAll s x z) →
+            2 * s.card ≤ E.card + 3 →
+              (∀ (E' : Finset (L × L)),
+                  GP.Drawing s E' x →
+                    GP.NoIsolates s E' →
+                      (∀ z ∈ C, ¬GP.OnDrawing s E' x z) → GP.SeesAll s E' x C → E'.card + 3 ≤ 2 * s.card) →
+                GP.Hull.Saturated s E x
+'GP.Hull.saturated_of_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Hull.Saturated.two : ∀ {L : Type} {s : Finset L} {x : L → GP135.Plane} {E : Finset (L × L)} {f : GP.Hull.Form}
+  {i j : L},
+  GP.Hull.Saturated s E x →
+    i ∈ s →
+      j ∈ s →
+        x i ≠ x j →
+          f ≠ 0 →
+            (∀ k ∈ s, f (x k) ≤ f (x i)) →
+              f (x j) = f (x i) → (∀ k ∈ s, f (x k) = f (x i) → k = i ∨ k = j) → (i, j) ∈ E ∨ (j, i) ∈ E
+'GP.Hull.Saturated.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP.Hull.pair_functional : ∀ (b : GP135.Tri) {i j : Fin 3},
+  i ≠ j →
+    ∃ f,
+      f ≠ 0 ∧ f (b j) = f (b i) ∧ (∀ (v : Fin 3), f (b v) ≤ f (b i)) ∧ ∀ (v : Fin 3), f (b v) = f (b i) → v = i ∨ v = j
+'GP.Hull.pair_functional' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Hull.Saturated.wall_complete : ∀ {L : Type} {s : Finset L} {x : L → GP135.Plane} {E : Finset (L × L)},
+  GP.Hull.Saturated s E x →
+    ∀ {b : GP135.Tri} {a : Fin 3 → L},
+      (∀ (i : Fin 3), a i ∈ GP.Hull.wall s x) →
+        (∀ i ∈ GP.Hull.wall s x, ∃ j, a j = i) →
+          (∀ (i : Fin 3), b i = x (a i)) →
+            ∀ i ∈ GP.Hull.wall s x, ∀ j ∈ GP.Hull.wall s x, i ≠ j → (i, j) ∈ E ∨ (j, i) ∈ E
+'GP.Hull.Saturated.wall_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Hull.farthest_wall : ∀ {L : Type} {s : Finset L} {x : L → GP135.Plane} {i : L} {y : GP135.Plane},
+  i ∈ s → 0 < dist (x i) y → (∀ k ∈ s, dist (x k) y ≤ dist (x i) y) → i ∈ GP.Hull.wall s x
+'GP.Hull.farthest_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Hull.eq_wall_of_complete : ∀ {L : Type} {s : Finset L} {x : L → GP135.Plane} {E : Finset (L × L)} {u : GP.Ultra L},
+  3 ≤ s.card →
+    GP.TightSet u s x E →
+      GP.Spaced u s x →
+        (∀ i ∈ GP.Hull.wall s x, ∀ j ∈ GP.Hull.wall s x, i ≠ j → (i, j) ∈ E ∨ (j, i) ∈ E) → s = GP.Hull.wall s x
+'GP.Hull.eq_wall_of_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Hull.triangle_of_wall : ∀ {L : Type} {s : Finset L} {x : L → GP135.Plane} {E : Finset (L × L)} {u : GP.Ultra L}
+  {z : GP135.Plane},
+  GP.Hull.InsideAll s x z →
+    GP.Hull.Saturated s E x →
+      (GP.Hull.wall s x).card ≤ 3 →
+        GP.TightSet u s x E →
+          GP.Spaced u s x →
+            s.card = 3 ∧
+              ∃ b a,
+                (∀ (i : Fin 3), a i ∈ s) ∧
+                  (∀ i ∈ s, ∃ j, a j = i) ∧
+                    (∀ (i : Fin 3), b i = x (a i)) ∧ ∀ (i j : Fin 3), dist (b i) (b j) = u.d (a i) (a j)
+'GP.Hull.triangle_of_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.body_inside : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {r : GP.Trial L},
+  r.Valid u →
+    r.Full →
+      GP.GTree r.V r.E →
+        (∀ i ∈ r.I, ∀ (l : GP.Hull.Form), l ≠ 0 → ∃ j ∈ GP.neighbors r.E i, l (r.z i) < l (r.z j)) →
+          ∀ z ∈ r.body, GP.Hull.InsideAll r.s r.x z
+'GP.Trial.body_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.support_three : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {r : GP.Trial L},
+  r.Valid u →
+    r.Full →
+      GP.GTree r.V r.E →
+        (∀ i ∈ r.I, ∀ (l : GP135.Plane →ₗ[ℝ] ℝ), l ≠ 0 → ∃ j ∈ GP.neighbors r.E i, l (r.z i) < l (r.z j)) → 3 ≤ r.s.card
+'GP.Trial.support_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.interior : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {r : GP.Trial L}
+  {E : Finset (L × L)},
+  r.Valid u →
+    r.Full →
+      r.Trim →
+        GP.GTree r.V r.E →
+          (∀ i ∈ r.I, ∀ (l : GP135.Plane →ₗ[ℝ] ℝ), l ≠ 0 → ∃ j ∈ GP.neighbors r.E i, l (r.z i) < l (r.z j)) →
+            (∀ i ∈ r.I, ¬GP.OnGraph u r.s r.x (r.z i)) →
+              (∀ e ∈ r.E, ∀ t ∈ Set.Ioo 0 1, ¬GP.OnGraph u r.s r.x ((AffineMap.lineMap (r.z e.1) (r.z e.2)) t)) →
+                GP.TightSet u r.s r.x E →
+                  ∃ C,
+                    IsConnected C ∧
+                      (∀ z ∈ C, ¬GP.OnDrawing r.s E r.x z) ∧
+                        GP.SeesAll r.s E r.x C ∧ (∀ z ∈ C, GP.Hull.InsideAll r.s r.x z) ∧ ∀ i ∈ r.I, r.z i ∈ C
+'GP.Trial.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Full.inner_exists : ∀ {L : Type} {r : GP.Trial L}, r.Full → r.I.Nonempty
+'GP.Trial.Full.inner_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.inner_in_body : ∀ {L : Type} (r : GP.Trial L), ∀ i ∈ r.I, r.z i ∈ r.body
+'GP.Trial.inner_in_body' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.open_in_body : ∀ {L : Type} {r : GP.Trial L} {i j : ℕ} {t : ℝ},
+  GP.MST.Adj r.E i j → t ∈ Set.Ioo 0 1 → (AffineMap.lineMap (r.z i) (r.z j)) t ∈ r.body
+'GP.Trial.open_in_body' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Full.leaf_closure : ∀ {L : Type} {r : GP.Trial L}, r.Full → ∀ i ∈ r.K, r.z i ∈ closure r.body
+'GP.Trial.Full.leaf_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Full.inner_end : ∀ {L : Type} {r : GP.Trial L} {i j : ℕ} [inst : Fintype L] [inst_1 : DecidableEq L]
+  {u : GP.Ultra L}, r.Full → r.Valid u → GP.MST.Adj r.E i j → i ∈ r.I ∨ j ∈ r.I
+'GP.Trial.Full.inner_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.body_avoid : ∀ {L : Type} {r : GP.Trial L} {u : GP.Ultra L},
+  (∀ i ∈ r.I, ¬GP.OnGraph u r.s r.x (r.z i)) →
+    (∀ e ∈ r.E, ∀ t ∈ Set.Ioo 0 1, ¬GP.OnGraph u r.s r.x ((AffineMap.lineMap (r.z e.1) (r.z e.2)) t)) →
+      ∀ z ∈ r.body, ¬GP.OnGraph u r.s r.x z
+'GP.Trial.body_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.body_connected : ∀ {L : Type} {r : GP.Trial L} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L},
+  r.Valid u → r.Full → IsConnected r.body
+'GP.Trial.body_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Linked.noIsolates : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)}, GP.Linked s E → 2 ≤ s.card → GP.NoIsolates s E
+'GP.Linked.noIsolates' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.TightSet.pin : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {u : GP.Ultra L} {x : L → GP135.Plane},
+  GP.TightSet u s x E →
+    ∀ {e : L × L},
+      e ∈ E →
+        ∀ {t : ℝ}, t ∈ Set.Ioo 0 1 → { a := e.1, b := e.2, t := t }.Valid u s x ∧ { a := e.1, b := e.2, t := t }.Open
+'GP.TightSet.pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.TightSet.drawing : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {u : GP.Ultra L} {x : L → GP135.Plane},
+  GP.TightSet u s x E → GP.Spaced u s x → GP.Drawing s E x
+'GP.TightSet.drawing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.TightSet.onGraph : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {u : GP.Ultra L} {x : L → GP135.Plane},
+  GP.TightSet u s x E → ∀ {w : GP135.Plane}, GP.OnDrawing s E x w → GP.OnGraph u s x w
+'GP.TightSet.onGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.seesAll : ∀ {L : Type} {E : Finset (L × L)} {u : GP.Ultra L} [inst : Fintype L] [inst_1 : DecidableEq L]
+  {r : GP.Trial L},
+  r.Valid u →
+    r.Trim → GP.TightSet u r.s r.x E → ∀ {C : Set GP135.Plane}, (∀ i ∈ r.K, r.z i ∈ closure C) → GP.SeesAll r.s E r.x C
+'GP.Trial.seesAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.mem_cls : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) {i j : L} {h : ℝ}, j ∈ u.cls h i ↔ u.d i j ≤ h
+'GP.Ultra.mem_cls' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.self_mem_cls : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) {h : ℝ}, 0 ≤ h → ∀ (i : L), i ∈ u.cls h i
+'GP.Ultra.self_mem_cls' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.cls_subset : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) {h t : ℝ},
+  h ≤ t → ∀ (i : L), u.cls h i ⊆ u.cls t i
+'GP.Ultra.cls_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.cls_eq_of_le : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) {h : ℝ} {i j : L},
+  u.d i j ≤ h → u.cls h i = u.cls h j
+'GP.Ultra.cls_eq_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.cls_eq_iff : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) {h : ℝ},
+  0 ≤ h → ∀ (i j : L), u.cls h i = u.cls h j ↔ u.d i j ≤ h
+'GP.Ultra.cls_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.cls_mem_classes : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) [inst_1 : DecidableEq L] (h : ℝ) (i : L),
+  u.cls h i ∈ u.classes h
+'GP.Ultra.cls_mem_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.classes_nonempty : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) [inst_1 : DecidableEq L] {h : ℝ},
+  0 ≤ h → ∀ {C : Finset L}, C ∈ u.classes h → C.Nonempty
+'GP.Ultra.classes_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.cls_eq_of_mem : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) [inst_1 : DecidableEq L] {h : ℝ}
+  {C : Finset L} {i : L}, C ∈ u.classes h → i ∈ C → u.cls h i = C
+'GP.Ultra.cls_eq_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.zero_mem_levels : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L), 0 ∈ u.levels
+'GP.Ultra.zero_mem_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.d_mem_levels : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) (i j : L), u.d i j ∈ u.levels
+'GP.Ultra.d_mem_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.level_nonneg : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) {h : ℝ}, h ∈ u.levels → 0 ≤ h
+'GP.Ultra.level_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.le_nextLevel : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) (h : ℝ), h ≤ u.nextLevel h
+'GP.Ultra.le_nextLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.gap_nonneg : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) (h : ℝ), 0 ≤ u.gap h
+'GP.Ultra.gap_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.nextLevel_mem : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) {h : ℝ},
+  h ∈ u.levels → u.nextLevel h ∈ u.levels
+'GP.Ultra.nextLevel_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.nextLevel_le : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) {h a : ℝ},
+  a ∈ u.levels → h < a → u.nextLevel h ≤ a
+'GP.Ultra.nextLevel_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.lt_nextLevel : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) {h a : ℝ},
+  a ∈ u.levels → h < a → h < u.nextLevel h
+'GP.Ultra.lt_nextLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.le_iff_left : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) {h t r : ℝ},
+  t ∈ Set.Ico h (u.nextLevel h) → r ∈ u.levels → (r ≤ t ↔ r ≤ h)
+'GP.Ultra.le_iff_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.cls_on_interval : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) {h t : ℝ},
+  t ∈ Set.Ico h (u.nextLevel h) → u.cls t = u.cls h
+'GP.Ultra.cls_on_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.classes_on_interval : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) [inst_1 : DecidableEq L] {h t : ℝ},
+  t ∈ Set.Ico h (u.nextLevel h) → u.classes t = u.classes h
+'GP.Ultra.classes_on_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.layer_on_interval : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) [inst_1 : DecidableEq L] {h t : ℝ},
+  t ∈ Set.Ico h (u.nextLevel h) → u.layer t = u.layer h
+'GP.Ultra.layer_on_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.topLevel_mem : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L), u.topLevel ∈ u.levels
+'GP.Ultra.topLevel_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.le_topLevel : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) {h : ℝ}, h ∈ u.levels → h ≤ u.topLevel
+'GP.Ultra.le_topLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.cls_of_topLevel_le : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) {h : ℝ},
+  u.topLevel ≤ h → ∀ (i : L), u.cls h i = Finset.univ
+'GP.Ultra.cls_of_topLevel_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.classes_of_topLevel_le : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) [inst_1 : DecidableEq L]
+  [inst_2 : Nonempty L] {h : ℝ}, u.topLevel ≤ h → u.classes h = {Finset.univ}
+'GP.Ultra.classes_of_topLevel_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.layer_of_topLevel_le : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) [inst_1 : DecidableEq L]
+  [inst_2 : Nonempty L] {h : ℝ}, u.topLevel ≤ h → u.layer h = 0
+'GP.Ultra.layer_of_topLevel_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.existsUnique_interval : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) {t : ℝ},
+  0 ≤ t → t < u.topLevel → ∃! h, h ∈ u.levels ∧ t ∈ Set.Ico h (u.nextLevel h)
+'GP.Ultra.existsUnique_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.int_congr : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) {f g : ℝ → ℝ},
+  (∀ (x : ℝ), 0 ≤ x → f x = g x) → u.int f = u.int g
+'GP.Ultra.int_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.int_mono : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) {f g : ℝ → ℝ},
+  (∀ (x : ℝ), 0 ≤ x → f x ≤ g x) → u.int f ≤ u.int g
+'GP.Ultra.int_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.int_nonneg : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) {f : ℝ → ℝ},
+  (∀ (x : ℝ), 0 ≤ x → 0 ≤ f x) → 0 ≤ u.int f
+'GP.Ultra.int_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.int_zero : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L), (u.int fun x => 0) = 0
+'GP.Ultra.int_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.int_add : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) (f g : ℝ → ℝ),
+  (u.int fun h => f h + g h) = u.int f + u.int g
+'GP.Ultra.int_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.int_sub : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) (f g : ℝ → ℝ),
+  (u.int fun h => f h - g h) = u.int f - u.int g
+'GP.Ultra.int_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.int_neg : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) (f : ℝ → ℝ), (u.int fun h => -f h) = -u.int f
+'GP.Ultra.int_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.int_div : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) (f : ℝ → ℝ) (r : ℝ),
+  (u.int fun h => f h / r) = u.int f / r
+'GP.Ultra.int_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.int_sum : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) {ι : Type u_1} (s : Finset ι) (f : ι → ℝ → ℝ),
+  (u.int fun h => ∑ i ∈ s, f i h) = ∑ i ∈ s, u.int (f i)
+'GP.Ultra.int_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.abs_int_le : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) {f g : ℝ → ℝ},
+  (∀ (x : ℝ), 0 ≤ x → |f x| ≤ g x) → |u.int f| ≤ u.int g
+'GP.Ultra.abs_int_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.sum_gap_lt : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) {a : ℝ},
+  a ∈ u.levels → ∑ h ∈ {h ∈ u.levels | h < a}, u.gap h = a
+'GP.Ultra.sum_gap_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.int_lt_level : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) {a : ℝ},
+  a ∈ u.levels → (u.int fun h => if h < a then 1 else 0) = a
+'GP.Ultra.int_lt_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.int_lt : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) (i j : L),
+  (u.int fun h => if h < u.d i j then 1 else 0) = u.d i j
+'GP.Ultra.int_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.H_eq_sum_of_layer : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) [inst_1 : DecidableEq L] {ι : Type u_1}
+  (s : Finset ι) (w : ι → ℝ),
+  (∀ i ∈ s, w i ∈ u.levels) → (∀ (h : ℝ), 0 ≤ h → u.layer h = ∑ i ∈ s, if h < w i then 1 else 0) → u.H = ∑ i ∈ s, w i
+'GP.Ultra.H_eq_sum_of_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.staircase_indicator : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) (f : ℝ → ℝ),
+  (∀ ⦃h t : ℝ⦄, t ∈ Set.Ico h (u.nextLevel h) → f t = f h) →
+    (∀ ⦃t : ℝ⦄, u.topLevel ≤ t → f t = 0) →
+      (Set.Ici 0).indicator f = fun t => ∑ h ∈ u.levels, (Set.Ico h (u.nextLevel h)).indicator (fun x => f h) t
+'GP.Ultra.staircase_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.int_eq_integral : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) (f : ℝ → ℝ),
+  (∀ ⦃h t : ℝ⦄, t ∈ Set.Ico h (u.nextLevel h) → f t = f h) →
+    (∀ ⦃t : ℝ⦄, u.topLevel ≤ t → f t = 0) →
+      MeasureTheory.IntegrableOn f (Set.Ici 0) MeasureTheory.volume ∧ u.int f = ∫ (t : ℝ) in Set.Ici 0, f t
+'GP.Ultra.int_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.layer_integrable : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) [inst_1 : DecidableEq L]
+  [inst_2 : Nonempty L], MeasureTheory.IntegrableOn u.layer (Set.Ici 0) MeasureTheory.volume
+'GP.Ultra.layer_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.H_eq_integral : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) [inst_1 : DecidableEq L]
+  [inst_2 : Nonempty L], u.H = ∫ (t : ℝ) in Set.Ici 0, ↑(u.classes t).card - 1
+'GP.Ultra.H_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.charge_integrable : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) [inst_1 : DecidableEq L] (i : L)
+  (B : Finset L), MeasureTheory.IntegrableOn (u.charge i B) (Set.Ici 0) MeasureTheory.volume
+'GP.Ultra.charge_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ultra.p_eq_integral : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) [inst_1 : DecidableEq L] (i : L)
+  (B : Finset L), u.p i B = -∫ (t : ℝ) in Set.Ici 0, ∑ C ∈ (u.classes t).erase (u.cls t i), GP.fee C B
+'GP.Ultra.p_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.geoUltra_isLeast : ∀ {X : Finset GP135.Plane} (i j : { x // x ∈ X }),
+  IsLeast {w | ∃ V ⊆ X, GP.MST.Route (X ×ˢ X) (↑i) (↑j) V w} ((GP.geoUltra X).d i j)
+'GP.geoUltra_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.geoUltra_le : ∀ {X : Finset GP135.Plane} (i j : { x // x ∈ X }), (GP.geoUltra X).d i j ≤ dist ↑i ↑j
+'GP.geoUltra_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP.geoSpaced : ∀ (X : Finset GP135.Plane), GP.Spaced (GP.geoUltra X) Finset.univ fun i => ↑i
+'GP.geoSpaced' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.geoUltra_tree_path : ∀ {X : Finset GP135.Plane} {E : Finset (GP135.Plane × GP135.Plane)},
+  GP.MST.Spanning X E →
+    GP.MST.length E = GP.M X →
+      ∀ (i j : { x // x ∈ X }) {V : Finset GP135.Plane} {w : ℝ},
+        GP.MST.Route E (↑i) (↑j) V w → w = (GP.geoUltra X).d i j
+'GP.geoUltra_tree_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.geoUltra_threshold : ∀ {X : Finset GP135.Plane} {E : Finset (GP135.Plane × GP135.Plane)},
+  GP.MST.Spanning X E →
+    GP.MST.length E = GP.M X →
+      ∀ (i j : { x // x ∈ X }) {h : ℝ}, 0 ≤ h → ((GP.geoUltra X).d i j ≤ h ↔ GP.MST.Reach (GP.MST.thin E h) ↑i ↑j)
+'GP.geoUltra_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.geoUltra_edge : ∀ {X : Finset GP135.Plane} {E : Finset (GP135.Plane × GP135.Plane)} (t : GP.MST.Spanning X E),
+  GP.MST.length E = GP.M X →
+    ∀ (e : GP135.Plane × GP135.Plane) (he : e ∈ E), GP.MST.weight e = (GP.geoUltra X).d ⟨e.1, ⋯⟩ ⟨e.2, ⋯⟩
+'GP.geoUltra_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.geoUltra_count : ∀ {X : Finset GP135.Plane} {E : Finset (GP135.Plane × GP135.Plane)},
+  X.Nonempty →
+    GP.MST.Spanning X E →
+      GP.MST.length E = GP.M X →
+        ∀ {h : ℝ}, 0 ≤ h → ((GP.geoUltra X).classes h).card = {e ∈ E | h < GP.MST.weight e}.card + 1
+'GP.geoUltra_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.geoUltra_layer : ∀ {X : Finset GP135.Plane} {E : Finset (GP135.Plane × GP135.Plane)},
+  X.Nonempty →
+    GP.MST.Spanning X E →
+      GP.MST.length E = GP.M X →
+        ∀ (h : ℝ), 0 ≤ h → (GP.geoUltra X).layer h = ∑ e ∈ E, if h < GP.MST.weight e then 1 else 0
+'GP.geoUltra_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.geoUltra_H_eq_M : ∀ {X : Finset GP135.Plane}, X.Nonempty → (GP.geoUltra X).H = GP.M X
+'GP.geoUltra_H_eq_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.Reach.mem : ∀ {L : Type} {v : Finset L} {E : Finset (L × L)} {x y : L},
+  GP.MST.Reach E x y → E ⊆ v ×ˢ v → x ∈ v → y ∈ v
+'GP.MST.Reach.mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.Reach.without_leaf : ∀ {L : Type} [inst : DecidableEq L] {v : Finset L} {E : Finset (L × L)} {x y a b : L}
+  [inst_1 : MetricSpace L] {h : ℝ},
+  GP.MST.Reach (GP.MST.thin (insert (a, b) E) h) x y →
+    E ⊆ v ×ˢ v → b ∉ v → x ∈ v → y ∈ v → GP.MST.Reach (GP.MST.thin E h) x y
+'GP.MST.Reach.without_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.GTree.count_components : ∀ {L A : Type} [inst : DecidableEq L] [inst_1 : DecidableEq A] {v : Finset L}
+  {E : Finset (L × L)} [inst_2 : MetricSpace L] {h : ℝ},
+  GP.GTree v E →
+    ∀ (c : L → A),
+      (∀ i ∈ v, ∀ j ∈ v, c i = c j ↔ GP.MST.Reach (GP.MST.thin E h) i j) →
+        (Finset.image c v).card = {e ∈ E | h < GP.MST.weight e}.card + 1
+'GP.GTree.count_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.Spanning.count_components : ∀ {L A : Type} [inst : DecidableEq L] [inst_1 : DecidableEq A] {v : Finset L}
+  {E : Finset (L × L)} [inst_2 : MetricSpace L] {h : ℝ},
+  GP.MST.Spanning v E →
+    GP.MST.length E = GP.MST.minimum v →
+      v.Nonempty →
+        0 ≤ h →
+          ∀ (c : L → A),
+            (∀ i ∈ v, ∀ j ∈ v, c i = c j ↔ GP.MST.bottleneck (v ×ˢ v) i j ≤ h) →
+              (Finset.image c v).card = {e ∈ E | h < GP.MST.weight e}.card + 1
+'GP.MST.Spanning.count_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.Reach.insert_cases : ∀ {L : Type} [inst : DecidableEq L] {F : Finset (L × L)} {e : L × L} {x y : L},
+  GP.MST.Reach (insert e F) x y →
+    GP.MST.Reach F x y ∨ GP.MST.Reach F x e.1 ∧ GP.MST.Reach F e.2 y ∨ GP.MST.Reach F x e.2 ∧ GP.MST.Reach F e.1 y
+'GP.MST.Reach.insert_cases' depends on axioms: [propext, Quot.sound]
+@GP.MST.exchange_connected : ∀ {L : Type} [inst : DecidableEq L] {v : Finset L} {E : Finset (L × L)} {e : L × L}
+  {x y : L},
+  GP.MST.Connected v E →
+    e ∈ E → x ∈ v → y ∈ v → ¬GP.MST.Reach (E.erase e) x y → GP.MST.Connected v (insert (x, y) (E.erase e))
+'GP.MST.exchange_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.Spanning.cut : ∀ {L : Type} [inst : DecidableEq L] {v : Finset L} {E : Finset (L × L)} {e : L × L} {x y : L}
+  [inst_1 : MetricSpace L],
+  GP.MST.Spanning v E →
+    GP.MST.length E = GP.MST.minimum v →
+      e ∈ E → x ∈ v → y ∈ v → ¬GP.MST.Reach (E.erase e) x y → GP.MST.weight e ≤ dist x y
+'GP.MST.Spanning.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.Spanning.erased : ∀ {L : Type} [inst : DecidableEq L] {v : Finset L} {E : Finset (L × L)} {e : L × L} {x y : L}
+  [inst_1 : MetricSpace L] {h : ℝ},
+  GP.MST.Spanning v E →
+    GP.MST.length E = GP.MST.minimum v →
+      e ∈ E → h < GP.MST.weight e → GP.MST.Reach (GP.MST.thin (v ×ˢ v) h) x y → GP.MST.Reach (E.erase e) x y
+'GP.MST.Spanning.erased' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.Route.reach_erase : ∀ {L : Type} [inst : DecidableEq L] {E : Finset (L × L)} {e : L × L} {x y : L}
+  [inst_1 : MetricSpace L] {V : Finset L} {w : ℝ},
+  GP.MST.Route E x y V w → e.1 ∉ V ∨ e.2 ∉ V → GP.MST.Reach (E.erase e) x y
+'GP.MST.Route.reach_erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.Route.bounded_of_erasures : ∀ {L : Type} [inst : DecidableEq L] {v : Finset L} {E : Finset (L × L)} {x y : L}
+  [inst_1 : MetricSpace L] {V : Finset L} {w h : ℝ},
+  GP.MST.Route E x y V w →
+    GP.MST.Spanning v E → 0 ≤ h → (∀ f ∈ E, h < GP.MST.weight f → GP.MST.Reach (E.erase f) x y) → w ≤ h
+'GP.MST.Route.bounded_of_erasures' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.Route.tree_max : ∀ {L : Type} [inst : DecidableEq L] {v : Finset L} {E : Finset (L × L)} {x y : L}
+  [inst_1 : MetricSpace L] {V : Finset L} {w : ℝ},
+  GP.MST.Route E x y V w → GP.MST.Spanning v E → w = GP.MST.bottleneck E x y
+'GP.MST.Route.tree_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.Spanning.threshold : ∀ {L : Type} [inst : DecidableEq L] {v : Finset L} {E : Finset (L × L)} {x y : L}
+  [inst_1 : MetricSpace L] {h : ℝ},
+  GP.MST.Spanning v E →
+    GP.MST.length E = GP.MST.minimum v →
+      x ∈ v → y ∈ v → 0 ≤ h → (GP.MST.bottleneck (v ×ˢ v) x y ≤ h ↔ GP.MST.Reach (GP.MST.thin E h) x y)
+'GP.MST.Spanning.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.Spanning.bottleneck_eq : ∀ {L : Type} [inst : DecidableEq L] {v : Finset L} {E : Finset (L × L)} {x y : L}
+  [inst_1 : MetricSpace L],
+  GP.MST.Spanning v E →
+    GP.MST.length E = GP.MST.minimum v → x ∈ v → y ∈ v → GP.MST.bottleneck E x y = GP.MST.bottleneck (v ×ˢ v) x y
+'GP.MST.Spanning.bottleneck_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.Route.mst_max : ∀ {L : Type} [inst : DecidableEq L] {v : Finset L} {E : Finset (L × L)} {x y : L}
+  [inst_1 : MetricSpace L] {V : Finset L} {w : ℝ},
+  GP.MST.Route E x y V w →
+    GP.MST.Spanning v E → GP.MST.length E = GP.MST.minimum v → x ∈ v → y ∈ v → w = GP.MST.bottleneck (v ×ˢ v) x y
+'GP.MST.Route.mst_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.Spanning.edge_eq : ∀ {L : Type} [inst : DecidableEq L] {v : Finset L} {E : Finset (L × L)} {e : L × L}
+  [inst_1 : MetricSpace L],
+  GP.MST.Spanning v E →
+    GP.MST.length E = GP.MST.minimum v → e ∈ E → GP.MST.weight e = GP.MST.bottleneck (v ×ˢ v) e.1 e.2
+'GP.MST.Spanning.edge_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.Adj.ends : ∀ {L : Type} {v : Finset L} {E : Finset (L × L)} {a b : L},
+  GP.MST.Adj E a b → E ⊆ v ×ˢ v → a ∈ v ∧ b ∈ v
+'GP.MST.Adj.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.extract : ∀ {L : Type} [inst : DecidableEq L] {v : Finset L} {E : Finset (L × L)},
+  v.Nonempty → E ⊆ v ×ˢ v → GP.MST.Connected v E → ∃ F, GP.GTree v F ∧ GP.MST.Subedges F E
+'GP.MST.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.orient : ∀ {L : Type} [inst : DecidableEq L] {v : Finset L} {E F : Finset (L × L)},
+  GP.GTree v F →
+    GP.MST.Subedges F E → ∃ j, Set.InjOn j ↑F ∧ Finset.image j F ⊆ E ∧ ∀ (f : L × L), j f = f ∨ j f = f.swap
+'GP.MST.orient' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.connected_size : ∀ {L : Type} [inst : DecidableEq L] {v : Finset L} {E : Finset (L × L)},
+  v.Nonempty → E ⊆ v ×ˢ v → GP.MST.Connected v E → v.card ≤ E.card + 1
+'GP.MST.connected_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.spanning_of_card : ∀ {L : Type} [inst : DecidableEq L] {v : Finset L} {E : Finset (L × L)},
+  E ⊆ v ×ˢ v → GP.MST.Connected v E → E.card + 1 = v.card → GP.MST.Spanning v E
+'GP.MST.spanning_of_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.Spanning.rooted : ∀ {L : Type} [inst : DecidableEq L] {v : Finset L} {E : Finset (L × L)},
+  GP.MST.Spanning v E →
+    v.Nonempty → ∃ F, GP.GTree v F ∧ ∃ j, Set.InjOn j ↑F ∧ Finset.image j F = E ∧ ∀ (f : L × L), j f = f ∨ j f = f.swap
+'GP.MST.Spanning.rooted' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.Spanning.card : ∀ {L : Type} [inst : DecidableEq L] {v : Finset L} {E : Finset (L × L)},
+  GP.MST.Spanning v E → v.Nonempty → E.card + 1 = v.card
+'GP.MST.Spanning.card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.Spanning.simple : ∀ {L : Type} [inst : DecidableEq L] {v : Finset L} {E : Finset (L × L)} {e : L × L},
+  GP.MST.Spanning v E → e ∈ E → e.swap ∉ E
+'GP.MST.Spanning.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.GTree.spanning : ∀ {L : Type} [inst : DecidableEq L] {v : Finset L} {E : Finset (L × L)},
+  GP.GTree v E → GP.MST.Spanning v E
+'GP.GTree.spanning' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.mem_trees : ∀ {L : Type} [inst : DecidableEq L] {v : Finset L} {E : Finset (L × L)},
+  E ∈ GP.MST.trees v ↔ GP.MST.Spanning v E
+'GP.MST.mem_trees' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.trees_nonempty : ∀ {L : Type} [inst : DecidableEq L] {v : Finset L}, v.Nonempty → (GP.MST.trees v).Nonempty
+'GP.MST.trees_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.length_nonneg : ∀ {L : Type} [inst : MetricSpace L] (E : Finset (L × L)), 0 ≤ GP.MST.length E
+'GP.MST.length_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.minimum_nonneg : ∀ {L : Type} [inst : DecidableEq L] [inst_1 : MetricSpace L] (v : Finset L),
+  0 ≤ GP.MST.minimum v
+'GP.MST.minimum_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.minimum_le : ∀ {L : Type} [inst : DecidableEq L] {v : Finset L} {E : Finset (L × L)} [inst_1 : MetricSpace L],
+  GP.MST.Spanning v E → GP.MST.minimum v ≤ GP.MST.length E
+'GP.MST.minimum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.exists_minimum : ∀ {L : Type} [inst : DecidableEq L] {v : Finset L} [inst_1 : MetricSpace L],
+  v.Nonempty → ∃ E, GP.MST.Spanning v E ∧ GP.MST.length E = GP.MST.minimum v
+'GP.MST.exists_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.reorient_length : ∀ {L : Type} [inst : DecidableEq L] {F : Finset (L × L)} [inst_1 : MetricSpace L]
+  (j : L × L → L × L),
+  Set.InjOn j ↑F → (∀ (f : L × L), j f = f ∨ j f = f.swap) → GP.MST.length (Finset.image j F) = GP.MST.length F
+'GP.MST.reorient_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.exists_rooted_minimum : ∀ {L : Type} [inst : DecidableEq L] {v : Finset L} [inst_1 : MetricSpace L],
+  v.Nonempty → ∃ E, GP.GTree v E ∧ GP.MST.length E = GP.MST.minimum v
+'GP.MST.exists_rooted_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.minimum_le_connected : ∀ {L : Type} [inst : DecidableEq L] {v : Finset L} {E : Finset (L × L)}
+  [inst_1 : MetricSpace L], v.Nonempty → E ⊆ v ×ˢ v → GP.MST.Connected v E → GP.MST.minimum v ≤ GP.MST.length E
+'GP.MST.minimum_le_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP.M_nonneg : ∀ (X : Finset GP135.Plane), 0 ≤ GP.M X
+'GP.M_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.M_attained : ∀ {X : Finset GP135.Plane}, X.Nonempty → ∃ E, GP.GTree X E ∧ ∑ e ∈ E, dist e.1 e.2 = GP.M X
+'GP.M_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.M_le : ∀ {X : Finset GP135.Plane} {E : Finset (GP135.Plane × GP135.Plane)},
+  GP.MST.Spanning X E → GP.M X ≤ ∑ e ∈ E, dist e.1 e.2
+'GP.M_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.M_isLeast : ∀ {X : Finset GP135.Plane},
+  X.Nonempty → IsLeast {r | ∃ E, GP.MST.Spanning X E ∧ ∑ e ∈ E, dist e.1 e.2 = r} (GP.M X)
+'GP.M_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP.candidates_nonempty : ∀ (X : Finset GP135.Plane), (GP.candidates X).Nonempty
+'GP.candidates_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP.candidates_bddBelow : ∀ (X : Finset GP135.Plane), BddBelow (GP.candidates X)
+'GP.candidates_bddBelow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.S_le : ∀ {X Y : Finset GP135.Plane}, X ⊆ Y → GP.S X ≤ GP.M Y
+'GP.S_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.le_S : ∀ {X : Finset GP135.Plane} {a : ℝ}, (∀ (Y : Finset GP135.Plane), X ⊆ Y → a ≤ GP.M Y) → a ≤ GP.S X
+'GP.le_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.adj_thin : ∀ {L : Type} [inst : MetricSpace L] {E : Finset (L × L)} {x y : L} {h : ℝ},
+  GP.MST.Adj (GP.MST.thin E h) x y ↔ GP.MST.Adj E x y ∧ dist x y ≤ h
+'GP.MST.adj_thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.thin_mono : ∀ {L : Type} [inst : MetricSpace L] (E : Finset (L × L)) {h k : ℝ},
+  h ≤ k → GP.MST.thin E h ⊆ GP.MST.thin E k
+'GP.MST.thin_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.Route.start : ∀ {L : Type} [inst : DecidableEq L] [inst_1 : MetricSpace L] {E : Finset (L × L)} {x y : L}
+  {V : Finset L} {w : ℝ}, GP.MST.Route E x y V w → x ∈ V
+'GP.MST.Route.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.Route.last : ∀ {L : Type} [inst : DecidableEq L] [inst_1 : MetricSpace L] {E : Finset (L × L)} {x y : L}
+  {V : Finset L} {w : ℝ}, GP.MST.Route E x y V w → y ∈ V
+'GP.MST.Route.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.Route.vertices : ∀ {L : Type} [inst : DecidableEq L] [inst_1 : MetricSpace L] {E : Finset (L × L)} {x y : L}
+  {V : Finset L} {w : ℝ} {v : Finset L}, GP.MST.Route E x y V w → x ∈ v → E ⊆ v ×ˢ v → V ⊆ v
+'GP.MST.Route.vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.Route.nonneg : ∀ {L : Type} [inst : DecidableEq L] [inst_1 : MetricSpace L] {E : Finset (L × L)} {x y : L}
+  {V : Finset L} {w : ℝ}, GP.MST.Route E x y V w → 0 ≤ w
+'GP.MST.Route.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.Route.pos : ∀ {L : Type} [inst : DecidableEq L] [inst_1 : MetricSpace L] {E : Finset (L × L)} {x y : L}
+  {V : Finset L} {w : ℝ}, GP.MST.Route E x y V w → x ≠ y → 0 < w
+'GP.MST.Route.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.Route.weight_mem : ∀ {L : Type} [inst : DecidableEq L] [inst_1 : MetricSpace L] {E : Finset (L × L)} {x y : L}
+  {V : Finset L} {w : ℝ}, GP.MST.Route E x y V w → w ∈ GP.MST.weights E
+'GP.MST.Route.weight_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.Route.suffix : ∀ {L : Type} [inst : DecidableEq L] [inst_1 : MetricSpace L] {E : Finset (L × L)} {x y z : L}
+  {V : Finset L} {w : ℝ}, GP.MST.Route E x y V w → z ∈ V → ∃ U t, GP.MST.Route E z y U t ∧ t ≤ w
+'GP.MST.Route.suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.Route.bounded : ∀ {L : Type} [inst : DecidableEq L] [inst_1 : MetricSpace L] {E : Finset (L × L)} {x y : L}
+  {V : Finset L} {h w : ℝ}, GP.MST.Route E x y V w → w ≤ h → GP.MST.Reach (GP.MST.thin E h) x y
+'GP.MST.Route.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.simple_of_reach : ∀ {L : Type} [inst : DecidableEq L] [inst_1 : MetricSpace L] {E : Finset (L × L)} {x y : L}
+  {h : ℝ}, 0 ≤ h → GP.MST.Reach (GP.MST.thin E h) x y → ∃ V w, GP.MST.Route E x y V w ∧ w ≤ h
+'GP.MST.simple_of_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.Reach.simple : ∀ {L : Type} [inst : DecidableEq L] [inst_1 : MetricSpace L] {E : Finset (L × L)} {x y : L},
+  GP.MST.Reach E x y → ∃ V w, GP.MST.Route E x y V w
+'GP.MST.Reach.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.mem_maxima : ∀ {L : Type} [inst : DecidableEq L] [inst_1 : MetricSpace L] {E : Finset (L × L)} {x y : L}
+  {w : ℝ}, w ∈ GP.MST.maxima E x y ↔ ∃ V, GP.MST.Route E x y V w
+'GP.MST.mem_maxima' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.Reach.optimal : ∀ {L : Type} [inst : DecidableEq L] [inst_1 : MetricSpace L] {E : Finset (L × L)} {x y : L},
+  GP.MST.Reach E x y → ∃ V, GP.MST.Route E x y V (GP.MST.bottleneck E x y)
+'GP.MST.Reach.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.Route.minimal : ∀ {L : Type} [inst : DecidableEq L] [inst_1 : MetricSpace L] {E : Finset (L × L)} {x y : L}
+  {V : Finset L} {w : ℝ}, GP.MST.Route E x y V w → GP.MST.bottleneck E x y ≤ w
+'GP.MST.Route.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.Reach.bottleneck_nonneg : ∀ {L : Type} [inst : DecidableEq L] [inst_1 : MetricSpace L] {E : Finset (L × L)}
+  {x y : L}, GP.MST.Reach E x y → 0 ≤ GP.MST.bottleneck E x y
+'GP.MST.Reach.bottleneck_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.Reach.bottleneck_pos : ∀ {L : Type} [inst : DecidableEq L] [inst_1 : MetricSpace L] {E : Finset (L × L)}
+  {x y : L}, GP.MST.Reach E x y → x ≠ y → 0 < GP.MST.bottleneck E x y
+'GP.MST.Reach.bottleneck_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.Reach.threshold : ∀ {L : Type} [inst : DecidableEq L] [inst_1 : MetricSpace L] {E : Finset (L × L)} {x y : L}
+  {h : ℝ}, GP.MST.Reach E x y → 0 ≤ h → (GP.MST.bottleneck E x y ≤ h ↔ GP.MST.Reach (GP.MST.thin E h) x y)
+'GP.MST.Reach.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.bottleneck_self : ∀ {L : Type} [inst : DecidableEq L] [inst_1 : MetricSpace L] (E : Finset (L × L)) (x : L),
+  GP.MST.bottleneck E x x = 0
+'GP.MST.bottleneck_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.Reach.bottleneck_symm : ∀ {L : Type} [inst : DecidableEq L] [inst_1 : MetricSpace L] {E : Finset (L × L)}
+  {x y : L}, GP.MST.Reach E x y → GP.MST.bottleneck E x y = GP.MST.bottleneck E y x
+'GP.MST.Reach.bottleneck_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.Reach.bottleneck_triangle : ∀ {L : Type} [inst : DecidableEq L] [inst_1 : MetricSpace L] {E : Finset (L × L)}
+  {x y z : L},
+  GP.MST.Reach E x z →
+    GP.MST.Reach E z y → GP.MST.bottleneck E x y ≤ max (GP.MST.bottleneck E x z) (GP.MST.bottleneck E z y)
+'GP.MST.Reach.bottleneck_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.Adj.bottleneck_le : ∀ {L : Type} [inst : DecidableEq L] [inst_1 : MetricSpace L] {E : Finset (L × L)} {x y : L},
+  GP.MST.Adj E x y → GP.MST.bottleneck E x y ≤ dist x y
+'GP.MST.Adj.bottleneck_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.MST.Adj.symm : ∀ {L : Type} {E : Finset (L × L)} {a b : L}, GP.MST.Adj E a b → GP.MST.Adj E b a
+'GP.MST.Adj.symm' depends on axioms: [propext, Quot.sound]
+@GP.MST.Reach.step : ∀ {L : Type} {E : Finset (L × L)} {a b : L}, GP.MST.Adj E a b → GP.MST.Reach E a b
+'GP.MST.Reach.step' depends on axioms: [propext, Quot.sound]
+@GP.MST.Reach.trans : ∀ {L : Type} {E : Finset (L × L)} {a b c : L},
+  GP.MST.Reach E a b → GP.MST.Reach E b c → GP.MST.Reach E a c
+'GP.MST.Reach.trans' depends on axioms: [propext, Quot.sound]
+@GP.MST.Reach.symm : ∀ {L : Type} {E : Finset (L × L)} {a b : L}, GP.MST.Reach E a b → GP.MST.Reach E b a
+'GP.MST.Reach.symm' depends on axioms: [propext, Quot.sound]
+@GP.MST.Reach.map : ∀ {L : Type} {E F : Finset (L × L)} {a b : L},
+  GP.MST.Reach E a b → (∀ e ∈ E, GP.MST.Reach F e.1 e.2) → GP.MST.Reach F a b
+'GP.MST.Reach.map' depends on axioms: [propext, Quot.sound]
+@GP.MST.Reach.mono : ∀ {L : Type} {E F : Finset (L × L)} {a b : L}, GP.MST.Reach E a b → E ⊆ F → GP.MST.Reach F a b
+'GP.MST.Reach.mono' depends on axioms: [propext, Quot.sound]
+@GP.MST.Reach.closed : ∀ {L : Type} {E : Finset (L × L)} {a b : L} {P : L → Prop},
+  GP.MST.Reach E a b → P a → (∀ (i j : L), GP.MST.Adj E i j → P i → P j) → P b
+'GP.MST.Reach.closed' depends on axioms: [propext, Quot.sound]
+@GP.MST.connected_complete : ∀ {L : Type} (v : Finset L), GP.MST.Connected v (v ×ˢ v)
+'GP.MST.connected_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.GTree.nonempty : ∀ {L : Type} [inst : DecidableEq L] {v : Finset L} {E : Finset (L × L)}, GP.GTree v E → v.Nonempty
+'GP.GTree.nonempty' depends on axioms: [propext, Quot.sound]
+@GP.GTree.ends : ∀ {L : Type} [inst : DecidableEq L] {v : Finset L} {E : Finset (L × L)}, GP.GTree v E → E ⊆ v ×ˢ v
+'GP.GTree.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.GTree.fresh : ∀ {L : Type} [inst : DecidableEq L] {v : Finset L} {E : Finset (L × L)} {a b : L},
+  GP.GTree v E → b ∉ v → (a, b) ∉ E
+'GP.GTree.fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.GTree.simple : ∀ {L : Type} [inst : DecidableEq L] {v : Finset L} {E : Finset (L × L)},
+  GP.GTree v E → ∀ {e : L × L}, e ∈ E → e.swap ∉ E
+'GP.GTree.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.GTree.no_loops : ∀ {L : Type} [inst : DecidableEq L] {v : Finset L} {E : Finset (L × L)} {a : L},
+  GP.GTree v E → (a, a) ∉ E
+'GP.GTree.no_loops' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.GTree.card : ∀ {L : Type} [inst : DecidableEq L] {v : Finset L} {E : Finset (L × L)},
+  GP.GTree v E → E.card + 1 = v.card
+'GP.GTree.card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.GTree.connected : ∀ {L : Type} [inst : DecidableEq L] {v : Finset L} {E : Finset (L × L)},
+  GP.GTree v E → GP.MST.Connected v E
+'GP.GTree.connected' depends on axioms: [propext, Quot.sound]
+@GP.Motion.twist_apply : ∀ {L : Type} (c : L → Prop) (x : L → GP135.Plane) (a : ℝ × ℝ) (i : L),
+  (GP.Motion.twist c x) a i = GP.Motion.coeff c a i • GP.Motion.spin (x i)
+'GP.Motion.twist_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.TightSet.tangent : ∀ {L : Type} {u : GP.Ultra L} {s : Finset L} {x : L → GP135.Plane} {e : Finset (L × L)},
+  GP.TightSet u s x e → ∀ {W : L → GP135.Plane}, (GP.Motion.edgeRows x e) W = 0 → GP.Motion.Tangent u s x W
+'GP.TightSet.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Ready.connected : ∀ {L : Type} {u : GP.Ultra L} [inst : Fintype L] [inst_1 : DecidableEq L] {f : GP.Fees u}
+  {r : GP.Trial L},
+  r.Ready f →
+    ∀ (c : L → Prop),
+      (∀ i ∈ r.s, ∀ j ∈ r.s, dist (r.x i) (r.x j) = u.d i j → (c i ↔ c j)) → ∀ i ∈ r.s, ∀ j ∈ r.s, c i ↔ c j
+'GP.Trial.Ready.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Ready.linked : ∀ {L : Type} {u : GP.Ultra L} {e : Finset (L × L)} [inst : Fintype L] [inst_1 : DecidableEq L]
+  {f : GP.Fees u} {r : GP.Trial L}, r.Ready f → GP.TightSet u r.s r.x e → GP.Linked r.s e
+'GP.Trial.Ready.linked' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Ready.constant : ∀ {L : Type} {u : GP.Ultra L} [inst : Fintype L] [inst_1 : DecidableEq L] {f : GP.Fees u}
+  {r : GP.Trial L},
+  r.Ready f →
+    ∀ {W : L → GP135.Plane} {σ : ℕ → ℝ} {v : ℕ → GP135.Plane},
+      GP.Motion.Tangent u r.s r.x W →
+        r.FixedBases W → r.SlideRate σ → r.Fit W σ v → GP.Motion.Parallel r.z v r.E → ∀ i ∈ r.s, ∀ j ∈ r.s, W i = W j
+'GP.Trial.Ready.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Ready.edge_lower : ∀ {L : Type} {u : GP.Ultra L} {e : Finset (L × L)} [inst : Fintype L]
+  [inst_1 : DecidableEq L] {f : GP.Fees u} {r : GP.Trial L},
+  r.Ready f → GP.TightSet u r.s r.x e → 2 * r.s.card ≤ e.card + 3
+'GP.Trial.Ready.edge_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP.Motion.cross_inner : ∀ (a b : GP135.Plane), GP.Motion.cross a b = inner (GP.Motion.spin a) b
+'GP.Motion.cross_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP.Motion.pythagoras : ∀ (a b : GP135.Plane), GP.Motion.cross a b ^ 2 + inner a b ^ 2 = ‖a‖ ^ 2 * ‖b‖ ^ 2
+'GP.Motion.pythagoras' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Motion.two_fixed : ∀ {a b c v : GP135.Plane},
+  ‖a‖ = 1 → ‖b‖ = 1 → ‖c‖ = 1 → a + b + c = 0 → GP.Motion.cross a v = 0 → GP.Motion.cross b v = 0 → v = 0
+'GP.Motion.two_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Motion.Parallel.fixed : ∀ {E : Finset (ℕ × ℕ)} {z v : ℕ → GP135.Plane},
+  GP.Motion.Parallel z v E →
+    ∀ {i j : ℕ}, j ∈ GP.neighbors E i → v j = 0 → GP.Motion.cross (GP.arm (z i) (z j)) (v i) = 0
+'GP.Motion.Parallel.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Motion.peel : ∀ {V : Finset ℕ} {E : Finset (ℕ × ℕ)},
+  GP.GTree V E →
+    ∀ (bad : ℕ → Prop),
+      (∀ i ∈ V, bad i → ∃ j k, j ≠ k ∧ GP.MST.Adj E i j ∧ GP.MST.Adj E i k ∧ bad j ∧ bad k) → ∀ i ∈ V, ¬bad i
+'GP.Motion.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Full.pos_adj : ∀ {L : Type} {r : GP.Trial L}, r.Full → ∀ {i j : ℕ}, j ∈ GP.neighbors r.E i → r.z i ≠ r.z j
+'GP.Trial.Full.pos_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Balanced.fixed : ∀ {L : Type} {r : GP.Trial L},
+  r.Balanced →
+    r.Full →
+      GP.GTree r.V r.E →
+        ∀ {v : ℕ → GP135.Plane}, GP.Motion.Parallel r.z v r.E → (∀ i ∈ r.K, v i = 0) → ∀ i ∈ r.V, v i = 0
+'GP.Trial.Balanced.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.GTree.incident_sum : ∀ {V : Finset ℕ} {E : Finset (ℕ × ℕ)},
+  GP.GTree V E → ∀ (F : ℕ → ℕ → ℝ), ∑ i ∈ V, ∑ j ∈ GP.neighbors E i, F i j = ∑ e ∈ E, (F e.1 e.2 + F e.2 e.1)
+'GP.GTree.incident_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.tip_eq : ∀ {L : Type} {r : GP.Trial L} {i j : ℕ}, GP.neighbors r.E i = {j} → r.tip i = GP.arm (r.z j) (r.z i)
+'GP.Trial.tip_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Balanced.tip : ∀ {L : Type} {r : GP.Trial L}, r.Balanced → ∀ {i : ℕ}, i ∈ r.I → r.tip i = 0
+'GP.Trial.Balanced.tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.weighted_rows : ∀ {L : Type} (r : GP.Trial L),
+  GP.GTree r.V r.E →
+    ∀ (v : ℕ → GP135.Plane), r.weighted ((GP.Motion.rows r.z r.E) v) = ∑ i ∈ r.V, GP.Motion.cross (r.tip i) (v i)
+'GP.Trial.weighted_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Balanced.flux : ∀ {L : Type} {r : GP.Trial L},
+  r.Balanced →
+    GP.GTree r.V r.E →
+      r.K ⊆ r.V →
+        ∀ (v : ℕ → GP135.Plane),
+          r.weighted ((GP.Motion.rows r.z r.E) v) = ∑ i ∈ r.K, inner (GP.Motion.spin (r.tip i)) (v i)
+'GP.Trial.Balanced.flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Full.weighted_surj : ∀ {L : Type} {r : GP.Trial L}, r.Full → r.K ⊆ r.V → Function.Surjective ⇑r.weighted
+'GP.Trial.Full.weighted_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Balanced.image : ∀ {L : Type} {r : GP.Trial L},
+  r.Balanced → r.Full → GP.GTree r.V r.E → r.K ⊆ r.V → LinearMap.range r.internalRows = LinearMap.ker r.weighted
+'GP.Trial.Balanced.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Balanced.compatible : ∀ {L : Type} {r : GP.Trial L},
+  r.Balanced →
+    r.Full →
+      GP.GTree r.V r.E →
+        r.K ⊆ r.V →
+          ∀ (v : ℕ → GP135.Plane),
+            (∃ w, (∀ i ∈ r.K, w i = v i) ∧ GP.Motion.Parallel r.z w r.E) ↔
+              ∑ i ∈ r.K, inner (GP.Motion.spin (r.tip i)) (v i) = 0
+'GP.Trial.Balanced.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP.Motion.cross_add : ∀ (x y z : GP135.Plane), GP.Motion.cross x (y + z) = GP.Motion.cross x y + GP.Motion.cross x z
+'GP.Motion.cross_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP.Motion.cross_smul : ∀ (x y : GP135.Plane) (a : ℝ), GP.Motion.cross x (a • y) = a * GP.Motion.cross x y
+'GP.Motion.cross_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP.Motion.smul_cross : ∀ (x y : GP135.Plane) (a : ℝ), GP.Motion.cross (a • x) y = a * GP.Motion.cross x y
+'GP.Motion.smul_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Motion.of_cross_zero : ∀ {d v : GP135.Plane}, d ≠ 0 → GP.Motion.cross d v = 0 → ∃ c, v = c • d
+'GP.Motion.of_cross_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP.Motion.spin_orthog : ∀ (x : GP135.Plane), inner x (GP.Motion.spin x) = 0
+'GP.Motion.spin_orthog' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP.Motion.spin_sub : ∀ (x y : GP135.Plane), GP.Motion.spin (x - y) = GP.Motion.spin x - GP.Motion.spin y
+'GP.Motion.spin_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP.Motion.spin_inj : Function.Injective GP.Motion.spin
+'GP.Motion.spin_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Motion.positive_small : ∀ {p : ℝ → Prop}, (∀ᶠ (t : ℝ) in nhds 0, p t) → ∃ t, 0 < t ∧ t < 1 ∧ p t ∧ p (-t)
+'GP.Motion.positive_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Motion.move_zero : ∀ {ι : Type} (x w : ι → GP135.Plane) (i : ι), GP.Motion.move x w 0 i = x i
+'GP.Motion.move_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Motion.move_cont : ∀ {ι : Type} (x w : ι → GP135.Plane) (i : ι), Continuous fun t => GP.Motion.move x w t i
+'GP.Motion.move_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Motion.move_sub : ∀ {ι : Type} (x w : ι → GP135.Plane) (t : ℝ) (i j : ι),
+  GP.Motion.move x w t i - GP.Motion.move x w t j = x i - x j + t • (w i - w j)
+'GP.Motion.move_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Motion.move_sq : ∀ {ι : Type} (x w : ι → GP135.Plane) (t : ℝ) (i j : ι),
+  dist (GP.Motion.move x w t i) (GP.Motion.move x w t j) ^ 2 =
+    dist (x i) (x j) ^ 2 + 2 * t * inner (x i - x j) (w i - w j) + (t * dist (w i) (w j)) ^ 2
+'GP.Motion.move_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Motion.move_inj : ∀ {ι : Type} {x : ι → GP135.Plane} {a : Finset ι},
+  Set.InjOn x ↑a → ∀ (w : ι → GP135.Plane), ∀ᶠ (t : ℝ) in nhds 0, Set.InjOn (GP.Motion.move x w t) ↑a
+'GP.Motion.move_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Motion.Along.pull : ∀ {ι : Type} {z z' v : ι → GP135.Plane} {E : Finset (ι × ι)},
+  GP.Motion.Along z z' E → GP.Motion.Parallel z' v E → GP.Motion.Parallel z v E
+'GP.Motion.Along.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Motion.Along.pos : ∀ {ι : Type} {z z' : ι → GP135.Plane} {E : Finset (ι × ι)},
+  GP.Motion.Along z z' E → (∀ e ∈ E, z e.1 ≠ z e.2) → ∀ e ∈ E, z' e.1 ≠ z' e.2
+'GP.Motion.Along.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Motion.Parallel.small : ∀ {ι : Type} {x w : ι → GP135.Plane} {E : Finset (ι × ι)},
+  GP.Motion.Parallel x w E → (∀ e ∈ E, x e.1 ≠ x e.2) → ∀ᶠ (t : ℝ) in nhds 0, GP.Motion.Along x (GP.Motion.move x w t) E
+'GP.Motion.Parallel.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Motion.total_mid : ∀ {ι : Type} {x w : ι → GP135.Plane} {E : Finset (ι × ι)} {t : ℝ},
+  GP.Motion.Along x (GP.Motion.move x w t) E →
+    GP.Motion.Along x (GP.Motion.move x w (-t)) E →
+      (∀ e ∈ E, x e.1 ≠ x e.2) →
+        GP.total E (GP.Motion.move x w t) + GP.total E (GP.Motion.move x w (-t)) = 2 * GP.total E x
+'GP.Motion.total_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Motion.Tangent.small : ∀ {ι : Type} {x w : ι → GP135.Plane} {u : GP.Ultra ι} {s : Finset ι},
+  GP.Motion.Tangent u s x w →
+    GP.Spaced u s x → ∀ᶠ (t : ℝ) in nhds 0, GP.Spaced u s (GP.Motion.move x w t) ∧ GP.Motion.Survives u s x w t
+'GP.Motion.Tangent.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.shorter_leaf : ∀ {L : Type} {r : GP.Trial L} {i j : ℕ},
+  GP.neighbors r.E i = {j} →
+    ∀ {z' : ℕ → GP135.Plane},
+      (∀ (b : ℕ), b ≠ i → z' b = r.z b) → dist (z' i) (z' j) < dist (r.z i) (r.z j) → GP.total r.E z' < r.T
+'GP.Trial.shorter_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Ready.small : ∀ {L : Type} {r : GP.Trial L} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L}
+  {f : GP.Fees u} {W : L → GP135.Plane} {σ : ℕ → ℝ} {v : ℕ → GP135.Plane},
+  r.Ready f →
+    GP.Motion.Tangent u r.s r.x W →
+      r.FixedBases W →
+        r.SlideRate σ →
+          r.Fit W σ v →
+            GP.Motion.Parallel r.z v r.E →
+              ∀ᶠ (t : ℝ) in nhds 0,
+                (r.act W σ v t).Ready f ∧ GP.Motion.Survives u r.s r.x W t ∧ (r.act W σ v t).D f = r.D f
+'GP.Trial.Ready.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Ready.neighbor : ∀ {L : Type} {r : GP.Trial L} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L}
+  {f : GP.Fees u}, r.Ready f → ∀ a ∈ r.s, ∃ b ∈ r.s, a ≠ b ∧ dist (r.x a) (r.x b) = u.d a b
+'GP.Trial.Ready.neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Ready.same_rate_neighbor : ∀ {L : Type} {r : GP.Trial L} [inst : Fintype L] [inst_1 : DecidableEq L]
+  {u : GP.Ultra L} {f : GP.Fees u} {W : L → GP135.Plane} {σ : ℕ → ℝ} {v : ℕ → GP135.Plane},
+  r.Ready f →
+    GP.Motion.Tangent u r.s r.x W →
+      r.FixedBases W →
+        r.SlideRate σ →
+          r.Fit W σ v →
+            GP.Motion.Parallel r.z v r.E → ∀ a ∈ r.s, ∃ b ∈ r.s, a ≠ b ∧ dist (r.x a) (r.x b) = u.d a b ∧ W a = W b
+'GP.Trial.Ready.same_rate_neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Motion.touch : ∀ {p z d : GP135.Plane} {b : ℝ},
+  z ≠ p → (∀ᶠ (t : ℝ) in nhds 0, dist p z + t * b ≤ dist (p + t • d) z) → inner (GP.arm z p) d = b
+'GP.Motion.touch' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.T_leaf : ∀ {L : Type} {r : GP.Trial L} {i j : ℕ},
+  GP.GTree r.V r.E →
+    GP.neighbors r.E i = {j} →
+      ∀ (d : GP135.Plane) (t : ℝ),
+        (r.act 0 (GP.Trial.unitAt i) (GP.Trial.moveAt i d) t).T - r.T =
+          dist (r.z i + t • d) (r.z j) - dist (r.z i) (r.z j)
+'GP.Trial.T_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.R_leaf : ∀ {L : Type} {r : GP.Trial L} {i : ℕ} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L},
+  i ∈ r.K →
+    ∀ (f : GP.Fees u) (d : GP135.Plane) (t : ℝ),
+      (r.act 0 (GP.Trial.unitAt i) (GP.Trial.moveAt i d) t).R f - r.R f = t * r.baseCost f i
+'GP.Trial.R_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.TopD.stationary : ∀ {L : Type} {r : GP.Trial L} {i : ℕ} [inst : Fintype L] [inst_1 : DecidableEq L]
+  {u : GP.Ultra L} {f : GP.Fees u},
+  r.TopD f →
+    r.Valid u →
+      r.Trim →
+        r.Full → GP.GTree r.V r.E → i ∈ r.K → (r.P i).Open → inner (r.tip i) (r.baseVec i) = GP135.q * r.baseCost f i
+'GP.Trial.TopD.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.TopD.slope : ∀ {L : Type} {r : GP.Trial L} {i : ℕ} [inst : Fintype L] [inst_1 : DecidableEq L]
+  {u : GP.Ultra L} {f : GP.Fees u},
+  r.TopD f →
+    r.Valid u →
+      r.Trim →
+        r.Full →
+          GP.GTree r.V r.E →
+            i ∈ r.K →
+              (r.P i).Open →
+                inner (r.tip i) (r.baseDir i) = GP135.q * (r.baseCost f i / u.d (r.P i).a (r.P i).b) ∧
+                  |inner (r.tip i) (r.baseDir i)| ≤ GP135.q ∧ 1 / 2 ≤ |inner (GP.Motion.spin (r.tip i)) (r.baseDir i)|
+'GP.Trial.TopD.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.TopD.locked : ∀ {L : Type} {r : GP.Trial L} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L}
+  {f : GP.Fees u},
+  r.TopD f →
+    r.Valid u →
+      r.Trim →
+        r.Full → GP.GTree r.V r.E → r.Balanced → (∀ i ∈ r.K, ∀ j ∈ r.K, (r.P i).Open → (r.P j).Open → i = j) → r.Locked
+'GP.Trial.TopD.locked' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.TopD.edge_lemma : ∀ {L : Type} {r : GP.Trial L} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L}
+  {f : GP.Fees u},
+  r.TopD f →
+    r.Valid u →
+      r.Trim →
+        r.Full →
+          GP.GTree r.V r.E →
+            r.Balanced →
+              Set.InjOn r.z ↑r.K →
+                (∀ i ∈ r.K, ∀ j ∈ r.K, (r.P i).Open → (r.P j).Open → i = j) →
+                  ∀ {e : Finset (L × L)}, GP.TightSet u r.s r.x e → 2 * r.s.card ≤ e.card + 3 ∧ GP.Linked r.s e
+'GP.Trial.TopD.edge_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Best.locked : ∀ {L : Type} {r : GP.Trial L} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L}
+  {f : GP.Fees u}, r.Best f → r.Trim → r.Full → GP.GTree r.V r.E → r.Balanced → r.Locked
+'GP.Trial.Best.locked' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Best.motion_balanced : ∀ {L : Type} {r : GP.Trial L} [inst : Fintype L] [inst_1 : DecidableEq L]
+  {u : GP.Ultra L} {f : GP.Fees u},
+  r.Best f →
+    r.Trim →
+      r.Full →
+        GP.GTree r.V r.E →
+          r.Balanced →
+            Set.InjOn r.z ↑r.K →
+              ∀ {e : Finset (L × L)},
+                GP.TightSet u r.s r.x e →
+                  (2 * r.s.card ≤ e.card + 3 ∧ GP.Linked r.s e) ∧
+                    ∀ i ∈ r.K, ∀ j ∈ r.K, (r.P i).Open → (r.P j).Open → i = j
+'GP.Trial.Best.motion_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Pin.slide_a : ∀ {L : Type} (p : GP.Pin L) (s t : ℝ), (p.slide s t).a = p.a
+'GP.Pin.slide_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Pin.slide_b : ∀ {L : Type} (p : GP.Pin L) (s t : ℝ), (p.slide s t).b = p.b
+'GP.Pin.slide_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Pin.slide_t : ∀ {L : Type} (p : GP.Pin L) (s t : ℝ), (p.slide s t).t = p.t + t * s
+'GP.Pin.slide_t' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Pin.slide_zero : ∀ {L : Type} (p : GP.Pin L) (t : ℝ), p.slide 0 t = p
+'GP.Pin.slide_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Pin.vertex_not_open : ∀ {L : Type} (a : L), ¬(GP.Pin.vertex a).Open
+'GP.Pin.vertex_not_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Pin.small_slide : ∀ {L : Type} {p : GP.Pin L}, p.Open → ∀ (s : ℝ), ∀ᶠ (t : ℝ) in nhds 0, (p.slide s t).Open
+'GP.Pin.small_slide' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Pin.slide_pt : ∀ {L : Type} (p : GP.Pin L) {x W : L → GP135.Plane},
+  W p.a = 0 →
+    W p.b = 0 → ∀ (s t : ℝ), (p.slide s t).pt (GP.Motion.move x W t) = p.pt x + t • (W p.a + s • (x p.b - x p.a))
+'GP.Pin.slide_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.zero_fixed : ∀ {L : Type} (r : GP.Trial L), r.FixedBases 0
+'GP.Trial.zero_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.zero_slide : ∀ {L : Type} (r : GP.Trial L), r.SlideRate 0
+'GP.Trial.zero_slide' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Trim.small_open : ∀ {L : Type} {r : GP.Trial L} {σ : ℕ → ℝ},
+  r.Trim →
+    r.SlideRate σ → ∀ (W : L → GP135.Plane) (v : ℕ → GP135.Plane), ∀ᶠ (t : ℝ) in nhds 0, r.SameOpen (r.act W σ v t)
+'GP.Trial.Trim.small_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Trim.acted : ∀ {L : Type} {r : GP.Trial L} {W : L → GP135.Plane} {σ : ℕ → ℝ} {v : ℕ → GP135.Plane} {t : ℝ},
+  r.Trim → r.SlideRate σ → r.SameOpen (r.act W σ v t) → (r.act W σ v t).Trim
+'GP.Trial.Trim.acted' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.SameOpen.slide_pull : ∀ {L : Type} {r : GP.Trial L} {W : L → GP135.Plane} {σ : ℕ → ℝ} {v : ℕ → GP135.Plane}
+  {t : ℝ}, r.SameOpen (r.act W σ v t) → ∀ {τ : ℕ → ℝ}, (r.act W σ v t).SlideRate τ → r.SlideRate τ
+'GP.Trial.SameOpen.slide_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Fit.zero_pull : ∀ {L : Type} {r : GP.Trial L} {W : L → GP135.Plane} {σ : ℕ → ℝ} {v : ℕ → GP135.Plane} {t : ℝ},
+  r.FixedBases W →
+    r.SameOpen (r.act W σ v t) →
+      ∀ {τ : ℕ → ℝ} {w : ℕ → GP135.Plane}, (r.act W σ v t).SlideRate τ → (r.act W σ v t).Fit 0 τ w → r.Fit 0 τ w
+'GP.Trial.Fit.zero_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Valid.acted : ∀ {L : Type} {r : GP.Trial L} {W : L → GP135.Plane} {σ : ℕ → ℝ} {v : ℕ → GP135.Plane} {t : ℝ}
+  [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L},
+  r.Valid u →
+    r.Trim →
+      r.FixedBases W →
+        r.SlideRate σ →
+          r.Fit W σ v → GP.Spaced u r.s (GP.Motion.move r.x W t) → r.SameOpen (r.act W σ v t) → (r.act W σ v t).Valid u
+'GP.Trial.Valid.acted' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Valid.small : ∀ {L : Type} {r : GP.Trial L} {W : L → GP135.Plane} {σ : ℕ → ℝ} {v : ℕ → GP135.Plane}
+  [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L},
+  r.Valid u →
+    r.Trim →
+      GP.Motion.Tangent u r.s r.x W →
+        r.FixedBases W →
+          r.SlideRate σ →
+            r.Fit W σ v →
+              ∀ᶠ (t : ℝ) in nhds 0,
+                (r.act W σ v t).Valid u ∧
+                  (r.act W σ v t).Trim ∧ r.SameOpen (r.act W σ v t) ∧ GP.Motion.Survives u r.s r.x W t
+'GP.Trial.Valid.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.R_mid : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} (r : GP.Trial L)
+  (f : GP.Fees u) (W : L → GP135.Plane) (σ : ℕ → ℝ) (v : ℕ → GP135.Plane) (t : ℝ),
+  (r.act W σ v t).R f + (r.act W σ v (-t)).R f = 2 * r.R f
+'GP.Trial.R_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.R_still : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} (r : GP.Trial L)
+  (f : GP.Fees u) (W : L → GP135.Plane) (v : ℕ → GP135.Plane) (t : ℝ), (r.act W 0 v t).R f = r.R f
+'GP.Trial.R_still' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.T_mid : ∀ {L : Type} {r : GP.Trial L} {v : ℕ → GP135.Plane} {t : ℝ},
+  r.Full →
+    ∀ (W : L → GP135.Plane) (σ : ℕ → ℝ),
+      GP.Motion.Along r.z (GP.Motion.move r.z v t) r.E →
+        GP.Motion.Along r.z (GP.Motion.move r.z v (-t)) r.E → (r.act W σ v t).T + (r.act W σ v (-t)).T = 2 * r.T
+'GP.Trial.T_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.D_mid : ∀ {L : Type} {r : GP.Trial L} {v : ℕ → GP135.Plane} {t : ℝ} [inst : Fintype L]
+  [inst_1 : DecidableEq L] {u : GP.Ultra L},
+  r.Full →
+    ∀ (f : GP.Fees u) (W : L → GP135.Plane) (σ : ℕ → ℝ),
+      GP.Motion.Along r.z (GP.Motion.move r.z v t) r.E →
+        GP.Motion.Along r.z (GP.Motion.move r.z v (-t)) r.E → (r.act W σ v t).D f + (r.act W σ v (-t)).D f = 2 * r.D f
+'GP.Trial.D_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.A_mid : ∀ {L : Type} (r : GP.Trial L) (u : GP.Ultra L) (W : L → GP135.Plane) (σ : ℕ → ℝ) (v : ℕ → GP135.Plane)
+  (t : ℝ),
+  2 * r.A u - ((r.act W σ v t).A u + (r.act W σ v (-t)).A u) = ∑ i ∈ r.K, 2 * (u.d (r.P i).a (r.P i).b * t * σ i) ^ 2
+'GP.Trial.A_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Locked.acted : ∀ {L : Type} {r : GP.Trial L} {W : L → GP135.Plane} {σ : ℕ → ℝ} {v : ℕ → GP135.Plane} {t : ℝ},
+  r.Locked →
+    r.FixedBases W →
+      r.SameOpen (r.act W σ v t) → GP.Motion.Along r.z (GP.Motion.move r.z v t) r.E → (r.act W σ v t).Locked
+'GP.Trial.Locked.acted' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.TopD.mid : ∀ {L : Type} {r : GP.Trial L} {W : L → GP135.Plane} {σ : ℕ → ℝ} {v : ℕ → GP135.Plane} {t : ℝ}
+  [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {f : GP.Fees u},
+  r.TopD f →
+    r.Full →
+      GP.Motion.Along r.z (GP.Motion.move r.z v t) r.E →
+        GP.Motion.Along r.z (GP.Motion.move r.z v (-t)) r.E →
+          (r.act W σ v t).Valid u →
+            (r.act W σ v (-t)).Valid u → (r.act W σ v t).D f = r.D f ∧ (r.act W σ v (-t)).D f = r.D f
+'GP.Trial.TopD.mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Best.no_slide : ∀ {L : Type} {r : GP.Trial L} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L}
+  {f : GP.Fees u},
+  r.Best f →
+    r.Trim →
+      r.Full →
+        ∀ (σ : ℕ → ℝ) (v : ℕ → GP135.Plane),
+          r.SlideRate σ → r.Fit 0 σ v → GP.Motion.Parallel r.z v r.E → ∀ i ∈ r.K, σ i = 0
+'GP.Trial.Best.no_slide' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.tight_exists : ∀ {L : Type} [inst : Fintype L] (u : GP.Ultra L) (s : Finset L) (x : L → GP135.Plane),
+  ∃ E, GP.TightSet u s x E
+'GP.tight_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Best.full_balanced : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {f : GP.Fees u}
+  {r : GP.Trial L},
+  r.Best f →
+    GP.GTree r.V r.E →
+      r.Full ∧
+        (∀ i ∈ r.I, ∑ j ∈ GP.neighbors r.E i, GP.arm (r.z i) (r.z j) = 0) ∧
+          ∀ i ∈ r.I, ∀ (l : GP135.Plane →ₗ[ℝ] ℝ), l ≠ 0 → ∃ j ∈ GP.neighbors r.E i, l (r.z i) < l (r.z j)
+'GP.Trial.Best.full_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Valid.triangle : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {r : GP.Trial L},
+  r.Valid u →
+    ∀ (f : GP.Fees u),
+      r.Full →
+        GP.GTree r.V r.E →
+          ∀ {b : GP135.Tri} {v : Fin 3 → L},
+            (∀ (i : Fin 3), v i ∈ r.s) →
+              (∀ i ∈ r.s, ∃ j, v j = i) →
+                (∀ (i : Fin 3), b i = r.x (v i)) →
+                  (∀ (i j : Fin 3), dist (b i) (b j) = u.d (v i) (v j)) →
+                    (∀ i ∈ r.I, GP.Hull.InsideAll r.s r.x (r.z i)) → GP135.q * r.R f ≤ r.T
+'GP.Trial.Valid.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Best.impossible : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {f : GP.Fees u}
+  {r : GP.Trial L}, r.Best f → r.Trim → GP.GTree r.V r.E → False
+'GP.Trial.Best.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.network : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} (f : GP.Fees u)
+  (r : GP.Trial L), r.Valid u → GP135.q * r.R f ≤ r.T
+'GP.network' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Spaced.injOn : ∀ {L : Type} {u : GP.Ultra L} {s : Finset L} {x : L → GP135.Plane}, GP.Spaced u s x → Set.InjOn x ↑s
+'GP.Spaced.injOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Spaced.two_step : ∀ {L : Type} {u : GP.Ultra L} {s : Finset L} {x : L → GP135.Plane},
+  GP.Spaced u s x →
+    ∀ {i j k : L},
+      i ∈ s →
+        j ∈ s →
+          k ∈ s → dist (x i) (x j) = u.d i j → dist (x i) (x j) ≤ dist (x k) (x i) ∨ dist (x i) (x j) ≤ dist (x k) (x j)
+'GP.Spaced.two_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP.dist_line_sq : ∀ (X A B : GP135.Plane) (t : ℝ),
+  dist X ((AffineMap.lineMap A B) t) ^ 2 = (1 - t) * dist X A ^ 2 + t * dist X B ^ 2 - t * (1 - t) * dist A B ^ 2
+'GP.dist_line_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Pin.rev_a : ∀ {L : Type} (P : GP.Pin L), P.rev.a = P.b
+'GP.Pin.rev_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Pin.rev_b : ∀ {L : Type} (P : GP.Pin L), P.rev.b = P.a
+'GP.Pin.rev_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Pin.rev_t : ∀ {L : Type} (P : GP.Pin L), P.rev.t = 1 - P.t
+'GP.Pin.rev_t' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Pin.rev_rev : ∀ {L : Type} (P : GP.Pin L), P.rev.rev = P
+'GP.Pin.rev_rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Pin.rev_pt : ∀ {L : Type} (P : GP.Pin L) (x : L → GP135.Plane), P.rev.pt x = P.pt x
+'GP.Pin.rev_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Pin.rev_cost : ∀ {L : Type} {u : GP.Ultra L} [inst : Fintype L] [inst_1 : DecidableEq L] (P : GP.Pin L)
+  (f : GP.Fees u) (B : Finset L), P.rev.cost f B = P.cost f B
+'GP.Pin.rev_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Pin.Valid.rev : ∀ {L : Type} {u : GP.Ultra L} {s : Finset L} {x : L → GP135.Plane} {P : GP.Pin L},
+  P.Valid u s x → P.rev.Valid u s x
+'GP.Pin.Valid.rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Pin.Open.rev : ∀ {L : Type} {P : GP.Pin L}, P.Open → P.rev.Open
+'GP.Pin.Open.rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Pin.Valid.dist_a : ∀ {L : Type} {u : GP.Ultra L} {s : Finset L} {x : L → GP135.Plane} {P : GP.Pin L},
+  P.Valid u s x → dist (P.pt x) (x P.a) = P.t * dist (x P.a) (x P.b)
+'GP.Pin.Valid.dist_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Pin.Valid.dist_b : ∀ {L : Type} {u : GP.Ultra L} {s : Finset L} {x : L → GP135.Plane} {P : GP.Pin L},
+  P.Valid u s x → dist (P.pt x) (x P.b) = (1 - P.t) * dist (x P.a) (x P.b)
+'GP.Pin.Valid.dist_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Pin.Valid.endpoint : ∀ {L : Type} {u : GP.Ultra L} {s : Finset L} {x : L → GP135.Plane} {P : GP.Pin L},
+  P.Valid u s x → ¬P.Open → P.pt x = x P.a ∨ P.pt x = x P.b
+'GP.Pin.Valid.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.noVertex : ∀ {L : Type} {u : GP.Ultra L} {s : Finset L} {x : L → GP135.Plane},
+  GP.Spaced u s x → ∀ {P : GP.Pin L}, P.Valid u s x → P.Open → ∀ {i : L}, i ∈ s → P.pt x ≠ x i
+'GP.noVertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.nearest_endpoint : ∀ {L : Type} {u : GP.Ultra L} {s : Finset L} {x : L → GP135.Plane},
+  GP.Spaced u s x →
+    ∀ {P : GP.Pin L},
+      P.Valid u s x →
+        P.Open →
+          ∀ {i : L},
+            i ∈ s → dist (P.pt x) (x i) ≤ min (dist (P.pt x) (x P.a)) (dist (P.pt x) (x P.b)) → i = P.a ∨ i = P.b
+'GP.nearest_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.planar : ∀ {L : Type} {u : GP.Ultra L} {s : Finset L} {x : L → GP135.Plane},
+  GP.Spaced u s x → ∀ {P Q : GP.Pin L}, P.Valid u s x → Q.Valid u s x → P.Open → P.pt x = Q.pt x → P = Q ∨ P = Q.rev
+'GP.planar' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Motion.pad_in : ∀ {ι V : Type} [inst : AddCommGroup V] [inst_1 : Module ℝ V] {s : Finset ι} (f : { x // x ∈ s } → V)
+  {i : ι} (hi : i ∈ s), (GP.Motion.pad s) f i = f ⟨i, hi⟩
+'GP.Motion.pad_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Motion.pad_out : ∀ {ι V : Type} [inst : AddCommGroup V] [inst_1 : Module ℝ V] {s : Finset ι}
+  (f : { x // x ∈ s } → V) {i : ι}, i ∉ s → (GP.Motion.pad s) f i = 0
+'GP.Motion.pad_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Motion.dim_plane : ∀ {ι : Type} (s : Finset ι), Module.finrank ℝ ({ x // x ∈ s } → GP135.Plane) = 2 * s.card
+'GP.Motion.dim_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Motion.dim_scalar : ∀ {ι : Type} (s : Finset ι), Module.finrank ℝ ({ x // x ∈ s } → ℝ) = s.card
+'GP.Motion.dim_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Motion.rows_zero : ∀ {ι : Type} {z v : ι → GP135.Plane} {E : Finset (ι × ι)},
+  (GP.Motion.rows z E) v = 0 ↔ GP.Motion.Parallel z v E
+'GP.Motion.rows_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Motion.Parallel.sub : ∀ {ι : Type} {z v w : ι → GP135.Plane} {E : Finset (ι × ι)},
+  GP.Motion.Parallel z v E → GP.Motion.Parallel z w E → GP.Motion.Parallel z (v - w) E
+'GP.Motion.Parallel.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.mem_sliders : ∀ {L : Type} {r : GP.Trial L} {i : ℕ}, i ∈ r.sliders ↔ i ∈ r.K ∧ (r.P i).Open
+'GP.Trial.mem_sliders' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.rates_allowed : ∀ {L : Type} (r : GP.Trial L) (d : r.Aux), r.SlideRate (r.rates d)
+'GP.Trial.rates_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.complete_fit : ∀ {L : Type} (r : GP.Trial L) (W : L → GP135.Plane) (d : r.Aux),
+  r.Fit W (r.rates d) (r.complete (W, d))
+'GP.Trial.complete_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.dim_aux : ∀ {L : Type} (r : GP.Trial L), Module.finrank ℝ r.Aux = 2 * r.I.card + r.sliders.card
+'GP.Trial.dim_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Full.dim_rods : ∀ {L : Type} {r : GP.Trial L},
+  r.Full → r.K ⊆ r.V → Module.finrank ℝ ({ x // x ∈ r.E } → ℝ) = 2 * r.I.card + 1
+'GP.Trial.Full.dim_rods' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Locked.inj : ∀ {L : Type} {r : GP.Trial L}, r.Locked → Function.Injective ⇑r.pureRows
+'GP.Trial.Locked.inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Locked.count : ∀ {L : Type} {r : GP.Trial L}, r.Locked → r.Full → r.K ⊆ r.V → r.sliders.card ≤ 1
+'GP.Trial.Locked.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Locked.one : ∀ {L : Type} {r : GP.Trial L},
+  r.Locked → r.Full → r.K ⊆ r.V → ∀ i ∈ r.K, ∀ j ∈ r.K, (r.P i).Open → (r.P j).Open → i = j
+'GP.Trial.Locked.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Locked.complete_unique : ∀ {L : Type} {r : GP.Trial L},
+  r.Locked →
+    r.Full →
+      r.K ⊆ r.V → r.sliders.Nonempty → ∀ (W : L → GP135.Plane), ∃! d, GP.Motion.Parallel r.z (r.complete (W, d)) r.E
+'GP.Trial.Locked.complete_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Locked.unique_slide : ∀ {L : Type} {r : GP.Trial L},
+  r.Locked →
+    r.Full →
+      r.K ⊆ r.V →
+        ∀ {i : ℕ},
+          i ∈ r.K →
+            (r.P i).Open →
+              ∀ (W : L → GP135.Plane), ∃! a, ∃ σ v, r.SlideRate σ ∧ σ i = a ∧ r.Fit W σ v ∧ GP.Motion.Parallel r.z v r.E
+'GP.Trial.Locked.unique_slide' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Locked.rank : ∀ {L : Type} {r : GP.Trial L} {U Y : Type} [inst : AddCommGroup U] [inst_1 : Module ℝ U]
+  [inst_2 : FiniteDimensional ℝ U] [inst_3 : AddCommGroup Y] [inst_4 : Module ℝ Y] [inst_5 : FiniteDimensional ℝ Y],
+  r.Locked →
+    r.Full →
+      r.K ⊆ r.V →
+        ∀ (W : U →ₗ[ℝ] L → GP135.Plane) (B : U →ₗ[ℝ] Y),
+          (∀ (a : U),
+              B a = 0 →
+                ∀ (σ : ℕ → ℝ) (v : ℕ → GP135.Plane),
+                  r.SlideRate σ → r.Fit (W a) σ v → GP.Motion.Parallel r.z v r.E → a = 0) →
+            Module.finrank ℝ U + r.sliders.card ≤ Module.finrank ℝ Y + 1
+'GP.Trial.Locked.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.terminal_trial : ∀ {X Y : Finset GP135.Plane} {E : Finset (GP135.Plane × GP135.Plane)},
+  X.Nonempty →
+    X ⊆ Y →
+      GP.GTree Y E →
+        ∃ r,
+          r.Valid (GP.geoUltra X) ∧
+            r.s = Finset.univ ∧
+              r.x = Subtype.val ∧
+                r.k = X.card ∧
+                  (∀ (i : { x // x ∈ X }), ∃ k ∈ r.K, r.P k = GP.Pin.vertex i ∧ r.B k = {i}) ∧
+                    r.R (GP.geoUltra X).fees = (GP.geoUltra X).H ∧ r.T = ∑ e ∈ E, dist e.1 e.2
+'GP.terminal_trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.reduce_rods : ∀ {V K : Finset ℕ} {E : Finset (ℕ × ℕ)},
+  K.Nonempty →
+    K ⊆ V →
+      GP.Ends V E →
+        GP.Linked V E →
+          ∀ (z : ℕ → GP135.Plane),
+            ∃ W F, K ⊆ W ∧ GP.GTree W F ∧ GP.total F z ≤ GP.total E z ∧ W.card ≤ V.card ∧ GP.Irreducible W K F z
+'GP.reduce_rods' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Irreducible.degree : ∀ {V K : Finset ℕ} {E : Finset (ℕ × ℕ)} {z : ℕ → GP135.Plane},
+  GP.Irreducible V K E z → GP.GTree V E → K.Nonempty → K ⊆ V → ∀ i ∈ V \ K, 3 ≤ (GP.neighbors E i).card
+'GP.Irreducible.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Irreducible.injOn : ∀ {V K : Finset ℕ} {E : Finset (ℕ × ℕ)} {z : ℕ → GP135.Plane},
+  GP.Irreducible V K E z → GP.GTree V E → K ⊆ V → Set.InjOn z ↑K → Set.InjOn z ↑V
+'GP.Irreducible.injOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.GTree.count_sides : ∀ {V K : Finset ℕ} {E : Finset (ℕ × ℕ)},
+  GP.GTree V E →
+    K ⊆ V →
+      ∑ i ∈ V \ K, (GP.neighbors E i).card + ∑ i ∈ K, (GP.neighbors E i).card = 2 * E.card ∧
+        (V \ K).card + K.card = V.card
+'GP.GTree.count_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Irreducible.bound : ∀ {V K : Finset ℕ} {E : Finset (ℕ × ℕ)} {z : ℕ → GP135.Plane},
+  GP.Irreducible V K E z → GP.GTree V E → K.Nonempty → K ⊆ V → V.card ≤ 2 * K.card
+'GP.Irreducible.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.GTree.trivalent_count : ∀ {V K : Finset ℕ} {E : Finset (ℕ × ℕ)},
+  GP.GTree V E →
+    K ⊆ V →
+      (∀ i ∈ V \ K, (GP.neighbors E i).card = 3) → (∀ i ∈ K, (GP.neighbors E i).card = 1) → (V \ K).card + 2 = K.card
+'GP.GTree.trivalent_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Valid.regraph : ∀ {V : Finset ℕ} {E : Finset (ℕ × ℕ)} {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L]
+  {u : GP.Ultra L} {r : GP.Trial L},
+  r.Valid u →
+    r.K ⊆ V →
+      GP.Ends V E →
+        GP.Linked V E → { V := V, E := E, K := r.K, B := r.B, P := r.P, s := r.s, x := r.x, z := r.z }.Valid u
+'GP.Trial.Valid.regraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Valid.reduce : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {r : GP.Trial L},
+  r.Valid u →
+    ∀ (f : GP.Fees u), ∃ w, w.Valid u ∧ w.k = r.k ∧ w.R f = r.R f ∧ w.A u = r.A u ∧ w.T ≤ r.T ∧ w.V.card ≤ 2 * r.k
+'GP.Trial.Valid.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Best.copy : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {r : GP.Trial L}
+  {f : GP.Fees u},
+  r.Best f →
+    ∀ {w : GP.Trial L},
+      w.Valid u → w.k = r.k → w.D f = r.D f → w.T = r.T → w.A u = r.A u → w.V.card = r.V.card → w.Best f
+'GP.Trial.Best.copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Best.shortest : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {r : GP.Trial L}
+  {f : GP.Fees u}, r.Best f → ∀ {w : GP.Trial L}, w.Valid u → w.k = r.k → w.R f = r.R f → r.T ≤ w.T
+'GP.Trial.Best.shortest' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Best.irreducible : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {r : GP.Trial L}
+  {f : GP.Fees u}, r.Best f → GP.Irreducible r.V r.K r.E r.z
+'GP.Trial.Best.irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Best.tree : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {r : GP.Trial L}
+  {f : GP.Fees u}, r.Best f → ∃ w, w.Best f ∧ GP.GTree w.V w.E ∧ w.P = r.P ∧ w.K = r.K ∧ w.s = r.s
+'GP.Trial.Best.tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.finite_numbering : ∀ {ι : Type} [inst : DecidableEq ι] [inst : Inhabited ι] (V : Finset ι),
+  ∃ φ ψ, (∀ i ∈ V, ψ (φ i) = i) ∧ Set.InjOn φ ↑V ∧ Finset.image φ V = Finset.range V.card
+'GP.finite_numbering' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Valid.rename : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {r : GP.Trial L},
+  r.Valid u →
+    ∀ (f : GP.Fees u),
+      ∃ w, w.Valid u ∧ w.V = Finset.range r.V.card ∧ w.k = r.k ∧ w.T = r.T ∧ w.R f = r.R f ∧ w.A u = r.A u
+'GP.Trial.Valid.rename' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Linked.connected : ∀ {ι : Type} {V : Finset ι} {E : Finset (ι × ι)}, GP.Linked V E → GP.MST.Connected V E
+'GP.Linked.connected' depends on axioms: [propext, Quot.sound]
+@GP.MST.Connected.linked : ∀ {ι : Type} {V : Finset ι} {E : Finset (ι × ι)}, GP.MST.Connected V E → GP.Linked V E
+'GP.MST.Connected.linked' depends on axioms: [propext, Quot.sound]
+@GP.total_nonneg : ∀ {ι : Type} (E : Finset (ι × ι)) (z : ι → GP135.Plane), 0 ≤ GP.total E z
+'GP.total_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ends.subset : ∀ {ι : Type} {V : Finset ι} {E : Finset (ι × ι)}, GP.Ends V E → E ⊆ V ×ˢ V
+'GP.Ends.subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.GTree.rodEnds : ∀ {ι : Type} {V : Finset ι} {E : Finset (ι × ι)} [inst : DecidableEq ι], GP.GTree V E → GP.Ends V E
+'GP.GTree.rodEnds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.mem_neighbors : ∀ {ι : Type} {E : Finset (ι × ι)} {i j : ι} [inst : DecidableEq ι],
+  j ∈ GP.neighbors E i ↔ GP.MST.Adj E i j
+'GP.mem_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.GTree.neighbor_mem : ∀ {ι : Type} {V : Finset ι} {E : Finset (ι × ι)} {i j : ι} [inst : DecidableEq ι],
+  GP.GTree V E → j ∈ GP.neighbors E i → j ∈ V
+'GP.GTree.neighbor_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.GTree.not_mem_neighbors : ∀ {ι : Type} {V : Finset ι} {E : Finset (ι × ι)} [inst : DecidableEq ι],
+  GP.GTree V E → ∀ (i : ι), i ∉ GP.neighbors E i
+'GP.GTree.not_mem_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.GTree.degree_pos : ∀ {ι : Type} {V : Finset ι} {E : Finset (ι × ι)} {i : ι} [inst : DecidableEq ι],
+  GP.GTree V E → 2 ≤ V.card → i ∈ V → 0 < (GP.neighbors E i).card
+'GP.GTree.degree_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.GTree.degree_sum : ∀ {ι : Type} {V : Finset ι} {E : Finset (ι × ι)} [inst : DecidableEq ι],
+  GP.GTree V E → ∑ i ∈ V, (GP.neighbors E i).card = 2 * E.card
+'GP.GTree.degree_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.GTree.dist_le_total : ∀ {ι : Type} {V : Finset ι} {E : Finset (ι × ι)} [inst : DecidableEq ι],
+  GP.GTree V E → ∀ (z : ι → GP135.Plane), ∀ i ∈ V, ∀ j ∈ V, dist (z i) (z j) ≤ GP.total E z
+'GP.GTree.dist_le_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.GTree.total_le : ∀ {ι : Type} {V : Finset ι} {E F : Finset (ι × ι)} [inst : DecidableEq ι],
+  GP.GTree V F → GP.MST.Subedges F E → ∀ (z : ι → GP135.Plane), GP.total F z ≤ GP.total E z
+'GP.GTree.total_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Linked.dist_le_total : ∀ {ι : Type} {V : Finset ι} {E : Finset (ι × ι)} [inst : DecidableEq ι],
+  GP.Linked V E → GP.Ends V E → ∀ (z : ι → GP135.Plane) {i j : ι}, i ∈ V → j ∈ V → dist (z i) (z j) ≤ GP.total E z
+'GP.Linked.dist_le_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP.Scheme.compact_box : ∀ (L : Type) (R : ℝ), IsCompact (GP.Scheme.box L R)
+'GP.Scheme.compact_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Scheme.cx : ∀ {L : Type} (i : L), Continuous fun y => y.1 i
+'GP.Scheme.cx' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Scheme.cz : ∀ {L : Type} (i : ℕ), Continuous fun y => y.2.1 i
+'GP.Scheme.cz' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Scheme.ct : ∀ {L : Type} (i : ℕ), Continuous fun y => y.2.2 i
+'GP.Scheme.ct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Scheme.cpt : ∀ {L : Type} {n : ℕ} (d : GP.Scheme L n) (i : ℕ), Continuous fun y => ((d.make y).P i).pt (d.make y).x
+'GP.Scheme.cpt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Scheme.cT : ∀ {L : Type} {n : ℕ} (d : GP.Scheme L n), Continuous fun y => (d.make y).T
+'GP.Scheme.cT' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Scheme.cA : ∀ {L : Type} {n : ℕ} (d : GP.Scheme L n) (u : GP.Ultra L), Continuous fun y => (d.make y).A u
+'GP.Scheme.cA' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Scheme.cR : ∀ {L : Type} {n : ℕ} (d : GP.Scheme L n) [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L}
+  (f : GP.Fees u), Continuous fun y => (d.make y).R f
+'GP.Scheme.cR' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Scheme.cD : ∀ {L : Type} {n : ℕ} (d : GP.Scheme L n) [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L}
+  (f : GP.Fees u), Continuous fun y => (d.make y).D f
+'GP.Scheme.cD' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Scheme.closedAll : ∀ {ι : Sort u_1} {X : Type u_2} [inst : TopologicalSpace X] {F : ι → X → Prop},
+  (∀ (i : ι), IsClosed {x | F i x}) → IsClosed {x | ∀ (i : ι), F i x}
+'GP.Scheme.closedAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Scheme.closedValid : ∀ {L : Type} {n : ℕ} (d : GP.Scheme L n) [inst : Fintype L] [inst_1 : DecidableEq L]
+  (u : GP.Ultra L), IsClosed {y | (d.make y).Valid u}
+'GP.Scheme.closedValid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.compact_scores : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} (f : GP.Fees u) (k : ℕ)
+  (R : ℝ), IsCompact (GP.scores f k R)
+'GP.compact_scores' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.of_mem_scores : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {f : GP.Fees u} {k : ℕ}
+  {R : ℝ} {v : GP.Score}, v ∈ GP.scores f k R → ∃ r, r.Valid u ∧ r.k = k ∧ r.score f = v
+'GP.of_mem_scores' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.compact_winner : ∀ {S : Set GP.Score}, IsCompact S → S.Nonempty → ∃ a ∈ S, ∀ b ∈ S, GP.Wins a b
+'GP.compact_winner' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.score_bound : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {f : GP.Fees u} {k : ℕ}
+  {a : GP.Score}, a ∈ GP.scores f k f.radius → a.2.2.2 ≤ 2 * k
+'GP.score_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Valid.represent : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {f : GP.Fees u}
+  {r : GP.Trial L},
+  r.Valid u → 0 < r.D f → ∃ w, w.score f ∈ GP.scores f r.k f.radius ∧ r.D f ≤ w.D f ∧ w.R f = r.R f ∧ w.A u = r.A u
+'GP.Trial.Valid.represent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.compete : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {f : GP.Fees u}
+  {a : GP.Score} {k : ℕ},
+  a ∈ GP.scores f k f.radius →
+    0 < a.1 →
+      (∀ b ∈ GP.scores f k f.radius, GP.Wins a b) → ∀ (r : GP.Trial L), r.Valid u → r.k = k → GP.Wins a (r.score f)
+'GP.Trial.compete' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.exists_best : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {f : GP.Fees u}
+  (r : GP.Trial L), r.Valid u → 0 < r.D f → ∃ z, z.Best f
+'GP.Trial.exists_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Standard.weight_mk : ∀ {X : Finset GP135.Plane} (i j : { x // x ∈ X }), GP.Standard.weight s(i, j) = dist ↑i ↑j
+'GP.Standard.weight_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Standard.forget_injective : ∀ {X : Finset GP135.Plane} {E : Finset (GP135.Plane × GP135.Plane)}
+  (t : GP.MST.Spanning X E), Function.Injective (GP.Standard.forget t)
+'GP.Standard.forget_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Standard.graph_edges : ∀ {X : Finset GP135.Plane} {E : Finset (GP135.Plane × GP135.Plane)}
+  (t : GP.MST.Spanning X E), Finset.image (GP.Standard.forget t) E.attach = (GP.Standard.graph t).edgeFinset
+'GP.Standard.graph_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Standard.graph_card : ∀ {X : Finset GP135.Plane} {E : Finset (GP135.Plane × GP135.Plane)} (t : GP.MST.Spanning X E),
+  (GP.Standard.graph t).edgeFinset.card = E.card
+'GP.Standard.graph_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Standard.graph_length : ∀ {X : Finset GP135.Plane} {E : Finset (GP135.Plane × GP135.Plane)}
+  (t : GP.MST.Spanning X E), GP.Standard.length (GP.Standard.graph t) = ∑ e ∈ E, dist e.1 e.2
+'GP.Standard.graph_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Standard.graph_reachable : ∀ {X : Finset GP135.Plane} {E : Finset (GP135.Plane × GP135.Plane)}
+  (t : GP.MST.Spanning X E) {a b : GP135.Plane} (ha : a ∈ X) (hb : b ∈ X),
+  GP.MST.Reach E a b → (GP.Standard.graph t).Reachable ⟨a, ha⟩ ⟨b, hb⟩
+'GP.Standard.graph_reachable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Standard.graph_isTree : ∀ {X : Finset GP135.Plane} {E : Finset (GP135.Plane × GP135.Plane)},
+  X.Nonempty → ∀ (t : GP.MST.Spanning X E), (GP.Standard.graph t).IsTree
+'GP.Standard.graph_isTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Standard.directions_adj : ∀ {X : Finset GP135.Plane} (G : SimpleGraph { x // x ∈ X }) (i j : { x // x ∈ X }),
+  GP.MST.Adj (GP.Standard.directions G) ↑i ↑j ↔ G.Adj i j
+'GP.Standard.directions_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Standard.directions_connected : ∀ {X : Finset GP135.Plane} {G : SimpleGraph { x // x ∈ X }},
+  G.Connected → GP.MST.Connected X (GP.Standard.directions G)
+'GP.Standard.directions_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Standard.represent : ∀ {X : Finset GP135.Plane} {G : SimpleGraph { x // x ∈ X }},
+  G.IsTree → ∃ E, ∃ (t : GP.MST.Spanning X E), GP.Standard.graph t = G
+'GP.Standard.represent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Standard.lengths_eq : ∀ {X : Finset GP135.Plane},
+  X.Nonempty →
+    {r | ∃ G, G.IsTree ∧ GP.Standard.length G = r} = {r | ∃ E, GP.MST.Spanning X E ∧ ∑ e ∈ E, dist e.1 e.2 = r}
+'GP.Standard.lengths_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Standard.M_isLeast : ∀ {X : Finset GP135.Plane},
+  X.Nonempty → IsLeast {r | ∃ G, G.IsTree ∧ GP.Standard.length G = r} (GP.M X)
+'GP.Standard.M_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.arm_norm : ∀ {p z : GP135.Plane}, p ≠ z → ‖GP.arm p z‖ = 1
+'GP.arm_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.arm_smul : ∀ {p z : GP135.Plane}, p ≠ z → dist p z • GP.arm p z = z - p
+'GP.arm_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.arm_step : ∀ {p z w : GP135.Plane} {t ε : ℝ},
+  p ≠ z → 0 < t → ‖w‖ ^ 2 * t < ε * dist p z → dist (p + t • w) z < dist p z - t * inner (GP.arm p z) w + t * ε / 2
+'GP.arm_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.arms_obtuse : ∀ {p y z : GP135.Plane},
+  p ≠ y →
+    p ≠ z →
+      (∀ (w : GP135.Plane), dist p y + dist p z ≤ dist p w + dist w y + dist w z) →
+        inner (GP.arm p y) (GP.arm p z) ≤ -1 / 2
+'GP.arms_obtuse' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.unit_triple_balance : ∀ {a b c : GP135.Plane},
+  ‖a‖ = 1 →
+    ‖b‖ = 1 →
+      ‖c‖ = 1 → inner a b ≤ -1 / 2 → inner a c ≤ -1 / 2 → inner b c ≤ -1 / 2 → a + b + c = 0 ∧ inner a b = -1 / 2
+'GP.unit_triple_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.arm_pair_independent : ∀ {a b : GP135.Plane}, ‖a‖ = 1 → ‖b‖ = 1 → inner a b = -1 / 2 → LinearIndependent ℝ ![a, b]
+'GP.arm_pair_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.star : ∀ {N : Finset ℕ} {z : ℕ → GP135.Plane} {p : GP135.Plane},
+  (∀ j ∈ N, p ≠ z j) →
+    (∀ a ∈ N,
+        ∀ b ∈ N, a ≠ b → ∀ (y : GP135.Plane), dist p (z a) + dist p (z b) ≤ dist p y + dist y (z a) + dist y (z b)) →
+      3 ≤ N.card →
+        N.card = 3 ∧ ∑ j ∈ N, GP.arm p (z j) = 0 ∧ ∀ (l : GP135.Plane →ₗ[ℝ] ℝ), l ≠ 0 → ∃ j ∈ N, l p < l (z j)
+'GP.star' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Ends.remap : ∀ {ι κ : Type} [inst : DecidableEq κ] {V : Finset ι} {E : Finset (ι × ι)},
+  GP.Ends V E → ∀ (φ : ι → κ), GP.Ends (Finset.image φ V) (GP.remap φ E)
+'GP.Ends.remap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Linked.remap : ∀ {ι κ : Type} [inst : DecidableEq κ] {V : Finset ι} {E : Finset (ι × ι)},
+  GP.Linked V E → ∀ (φ : ι → κ), GP.Linked (Finset.image φ V) (GP.remap φ E)
+'GP.Linked.remap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.total_remap_le : ∀ {ι κ : Type} [inst : DecidableEq κ] (E : Finset (ι × ι)) (φ : ι → κ) (z : κ → GP135.Plane),
+  GP.total (GP.remap φ E) z ≤ GP.total E (z ∘ φ)
+'GP.total_remap_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.total_remap : ∀ {ι κ : Type} [inst : DecidableEq κ] {V : Finset ι} {E : Finset (ι × ι)},
+  GP.Ends V E → ∀ {φ : ι → κ}, Set.InjOn φ ↑V → ∀ (z : κ → GP135.Plane), GP.total (GP.remap φ E) z = GP.total E (z ∘ φ)
+'GP.total_remap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.GTree.star : ∀ {ι : Type} [inst : DecidableEq ι] {V : Finset ι} {E : Finset (ι × ι)},
+  GP.GTree V E →
+    ∀ (i : ι) (z : ι → GP135.Plane), GP.total E z = ∑ j ∈ GP.neighbors E i, dist (z i) (z j) + GP.total (GP.rest E i) z
+'GP.GTree.star' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.crush_image : ∀ {ι : Type} [inst : DecidableEq ι] {V : Finset ι} {i a : ι},
+  a ∈ V → a ≠ i → Finset.image (GP.crush i a) V = V.erase i
+'GP.crush_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.collapse : ∀ {ι : Type} [inst : DecidableEq ι] {V : Finset ι} {E : Finset (ι × ι)} {i a : ι},
+  GP.GTree V E →
+    a ∈ V →
+      a ≠ i →
+        ∀ (z : ι → GP135.Plane),
+          GP.total E (z ∘ GP.crush i a) ≤ GP.total E z →
+            ∃ F, GP.Ends (V.erase i) F ∧ GP.Linked (V.erase i) F ∧ GP.total F z ≤ GP.total E z
+'GP.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.collapse_coincident : ∀ {ι : Type} [inst : DecidableEq ι] {V : Finset ι} {E : Finset (ι × ι)} {i a : ι},
+  GP.GTree V E →
+    a ∈ V →
+      a ≠ i →
+        ∀ (z : ι → GP135.Plane),
+          z i = z a → ∃ F, GP.Ends (V.erase i) F ∧ GP.Linked (V.erase i) F ∧ GP.total F z ≤ GP.total E z
+'GP.collapse_coincident' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.collapse_small : ∀ {ι : Type} [inst : DecidableEq ι] {V : Finset ι} {E : Finset (ι × ι)} {i : ι},
+  GP.GTree V E →
+    i ∈ V →
+      2 ≤ V.card →
+        (GP.neighbors E i).card ≤ 2 →
+          ∀ (z : ι → GP135.Plane), ∃ F, GP.Ends (V.erase i) F ∧ GP.Linked (V.erase i) F ∧ GP.total F z ≤ GP.total E z
+'GP.collapse_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.tight_iff_mst : ∀ {X : Finset GP135.Plane} (i j : { x // x ∈ X }),
+  i ≠ j →
+    (dist ↑i ↑j = (GP.geoUltra X).d i j ↔ ∃ E, GP.MST.Spanning X E ∧ GP.MST.length E = GP.M X ∧ GP.MST.Adj E ↑i ↑j)
+'GP.tight_iff_mst' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.tight_iff_standard : ∀ {X : Finset GP135.Plane} (i j : { x // x ∈ X }),
+  i ≠ j → (dist ↑i ↑j = (GP.geoUltra X).d i j ↔ ∃ G, G.IsTree ∧ GP.Standard.length G = GP.M X ∧ G.Adj i j)
+'GP.tight_iff_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Pin.Valid.normPin : ∀ {L : Type} [inst : DecidableEq L] {u : GP.Ultra L} {s : Finset L} {x : L → GP135.Plane}
+  {p : GP.Pin L},
+  p.Valid u s x →
+    p.normPin.Valid u s x ∧
+      p.normPin.pt x = p.pt x ∧
+        ((∃ a, p.normPin = GP.Pin.vertex a) ∨ p.normPin.Open) ∧
+          u.d p.normPin.a p.normPin.b ^ 2 * p.normPin.t * (1 - p.normPin.t) = u.d p.a p.b ^ 2 * p.t * (1 - p.t)
+'GP.Pin.Valid.normPin' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Best.trim : ∀ {L : Type} [inst : DecidableEq L] {u : GP.Ultra L} [inst_1 : Fintype L] {r : GP.Trial L}
+  {f : GP.Fees u}, r.Best f → GP.GTree r.V r.E → ∃ w, w.Best f ∧ w.Trim ∧ GP.GTree w.V w.E
+'GP.Trial.Best.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Valid.one_R : ∀ {L : Type} [inst : DecidableEq L] {u : GP.Ultra L} [inst_1 : Fintype L] {r : GP.Trial L},
+  r.Valid u → ∀ (f : GP.Fees u), r.k = 1 → r.R f = 0
+'GP.Trial.Valid.one_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Valid.two_R : ∀ {L : Type} [inst : DecidableEq L] {u : GP.Ultra L} [inst_1 : Fintype L] {r : GP.Trial L},
+  r.Valid u →
+    ∀ (f : GP.Fees u) {i j : ℕ}, i ≠ j → r.K = {i, j} → r.R f = (r.P i).cost f (r.B i) - (r.P j).cost f (r.B i)
+'GP.Trial.Valid.two_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Valid.few : ∀ {L : Type} [inst : DecidableEq L] {u : GP.Ultra L} [inst_1 : Fintype L] {r : GP.Trial L},
+  r.Valid u → ∀ (f : GP.Fees u), r.k ≤ 2 → r.D f ≤ 0
+'GP.Trial.Valid.few' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Best.many : ∀ {L : Type} [inst : DecidableEq L] {u : GP.Ultra L} [inst_1 : Fintype L] {r : GP.Trial L}
+  {f : GP.Fees u}, r.Best f → 3 ≤ r.k
+'GP.Trial.Best.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.div_add : ∀ {L : Type} {E : Finset (L × L)} (f g : { x // x ∈ E } → ℝ) (i : L),
+  GP.Wind.div E (f + g) i = GP.Wind.div E f i + GP.Wind.div E g i
+'GP.Wind.div_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.div_smul : ∀ {L : Type} {E : Finset (L × L)} (f : { x // x ∈ E } → ℝ) (r : ℝ) (i : L),
+  GP.Wind.div E (r • f) i = r * GP.Wind.div E f i
+'GP.Wind.div_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.div_sum : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane},
+  GP.Drawing s E x →
+    ∀ (f : { x // x ∈ E } → ℝ) (b : L → ℝ), ∑ i ∈ s, b i * GP.Wind.div E f i = ∑ e, (b (↑e).1 - b (↑e).2) * f e
+'GP.Wind.div_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.div_total : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane},
+  GP.Drawing s E x → ∀ (f : { x // x ∈ E } → ℝ), ∑ i ∈ s, GP.Wind.div E f i = 0
+'GP.Wind.div_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.weight_add : ∀ {L : Type} {E : Finset (L × L)} {x : L → GP135.Plane} (c : ℝ) (z : GP135.Plane)
+  (f g : { x // x ∈ E } → ℝ), GP.Wind.weight E x c z (f + g) = GP.Wind.weight E x c z f + GP.Wind.weight E x c z g
+'GP.Wind.weight_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.weight_smul : ∀ {L : Type} {E : Finset (L × L)} {x : L → GP135.Plane} (c : ℝ) (z : GP135.Plane)
+  (f : { x // x ∈ E } → ℝ) (r : ℝ), GP.Wind.weight E x c z (r • f) = r * GP.Wind.weight E x c z f
+'GP.Wind.weight_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.weight_adjust : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane},
+  GP.Drawing s E x →
+    ∀ (c : ℝ) (p z : GP135.Plane) (f : GP.Wind.Flow s E),
+      GP.Wind.weight E x c z ↑f = ∑ e, GP.Wind.adjusted c p (x (↑e).1) (x (↑e).2) z * ↑f e
+'GP.Wind.weight_adjust' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.joins_drawing : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane},
+  GP.Drawing s E x → ∀ {z : GP135.Plane} {e : L × L}, e ∈ E → GP.Wind.Joins (x e.1) (x e.2) z → GP.OnDrawing s E x z
+'GP.Wind.joins_drawing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.joins_other : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane},
+  GP.Drawing s E x →
+    ∀ {e d : L × L},
+      e ∈ E →
+        d ∈ E →
+          ∀ {t : ℝ}, t ∈ Set.Ioo 0 1 → GP.Wind.Joins (x d.1) (x d.2) ((AffineMap.lineMap (x e.1) (x e.2)) t) → e = d
+'GP.Wind.joins_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.const_of_preconnected : ∀ {A B : Type} [inst : TopologicalSpace A] {S : Set A} {g : A → B},
+  IsPreconnected S → (∀ z ∈ S, ∀ᶠ (w : A) in nhds z, g w = g z) → ∀ {p q : A}, p ∈ S → q ∈ S → g p = g q
+'GP.Wind.const_of_preconnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.vertical_pair : ∀ {P : GP135.Plane → Prop} {c : ℝ} {a b z : GP135.Plane},
+  GP.Wind.height c a b z = 0 →
+    (∀ᶠ (w : GP135.Plane) in nhds z, P w) →
+      ∃ u v,
+        P u ∧
+          P v ∧
+            (GP.Wind.X c) u = (GP.Wind.X c) z ∧
+              (GP.Wind.X c) v = (GP.Wind.X c) z ∧ 0 < GP.Wind.height c a b u ∧ GP.Wind.height c a b v < 0
+'GP.Wind.vertical_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.Chart.tag_const : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane}
+  (D : GP.Wind.Chart s E x) {z : GP135.Plane}, ¬GP.OnDrawing s E x z → ∀ᶠ (w : GP135.Plane) in nhds z, D.tag w = D.tag z
+'GP.Wind.Chart.tag_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.Chart.jump : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane} (D : GP.Wind.Chart s E x)
+  (e : { x // x ∈ E }) {t : ℝ},
+  t ∈ Set.Ioo 0 1 →
+    ∀ {A B : GP.Wind.Tag s E},
+      (∀ᶠ (w : GP135.Plane) in nhds ((AffineMap.lineMap (x (↑e).1) (x (↑e).2)) t),
+          (0 < GP.Wind.height D.c (x (↑e).1) (x (↑e).2) w → D.tag w = A) ∧
+            (GP.Wind.height D.c (x (↑e).1) (x (↑e).2) w < 0 → D.tag w = B)) →
+        ∀ (f : GP.Wind.Flow s E), A.1 f = B.1 f → ↑f e = 0
+'GP.Wind.Chart.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP.Wind.X_apply : ∀ (c : ℝ) (p : GP135.Plane), (GP.Wind.X c) p = p 0 + c * p 1
+'GP.Wind.X_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP.Wind.Y_apply : ∀ (p : GP135.Plane), GP.Wind.Y p = p 1
+'GP.Wind.Y_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.ext : ∀ {c : ℝ} {p q : GP135.Plane}, (GP.Wind.X c) p = (GP.Wind.X c) q → GP.Wind.Y p = GP.Wind.Y q → p = q
+'GP.Wind.ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.shear : ∀ {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane},
+  GP.Drawing s E x → ∃ c, ∀ e ∈ E, (GP.Wind.X c) (x e.1) ≠ (GP.Wind.X c) (x e.2)
+'GP.Wind.shear' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP.Wind.X_vertical : ∀ (c : ℝ), (GP.Wind.X c) (GP.Wind.vertical c) = 0
+'GP.Wind.X_vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP.Wind.Y_vertical : ∀ (c : ℝ), GP.Wind.Y (GP.Wind.vertical c) = 1
+'GP.Wind.Y_vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP.Wind.par_cont : ∀ (c : ℝ) (a b : GP135.Plane), Continuous (GP.Wind.par c a b)
+'GP.Wind.par_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP.Wind.height_cont : ∀ (c : ℝ) (a b : GP135.Plane), Continuous (GP.Wind.height c a b)
+'GP.Wind.height_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP.Wind.line_X : ∀ (c : ℝ) (a b : GP135.Plane) (t : ℝ),
+  (GP.Wind.X c) ((AffineMap.lineMap a b) t) = (GP.Wind.X c) a + t * ((GP.Wind.X c) b - (GP.Wind.X c) a)
+'GP.Wind.line_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP.Wind.line_Y : ∀ (a b : GP135.Plane) (t : ℝ),
+  GP.Wind.Y ((AffineMap.lineMap a b) t) = GP.Wind.Y a + t * (GP.Wind.Y b - GP.Wind.Y a)
+'GP.Wind.line_Y' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.par_line : ∀ {c : ℝ} {a b : GP135.Plane},
+  (GP.Wind.X c) a ≠ (GP.Wind.X c) b → ∀ (t : ℝ), GP.Wind.par c a b ((AffineMap.lineMap a b) t) = t
+'GP.Wind.par_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.height_line : ∀ {c : ℝ} {a b : GP135.Plane},
+  (GP.Wind.X c) a ≠ (GP.Wind.X c) b → ∀ (t : ℝ), GP.Wind.height c a b ((AffineMap.lineMap a b) t) = 0
+'GP.Wind.height_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.line_of_height : ∀ {c : ℝ} {a b z : GP135.Plane},
+  (GP.Wind.X c) a ≠ (GP.Wind.X c) b → GP.Wind.height c a b z = 0 → (AffineMap.lineMap a b) (GP.Wind.par c a b z) = z
+'GP.Wind.line_of_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP.Wind.height_push : ∀ (c : ℝ) (a b z : GP135.Plane) (t : ℝ),
+  GP.Wind.height c a b (z + t • GP.Wind.vertical c) = GP.Wind.height c a b z + t
+'GP.Wind.height_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP.Wind.height_affine : ∀ (c : ℝ) (a b p q : GP135.Plane) (t : ℝ),
+  GP.Wind.height c a b ((AffineMap.lineMap p q) t) = (1 - t) * GP.Wind.height c a b p + t * GP.Wind.height c a b q
+'GP.Wind.height_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.par_endpoint_a : ∀ {c : ℝ} {a z : GP135.Plane},
+  (GP.Wind.X c) z = (GP.Wind.X c) a → ∀ (b : GP135.Plane), GP.Wind.par c a b z = 0
+'GP.Wind.par_endpoint_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.par_endpoint_b : ∀ {c : ℝ} {a b z : GP135.Plane},
+  (GP.Wind.X c) a ≠ (GP.Wind.X c) b → (GP.Wind.X c) z = (GP.Wind.X c) b → GP.Wind.par c a b z = 1
+'GP.Wind.par_endpoint_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.par_interior_x : ∀ {c : ℝ} {a b z : GP135.Plane},
+  (GP.Wind.X c) a ≠ (GP.Wind.X c) b →
+    GP.Wind.par c a b z ∈ Set.Ioo 0 1 →
+      (GP.Wind.X c) a < (GP.Wind.X c) z ∧ (GP.Wind.X c) z < (GP.Wind.X c) b ∨
+        (GP.Wind.X c) b < (GP.Wind.X c) z ∧ (GP.Wind.X c) z < (GP.Wind.X c) a
+'GP.Wind.par_interior_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.par_exterior_x : ∀ {c : ℝ} {a b z : GP135.Plane},
+  (GP.Wind.X c) a ≠ (GP.Wind.X c) b →
+    GP.Wind.par c a b z ∉ Set.Icc 0 1 →
+      (GP.Wind.X c) z < (GP.Wind.X c) a ∧ (GP.Wind.X c) z < (GP.Wind.X c) b ∨
+        (GP.Wind.X c) a < (GP.Wind.X c) z ∧ (GP.Wind.X c) b < (GP.Wind.X c) z
+'GP.Wind.par_exterior_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.cut_const : ∀ {c : ℝ} {a z : GP135.Plane},
+  (GP.Wind.X c) z ≠ (GP.Wind.X c) a → ∀ᶠ (w : GP135.Plane) in nhds z, GP.Wind.cut c a w = GP.Wind.cut c a z
+'GP.Wind.cut_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.above_const : ∀ {c : ℝ} {a b z : GP135.Plane},
+  GP.Wind.height c a b z ≠ 0 → ∀ᶠ (w : GP135.Plane) in nhds z, GP.Wind.above c a b w = GP.Wind.above c a b z
+'GP.Wind.above_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.corrected_term_const : ∀ {c : ℝ} {a z : GP135.Plane} (r : ℝ),
+  ((GP.Wind.X c) z = (GP.Wind.X c) a → r = if GP.Wind.Y a < GP.Wind.Y z then 1 else 0) →
+    ∀ᶠ (w : GP135.Plane) in nhds z,
+      r * GP.Wind.cut c a w - GP.Wind.correct c z a w = r * GP.Wind.cut c a z - GP.Wind.correct c z a z
+'GP.Wind.corrected_term_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.adjusted_const : ∀ {c : ℝ} {a b z : GP135.Plane},
+  (GP.Wind.X c) a ≠ (GP.Wind.X c) b →
+    ¬GP.Wind.Joins a b z → ∀ᶠ (w : GP135.Plane) in nhds z, GP.Wind.adjusted c z a b w = GP.Wind.adjusted c z a b z
+'GP.Wind.adjusted_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.step_ne : ∀ {c : ℝ} {a b z : GP135.Plane},
+  (GP.Wind.X c) a ≠ (GP.Wind.X c) b → GP.Wind.par c a b z ∈ Set.Ioo 0 1 → GP.Wind.cut c a z - GP.Wind.cut c b z ≠ 0
+'GP.Wind.step_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.crosses_ne : ∀ {c : ℝ} {a b z : GP135.Plane},
+  (GP.Wind.X c) a ≠ (GP.Wind.X c) b →
+    GP.Wind.par c a b z ∈ Set.Ioo 0 1 →
+      ∀ {u v : GP135.Plane},
+        (GP.Wind.X c) u = (GP.Wind.X c) z →
+          0 < GP.Wind.height c a b u → GP.Wind.height c a b v < 0 → GP.Wind.crosses c a b u ≠ GP.Wind.crosses c a b v
+'GP.Wind.crosses_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Wind.adjusted_jump : ∀ {c : ℝ} {a b z : GP135.Plane},
+  (GP.Wind.X c) a ≠ (GP.Wind.X c) b →
+    GP.Wind.par c a b z ∈ Set.Ioo 0 1 →
+      ∀ {u v : GP135.Plane},
+        (GP.Wind.X c) u = (GP.Wind.X c) z →
+          (GP.Wind.X c) v = (GP.Wind.X c) z →
+            0 < GP.Wind.height c a b u →
+              GP.Wind.height c a b v < 0 → GP.Wind.adjusted c z a b u ≠ GP.Wind.adjusted c z a b v
+'GP.Wind.adjusted_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.finite_superset : ∀ {X Y : Finset (EuclideanSpace ℝ (Fin 2))}, X.Nonempty → X ⊆ Y → √3 / 2 * GP.M X ≤ GP.M Y
+'GP.finite_superset' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP.gilbert_pollak : ∀ (X : Finset (EuclideanSpace ℝ (Fin 2))), 2 ≤ X.card → GP.S X ≥ √3 / 2 * GP.M X
+'GP.gilbert_pollak' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP.plane_distance : ∀ (x y : EuclideanSpace ℝ (Fin 2)), dist x y = √((x 0 - y 0) ^ 2 + (x 1 - y 1) ^ 2)
+'GP.plane_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP.standard_candidates : ∀ (X : Finset (EuclideanSpace ℝ (Fin 2))),
+  X.Nonempty → {m | ∃ Y, X ⊆ Y ∧ IsLeast {r | ∃ G, G.IsTree ∧ GP.Standard.length G = r} m} = GP.candidates X
+'GP.standard_candidates' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP.gilbert_pollak_standard : ∀ (X : Finset (EuclideanSpace ℝ (Fin 2))),
+  2 ≤ X.card →
+    sInf {m | ∃ Y, X ⊆ Y ∧ IsLeast {r | ∃ G, G.IsTree ∧ GP.Standard.length G = r} m} ≥
+      √3 / 2 * sInf {r | ∃ G, G.IsTree ∧ GP.Standard.length G = r}
+'GP.gilbert_pollak_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP.gilbert_pollak_library : OrdinaryGilbertPollak
+'GP.gilbert_pollak_library' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP135.q_pos : 0 < GP135.q
+'GP135.q_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP135.triangle_exists : Nonempty GP135.Tri
+'GP135.triangle_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP135.side_inside : ∀ {b : GP135.Tri} {x : GP135.Plane}, GP135.OnSide b x → GP135.Inside b x
+'GP135.side_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP135.onSide_of_zero : ∀ (b : GP135.Tri) (w : Fin 3 → ℝ),
+  (∀ (i : Fin 3), 0 ≤ w i) → ∑ i, w i = 1 → (∃ i, w i = 0) → GP135.OnSide b (∑ i, w i • b i)
+'GP135.onSide_of_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP135.normalize_side : ∀ (b : GP135.Tri) (u : Fin 3 → ℝ) (s : ℝ),
+  0 < s → (∀ (i : Fin 3), 0 ≤ u i) → ∑ i, u i = s → (∃ i, u i = 0) → ∃ P, GP135.OnSide b P ∧ s • P = ∑ i, u i • b i
+'GP135.normalize_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP135.parallel_chord : ∀ (b : GP135.Tri) (x y : GP135.Plane),
+  x ≠ y → ∃ P Q, GP135.OnSide b P ∧ GP135.OnSide b Q ∧ ∃ s, 0 < s ∧ x - y = s • (P - Q)
+'GP135.parallel_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP135.affine_chord : ∀ (b : GP135.Tri) (f : GP135.Plane →ᵃ[ℝ] ℝ),
+  (∀ (P Q : GP135.Plane), GP135.OnSide b P → GP135.OnSide b Q → GP135.q * |f P - f Q| ≤ dist P Q) →
+    ∀ (x y : GP135.Plane), GP135.q * |f x - f y| ≤ dist x y
+'GP135.affine_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP135.extend_apply : ∀ (b : GP135.Tri) (a : Fin 3 → ℝ) (x : GP135.Plane),
+  (GP135.extend b a) x = ∑ i, (AffineBasis.coord b i) x * a i
+'GP135.extend_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP135.extend_vertex : ∀ (b : GP135.Tri) (a : Fin 3 → ℝ) (i : Fin 3), (GP135.extend b a) (b i) = a i
+'GP135.extend_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP135.extend_edge : ∀ (b : GP135.Tri) (a : Fin 3 → ℝ) (i j : Fin 3) (t : ℝ),
+  (GP135.extend b a) (GP135.edge b i j t) = GP135.interp a i j t
+'GP135.extend_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP135.interior_chord : ∀ {b : GP135.Tri} {a : Fin 3 → ℝ},
+  GP135.BoundaryChord b a → ∀ (x y : GP135.Plane), GP135.q * |(GP135.extend b a) x - (GP135.extend b a) y| ≤ dist x y
+'GP135.interior_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP135.Rules.biUnion : ∀ {L : Type u_1} [inst : Fintype L] [inst_1 : DecidableEq L] {H : ℝ} {p : Finset L → ℝ},
+  GP135.Rules H p →
+    ∀ {ι : Type u_2} (s : Finset ι) (A : ι → Finset L),
+      (∀ i ∈ s, ∀ j ∈ s, i ≠ j → Disjoint (A i) (A j)) → ∑ i ∈ s, p (A i) ≤ p (s.biUnion A)
+'GP135.Rules.biUnion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP135.extend_rules : ∀ {L : Type u_1} [inst : Fintype L] [inst_1 : DecidableEq L] {b : GP135.Tri}
+  {a : GP135.DataAtVertices L} {H : ℝ},
+  (∀ (i : Fin 3), GP135.Rules H fun A => a A i) →
+    ∀ {x : GP135.Plane}, GP135.Inside b x → GP135.Rules H fun A => GP135.potential b a A x
+'GP135.extend_rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP135.extend_biUnion : ∀ {L : Type u_1} [inst : Fintype L] [inst_1 : DecidableEq L] {b : GP135.Tri}
+  {a : GP135.DataAtVertices L} {H : ℝ},
+  (∀ (i : Fin 3), GP135.Rules H fun A => a A i) →
+    ∀ {x : GP135.Plane},
+      GP135.Inside b x →
+        ∀ {ι : Type u_2} [inst : Fintype ι] (A : ι → Finset L),
+          (Pairwise fun i j => Disjoint (A i) (A j)) →
+            ∑ i, GP135.potential b a (A i) x ≤ GP135.potential b a (Finset.univ.biUnion A) x
+'GP135.extend_biUnion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP135.Tree.occurrences_labels : ∀ {L : Type u_1} [inst : DecidableEq L] (t : GP135.Tree L),
+  t.Separated → ∀ (l : L), GP135.Tree.occurrences l t = if l ∈ t.labels then 1 else 0
+'GP135.Tree.occurrences_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP135.Tree.exactly_once : ∀ {L : Type u_1} [inst : Fintype L] [inst_1 : DecidableEq L] (t : GP135.Tree L),
+  t.Partition → ∀ (l : L), GP135.Tree.occurrences l t = 1
+'GP135.Tree.exactly_once' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP135.Tree.point_inside : ∀ {L : Type u_1} {b : GP135.Tri} {t : GP135.Tree L},
+  GP135.Tree.Placed b t → GP135.Inside b t.point
+'GP135.Tree.point_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP135.Tree.edge_balance : ∀ {L : Type u_1} [inst : DecidableEq L] (p : GP135.Pot L) (t : GP135.Tree L),
+  t.length / GP135.q - GP135.Tree.edgeSum (GP135.Tree.gain p) t = GP135.Tree.edgeSum (GP135.Tree.delta p) t
+'GP135.Tree.edge_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP135.Tree.node_balance : ∀ {L : Type u_1} [inst : DecidableEq L] (p : GP135.Pot L) (t : GP135.Tree L),
+  GP135.Tree.edgeSum (GP135.Tree.gain p) t - (GP135.Tree.leafSum p t - p t.labels t.point) = GP135.Tree.nodeSum p t
+'GP135.Tree.node_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP135.Tree.delta_nonneg : ∀ {L : Type u_1} [inst : DecidableEq L] {b : GP135.Tri} {a : GP135.DataAtVertices L},
+  (∀ (A : Finset L), GP135.BoundaryChord b (a A)) →
+    ∀ (x : GP135.Plane) (u : GP135.Tree L), 0 ≤ GP135.Tree.delta (GP135.potential b a) x u
+'GP135.Tree.delta_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP135.Tree.edgeSum_nonneg : ∀ {L : Type u_1} [inst : DecidableEq L] {b : GP135.Tri} {a : GP135.DataAtVertices L},
+  (∀ (A : Finset L), GP135.BoundaryChord b (a A)) →
+    ∀ (t : GP135.Tree L), 0 ≤ GP135.Tree.edgeSum (GP135.Tree.delta (GP135.potential b a)) t
+'GP135.Tree.edgeSum_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP135.Tree.Delta_nonneg : ∀ {L : Type u_1} [inst : DecidableEq L] [inst_1 : Fintype L] {b : GP135.Tri}
+  {a : GP135.DataAtVertices L} {H : ℝ},
+  (∀ (i : Fin 3), GP135.Rules H fun A => a A i) →
+    ∀ {n : ℕ} {x : GP135.Plane},
+      GP135.Inside b x →
+        ∀ (c : Fin (n + 1) → GP135.Tree L),
+          (Pairwise fun i j => Disjoint (c i).labels (c j).labels) → 0 ≤ GP135.Tree.Delta (GP135.potential b a) x c
+'GP135.Tree.Delta_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP135.Tree.nodeSum_nonneg : ∀ {L : Type u_1} [inst : DecidableEq L] [inst_1 : Fintype L] {b : GP135.Tri}
+  {a : GP135.DataAtVertices L} {H : ℝ},
+  (∀ (i : Fin 3), GP135.Rules H fun A => a A i) →
+    ∀ (t : GP135.Tree L), t.Separated → GP135.Tree.Placed b t → 0 ≤ GP135.Tree.nodeSum (GP135.potential b a) t
+'GP135.Tree.nodeSum_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP135.Tree.section5 : ∀ {L : Type u_1} [inst : DecidableEq L] [inst_1 : Fintype L] {b : GP135.Tri}
+  {a : GP135.DataAtVertices L} {H : ℝ},
+  (∀ (i : Fin 3), GP135.Rules H fun A => a A i) →
+    (∀ (A : Finset L), GP135.BoundaryChord b (a A)) →
+      ∀ (t : GP135.Tree L),
+        t.Partition →
+          GP135.Tree.Placed b t →
+            let p := GP135.potential b a;
+            t.length / GP135.q - GP135.Tree.R H p t =
+                GP135.Tree.edgeSum (GP135.Tree.delta p) t + GP135.Tree.nodeSum p t ∧
+              0 ≤ GP135.Tree.edgeSum (GP135.Tree.delta p) t ∧
+                0 ≤ GP135.Tree.nodeSum p t ∧ 0 ≤ t.length / GP135.q - GP135.Tree.R H p t
+'GP135.Tree.section5' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP135.Tree.contact_bound : ∀ {L : Type u_1} [inst : DecidableEq L] [inst_1 : Fintype L] {b : GP135.Tri}
+  {a : GP135.DataAtVertices L} {H : ℝ},
+  (∀ (i : Fin 3), GP135.Rules H fun A => a A i) →
+    (∀ (A : Finset L), GP135.BoundaryChord b (a A)) →
+      ∀ (t : GP135.Tree L),
+        t.Partition → GP135.Tree.Placed b t → GP135.q * (H + GP135.Tree.leafSum (GP135.potential b a) t) ≤ t.length
+'GP135.Tree.contact_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP135.Tree.leaf_interpolation : ∀ {L : Type u_1} {b : GP135.Tri} {a : GP135.DataAtVertices L} (g : GP135.Pot L),
+  (∀ (A : Finset L) (i j : Fin 3), i ≠ j → ∀ t ∈ Set.Icc 0 1, g A (GP135.edge b i j t) = GP135.interp (a A) i j t) →
+    ∀ (t : GP135.Tree L), GP135.Tree.Placed b t → GP135.Tree.leafSum g t = GP135.Tree.leafSum (GP135.potential b a) t
+'GP135.Tree.leaf_interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP135.Tree.section5_boundary : ∀ {L : Type u_1} [inst : DecidableEq L] [inst_1 : Fintype L] {b : GP135.Tri}
+  {a : GP135.DataAtVertices L} {H : ℝ},
+  (∀ (i : Fin 3), GP135.Rules H fun A => a A i) →
+    (∀ (A : Finset L), GP135.BoundaryChord b (a A)) →
+      ∀ (g : GP135.Pot L),
+        (∀ (A : Finset L) (i j : Fin 3),
+            i ≠ j → ∀ t ∈ Set.Icc 0 1, g A (GP135.edge b i j t) = GP135.interp (a A) i j t) →
+          ∀ (t : GP135.Tree L),
+            t.Partition →
+              GP135.Tree.Placed b t →
+                let p := GP135.potential b a;
+                t.length / GP135.q - GP135.Tree.R H g t =
+                    GP135.Tree.edgeSum (GP135.Tree.delta p) t + GP135.Tree.nodeSum p t ∧
+                  0 ≤ GP135.Tree.edgeSum (GP135.Tree.delta p) t + GP135.Tree.nodeSum p t ∧
+                    GP135.Tree.R H g t ≤ GP135.Tree.edgeSum (GP135.Tree.gain p) t ∧
+                      GP135.Tree.edgeSum (GP135.Tree.gain p) t ≤ t.length / GP135.q ∧
+                        GP135.q * GP135.Tree.R H g t ≤ t.length
+'GP135.Tree.section5_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP135.Witness.center_coord : ∀ (b : GP135.Tri) (i : Fin 3), (AffineBasis.coord b i) (GP135.Witness.center b) = 1 / 3
+'GP135.Witness.center_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP135.Witness.vertex_side : ∀ (b : GP135.Tri) (i : Fin 3), GP135.OnSide b (b i)
+'GP135.Witness.vertex_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP135.Witness.star_valid : ∀ (b : GP135.Tri),
+  (GP135.Witness.star b).Partition ∧ GP135.Tree.Placed b (GP135.Witness.star b)
+'GP135.Witness.star_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP135.Witness.K_bound : ∀ (b : GP135.Tri) (k : Fin 2) (i : Fin 3), |b i k| ≤ GP135.Witness.K b k
+'GP135.Witness.K_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP135.Witness.atom_union : ∀ {A B : Finset (Fin 3)},
+  Disjoint A B → ∀ (i : Fin 3) (r : ℝ), ((if i ∈ A then r else 0) + if i ∈ B then r else 0) = if i ∈ A ∪ B then r else 0
+'GP135.Witness.atom_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP135.Witness.test_rules : ∀ (b : GP135.Tri) (k : Fin 2) (i j l : Fin 3),
+  GP135.Rules (2 * GP135.Witness.K b k) fun A => GP135.Witness.test b k i j A l
+'GP135.Witness.test_rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP135.Witness.q_le_one : GP135.q ≤ 1
+'GP135.Witness.q_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP135.Witness.test_chord : ∀ (b : GP135.Tri) (k : Fin 2) (i j : Fin 3) (A : Finset (Fin 3)),
+  GP135.BoundaryChord b (GP135.Witness.test b k i j A)
+'GP135.Witness.test_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP135.Witness.star_R : ∀ (b : GP135.Tri) (k : Fin 2) (i j : Fin 3),
+  GP135.Tree.R (2 * GP135.Witness.K b k) (GP135.potential b (GP135.Witness.test b k i j)) (GP135.Witness.star b) =
+    b i k - b j k
+'GP135.Witness.star_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP135.Witness.nonvacuous : ∀ (b : GP135.Tri),
+  ∃ H a,
+    0 < H ∧
+      (∀ (i : Fin 3), GP135.Rules H fun A => a A i) ∧
+        (∀ (A : Finset (Fin 3)), GP135.BoundaryChord b (a A)) ∧
+          (GP135.Witness.star b).Partition ∧
+            GP135.Tree.Placed b (GP135.Witness.star b) ∧ 0 < GP135.Tree.R H (GP135.potential b a) (GP135.Witness.star b)
+'GP135.Witness.nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+end=2026-12-13T09:09:57Z
+exit_code=0

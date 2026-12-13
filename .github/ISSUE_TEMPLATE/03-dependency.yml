@@ -1,0 +1,51 @@
+name: Formal statement or dependency
+description: Question a definition, axiom, proof dependency or paper-to-code link.
+title: '[Formal] '
+body:
+- type: markdown
+  attributes:
+    value: Thank you for reviewing the ordinary planar inequality. This issue is public. Omit secrets, account
+      data and private archive links. English or Chinese is welcome. See the [review guide](https://github.com/cxd000369-a11y/gilbert-pollak-formal-proof/blob/main/docs/review-guide.md).
+- type: input
+  id: revision
+  attributes:
+    label: Version or Git commit
+    description: Identify the revision under review. If you used a PDF, its filename and SHA-256 are also useful.
+  validations:
+    required: true
+- type: input
+  id: location
+  attributes:
+    label: First affected step
+    description: Give a paper section, lemma, equation or page, or a Lean path, declaration and line.
+  validations:
+    required: true
+- type: textarea
+  id: root
+  attributes:
+    label: Root and dependency
+    description: Name the theorem or definition. Include the path in the dependency table or the source proving
+      an alternative route.
+  validations:
+    required: true
+- type: textarea
+  id: expected
+  attributes:
+    label: Expected meaning or dependency
+    description: State the mathematical interpretation, hypothesis or inference you expected.
+  validations:
+    required: true
+- type: textarea
+  id: found
+  attributes:
+    label: Observed difference
+    description: Quote the relevant type, definition, proof term, axiom or log. Explain the possible effect.
+  validations:
+    required: true
+- type: textarea
+  id: check
+  attributes:
+    label: Independent check
+    description: Include a small Lean example, a query or a path in the exported table if useful.
+  validations:
+    required: false

@@ -1,0 +1,131 @@
+\section{Ultrametric threshold decomposition}\label{sec:threshold}
+Regard the finite nonempty set \(X\) temporarily as a set of labels.
+A positive
+ultrametric \(\lambda\) on it is symmetric, vanishes on the diagonal,
+is positive off the diagonal and satisfies
+\[
+ \lambda_{ij}\le\max\{\lambda_{ir},\lambda_{rj}\}\qquad(i,j,r\in X).
+\]
+For \(h\ge0\), let \(\Ch\) be the partition by the equivalence relation
+\(\lambda_{ij}\le h\), and write \(C_i(h)\) for the class of \(i\).
+Transitivity follows from the displayed inequality. The classes
+only merge as \(h\) increases. Define
+\begin{equation}
+ \Lambda=\max_{i,j\in X}\lambda_{ij},\qquad
+ H=\int_0^\infty (\abs{\Ch}-1)\dd h.
+ \label{eq:height}
+\end{equation}
+Every integral below is a finite step sum. For distinct levels
+\(0=h_0<\cdots<h_s=\Lambda\), including all values of \(\lambda\),
+use the value at \(h_r\) on \([h_r,h_{r+1})\), weighted by
+\(h_{r+1}-h_r\). The integrands vanish at and above \(\Lambda\).
+
+\begin{lemma}[Real terminals]\label{lem:height}
+Let \(z_i\) be the actual terminal locations. Set \(\lambda_{ii}=0\)
+and, for \(i\ne j\), take the smallest bottleneck of a path between
+them in the complete graph on the terminals,
+\[
+ \lambda_{ij}=\min_{\gamma:i\to j}\ \max_{ab\in\gamma}\abs{z_a-z_b}.
+\]
+This is a positive ultrametric, \(\lambda_{ij}\le\abs{z_i-z_j}\)
+and \(H=M(X)\).
+\end{lemma}
+\begin{proof}
+Deleting loops leaves finitely many simple paths to consider, with
+positive bottlenecks for distinct endpoints. Reversing and concatenating
+paths give symmetry and the ultrametric inequality. A path of one
+edge gives the distance bound.
+
+Choose any minimum spanning tree \(K\). The largest edge length \(L\)
+of its \(i,j\) path is at least \(\lambda_{ij}\). If the inequality
+were strict, remove an edge of length \(L\) from this path. A path
+attaining \(\lambda_{ij}\) must cross the resulting cut, so a strictly
+shorter edge reconnects the two parts. This contradicts minimality.
+Thus deleting all edges longer than \(h\) from \(K\) leaves exactly
+the components \(\Ch\), including at tied levels. Each deletion adds
+one component. Summing the contribution of each edge gives
+\[
+ \abs{\Ch}-1=\#\{e\in E(K):\ell_e>h\},\qquad
+ H=\sum_{e\in E(K)}\int_0^{\ell_e}1\dd h=M(X).
+ \qedhere
+\]
+\end{proof}
+
+\begin{figure}[h!]
+\centering\input{figures/thresholds}
+\caption{For collinear points at \(0,1,4,5\), both short edges enter at
+height \(1\). The two shaded areas give \(H=3\cdot1+1\cdot2=5\).}
+\label{fig:layers}
+\end{figure}
+
+\clearpage
+\section{Potential construction}\label{sec:potential}
+Fix \(X,\lambda\) once and for all, with \(\lambda\) now any positive
+ultrametric. Choose a nonempty subset \(Y\subseteq X\) and plane
+coordinates \(x_i\) for \(i\in Y\) such that
+\begin{equation}
+ \abs{x_i-x_j}\ge\lambda_{ij}\qquad (i,j\in Y).
+ \label{eq:spacing}
+\end{equation}
+The \emph{support graph} \(G\) has these vertices, including isolated
+ones. Join each distinct pair attaining equality by the corresponding
+closed segment, called a \emph{tight edge}. Section~\ref{sec:chord}
+proves that these segments give a plane drawing.
+
+For each \(B\subseteq X\) and each nonempty class \(C\), define a charge
+and a vertex potential by
+\begin{equation}
+ t_C(B)=
+ \begin{cases}
+  0 & C\cap B=\varnothing,\\
+  1 & C\subseteq B,\\
+  \tfrac12 & \text{otherwise},
+ \end{cases}
+ \qquad
+ p_B(x_i)=-\int_0^\infty
+  \sum_{\substack{C\in\Ch\\C\ne C_i(h)}}t_C(B)\dd h .
+ \label{eq:potential}
+\end{equation}
+Extend \(p_B\) linearly on each tight edge. All classes in
+\eqref{eq:potential} are computed on \(X\). In particular, deleting a
+coordinate never deletes a label from its group or class.
+
+\begin{lemma}[Potential rules]\label{lem:rules}
+Writing \(\comp B=X\setminus B\), at every point of \(G\) one has
+\begin{equation}
+ \begin{gathered}
+ p_\varnothing=0,\qquad p_B\le0,\qquad
+ p_B+p_{\comp B}=p_X=-H,\\
+ p_{\bigcup_j B_j}\ge\sum_j p_{B_j}
+ \quad\text{for every finite pairwise disjoint family }(B_j).
+ \end{gathered}\label{eq:rules}
+\end{equation}
+Also \(p_{\{i\}}(x_i)=0\) whenever \(i\in Y\).
+\end{lemma}
+\begin{proof}
+The two complementary charges sum to one on each class.
+Covering part of a class costs at least half a unit. Covering a whole
+class either costs one unit from a single group or requires at least
+two half units. Thus the charge of a union is at most the sum of the
+charges. Negating and summing gives \eqref{eq:rules} at vertices.
+Common interpolation coefficients preserve the rules on edges.
+All classes other than \(C_i(h)\) miss \(\{i\}\).
+\end{proof}
+
+\begin{contact}\label{thm:contact}
+For any such placement let \(B_1,\ldots,B_k\) be a partition of \(X\)
+into nonempty groups. Choose any contacts \(P_1,\ldots,P_k\) on \(G\).
+They may coincide and the groups need have no relation to the labels
+of their carriers. Every finite connected network through these contacts,
+of length \(T\), satisfies
+\begin{equation}
+ T\ge q R,\qquad R=H+\sum_{\alpha=1}^k p_{B_\alpha}(P_\alpha).
+ \label{eq:contact}
+\end{equation}
+\end{contact}
+
+We prove \eqref{eq:contact} in Sections~\ref{sec:chord}--\ref{sec:finish}.
+At the actual terminal locations, choosing each terminal as the contact
+for its own singleton makes \(R=H=M(X)\). The freedom to assign other
+groups to a contact is what allows us to cut a competing network.
+\clearpage

@@ -1,0 +1,13 @@
+Accepted original public inputs
+Rejected one added byte in GP.lean as expected
+Rejected one added byte in GP/Problem.lean as expected
+Rejected one added byte in GP135/Tree.lean as expected
+Rejected one added byte in audit/Replay.lean as expected
+Rejected one added byte in lake-manifest.json as expected
+Rejected one added byte in frozen/135-ordinary.md as expected
+Rejected one added byte in frozen/source-pins.md as expected
+Rejected missing specification as expected
+Rejected extra module as expected
+Accepted restored inputs
+Rejected wrong bytes with recorded ZIP name and size as expected
+All input controls passed.

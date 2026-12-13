@@ -1,0 +1,240 @@
+\section{Parallel redrawing}\label{sec:parallel}
+Consider a tree with \(k\ge3\) marked leaves, all rods positive and
+each internal node trivalent and balanced. Let \(J\) denote rotation
+through \(90^\circ\) counterclockwise. For each leaf \(\alpha\) let
+\(u_\alpha\) be the unit vector from its neighbour to that leaf.
+A motion here means an assignment of velocities, with the node at
+\(z_a\) following the straight path \(z_a+t v_a\).
+
+\subsection{One compatibility equation}
+\begin{lemma}[Prescribed leaf velocities]\label{lem:compat}
+Given leaf velocities \(v_\alpha\), one can assign velocities to the
+internal nodes so that the velocity difference along each rod is
+parallel to that rod if and only if
+\begin{equation}
+ \sum_{\alpha=1}^{k} Ju_\alpha\cdot v_\alpha=0.
+ \label{eq:compat}
+\end{equation}
+When possible, the assignment is unique.
+\end{lemma}
+\begin{proof}
+Root the tree at any leaf and orient each rod away from the root.
+For a directed rod \(a\to b\), let \(n_{ab}\) be its unit direction.
+Grouping terms by node yields the identity
+\[
+ \sum_{a\to b} Jn_{ab}\cdot(v_b-v_a)
+   =\sum_\alpha Ju_\alpha\cdot v_\alpha .
+\]
+At an internal node the coefficient is \(-J\) times the sum of its
+outgoing unit vectors, hence zero. At the root the minus sign changes
+the outgoing direction into the direction towards that leaf. Parallel
+differences give necessity.
+
+For sufficiency work from the far leaves back to the root. Each
+internal node has two children. In velocity space, draw the line
+through each child's velocity parallel to its incident rod. The two
+lines meet in a unique point because the angle between the rods is
+\(120^\circ\). This supplies the node velocity. All rods except the
+one touching the root now have zero transverse difference. By the
+identity and \eqref{eq:compat} that last difference is zero too.
+\end{proof}
+
+Writing \(v_b-v_a=c_{ab}n_{ab}\), the new rod vector is precisely
+\((\ell_{ab}+tc_{ab})n_{ab}\). For all sufficiently small positive
+and negative \(t\) its scalar coefficient stays positive, simultaneously
+for every rod. The total length is therefore exactly affine,
+\begin{equation}
+ T(t)=T(0)+t\sum_{a\to b}c_{ab}.
+ \label{eq:affineT}
+\end{equation}
+The cancellation at the internal nodes is related to the force
+balance in the Maxwell length formula \cite{Max}. The reconstruction
+above also proves the particular sufficiency needed here.
+
+\subsection{At most one sliding leaf}
+Keep all support vertices and all vertex contacts fixed in the
+selected trial. If at least two leaves lie in open edges, give each
+such leaf a scalar speed \(\sigma_\alpha\) along its oriented edge.
+Equation~\eqref{eq:compat} imposes at most one homogeneous condition
+on these speeds. Choose a nonzero solution and extend it to the
+tree by Lemma~\ref{lem:compat}.
+\clearpage
+For both signs of sufficiently small \(t\), the sliding leaves remain
+on their respective open edges. Each potential and \(T(t)\) are affine,
+so \(D(t)\) is affine with a maximum at zero. It is constant, and then
+\(T(t)\), minimal at zero among these ties, is constant as well. But
+\[
+ A(t)+A(-t)-2A(0)=-2t^2\sum_{\alpha\ {\rm sliding}}\sigma_\alpha^2<0
+ \qquad(t\ne0).
+\]
+This contradicts the final minimization. There is at most one sliding
+leaf in the selected tree.
+
+\subsection{The class used after a displacement}\label{sec:class}
+Fix the same \(X,\lambda,k\) and value \(D_*\). For the rest of this
+section and Section~\ref{sec:rank} consider \emph{any} trial satisfying
+the following conditions.
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item It attains the global maximum \(D_*\) among all \(k\)-contact trials.
+ \item It is a positive trivalent tree with \(k\) distinct marked leaves
+ as its only leaves and at most one sliding leaf.
+ \item Its support is essential. Each retained vertex is a vertex
+ contact or an endpoint of the sliding leaf's edge.
+\end{enumerate}
+Here \(k\ge3\). Fixed contacts already force shortest length by (i),
+so the two-arm comparison in Lemma~\ref{lem:tree} gives balance for
+every member. The selected trial belongs to this class, but the class
+requires neither the tie breaks on \(T,A\) nor avoidance of \(G\).
+
+\begin{lemma}[Transversality at a sliding leaf]\label{lem:slide}
+If \(P\) is the sliding leaf, with group \(B\) on an edge \(ij\), put
+\(e=(x_j-x_i)/\abs{x_j-x_i}\) and let \(u_P\) be its terminal unit
+direction. Then
+\begin{equation}
+ u_P\cdot e=q\,\frac{p_B(x_j)-p_B(x_i)}{\abs{x_j-x_i}},
+ \qquad \abs{Ju_P\cdot e}\ge\tfrac12 .
+ \label{eq:slope}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Hold every support point and every other tree node fixed. Displace
+\(P\) alone by \(te\). This comparison may turn the terminal rod.
+Since the rod is positive, its length has derivative \(u_P\cdot e\)
+at zero. Vanishing of \(D'(0)\) gives the first equality. The vertex
+bound \eqref{eq:vv} gives \(\abs{u_P\cdot e}\le q\), hence
+\(\abs{Ju_P\cdot e}^2\ge1-q^2=1/4\). Using only the weaker
+\eqref{eq:chord} here would give no positive lower bound.
+\end{proof}
+
+\begin{figure}[h!]
+\centering\input{figures/slide}
+\caption{Moving the leaf \(P\) alone tests stationarity. For a
+subsequent parallel redrawing, the transverse coefficient
+\(\abs{Ju_P\cdot e}=\abs{\sin\theta}\) determines its sliding speed.}
+\end{figure}
+\clearpage
+
+\section{Connectivity and rank bounds}\label{sec:rank}
+Let \(m\) be the number of support vertices and \(E\) the number of
+tight edges. These symbols count the support graph, independently of
+the \(2k-3\) rods of the tree.
+
+\subsection{Admissible velocities}
+Give each support vertex \(x_i\) a velocity \(W_i\). For every current
+tight edge impose
+\begin{equation}
+ (x_i-x_j)\cdot(W_i-W_j)=0 .
+ \label{eq:tangent}
+\end{equation}
+A leaf at \(x_i\) follows \(W_i\). If there is no sliding leaf, impose
+also \eqref{eq:compat} on these velocities. If there is a sliding leaf
+\(P\), we use just the subspace in which both endpoints of its base
+edge are fixed. Give \(P\) the velocity \(v_P=\sigma e\), with
+\begin{equation}
+ \sigma=-\frac{\sum_{\alpha:\, P_\alpha\ne P}
+                Ju_\alpha\cdot v_\alpha}{Ju_P\cdot e}.
+ \label{eq:speed}
+\end{equation}
+By Lemma~\ref{lem:slide} the denominator is nonzero. This solves
+\eqref{eq:compat} uniquely without imposing another equation on the
+remaining support velocities. In either case use
+Lemma~\ref{lem:compat} to supply the internal velocities.
+
+\begin{lemma}[Two-sided displacement]\label{lem:motion}
+For any trial in the class of Section~\ref{sec:class}, the straight
+motion just specified stays in that class for sufficiently small
+\(\abs t\). When \(t\ne0\) in this range, the new graph consists of
+the same vertices with exactly those old tight edges whose endpoints
+have equal velocities.
+\end{lemma}
+\begin{proof}
+Set \(x_i(t)=x_i+tW_i\). On an old tight edge, \eqref{eq:tangent}
+gives the exact formula
+\begin{equation}
+ \abs{x_i(t)-x_j(t)}^2
+  =\lambda_{ij}^2+t^2\abs{W_i-W_j}^2 .
+ \label{eq:survive}
+\end{equation}
+Every old nonedge stays strict in a neighbourhood of zero. There are
+only finitely many pairs, so a common neighbourhood works. Shrink
+it to preserve positive rod lengths and directions, distinct leaves
+and, if present, the sliding leaf's position in the open fixed edge.
+Each support coordinate still serves its original purpose. Losing
+other tight edges causes no change to a vertex potential.
+
+The only possible change of \(R\) is the affine change on the fixed
+base edge. Write its slope as \(\rho\), zero in the absence of a
+sliding leaf. Using \eqref{eq:affineT}, for small \(t>0\) both
+comparisons give
+\[
+ D(\pm t)-D(0)
+    =\pm t\Big(q\rho-\sum_{a\to b}c_{ab}\Big)\le D_*-D(0)=0 .
+\]
+The slope vanishes. The new trial attains \(D_*\) against the very
+same set of competitors, so all three conditions persist.
+\end{proof}
+\clearpage
+\subsection{Why connectivity is used twice}
+\begin{lemma}[First use]\label{lem:connected}
+The support graph of every member of the class in
+Section~\ref{sec:class} is connected.
+\end{lemma}
+\begin{proof}
+First exclude an isolated vertex. By essentiality it carries a vertex
+contact, since no isolated vertex can be an endpoint of the base
+edge. It carries exactly one leaf. Move the vertex and its leaf a
+small positive distance towards the adjacent internal node. All
+incident distances to other support points are strictly above their
+bounds, so this is a valid trial. The potentials stay fixed, while
+one positive rod shortens. This contradicts global maximality of \(D\).
+This shortening uses no parallel motion.
+
+If there are at least two components, assign to vertices of each
+component \(C\) the velocities \(W_i=\alpha_C Jx_i\). These satisfy
+\eqref{eq:tangent} because all tight pairs belong to single components.
+With no sliding leaf, \eqref{eq:compat} is at most one homogeneous
+equation on at least two scalar coefficients. Take a nonzero solution.
+With a sliding leaf, choose coefficient one on a component away
+from the base and zero elsewhere. Its base is fixed and
+\eqref{eq:speed} determines the required slip.
+
+For a component with nonzero coefficient, distinct vertices have
+different velocities. By Lemma~\ref{lem:motion}, at a small nonzero
+time every one of its edges disappears and no new edge forms. The
+resulting trial belongs to the same class and has an isolated vertex,
+which was just excluded.
+\end{proof}
+
+\begin{proposition}[Second use and rank]\label{prop:rank}
+Every admissible assignment has all support velocities equal. In
+particular,
+\begin{equation}
+ E\ge 2m-3.
+ \label{eq:rank}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Take any admissible assignment. Apply Lemma~\ref{lem:connected} to
+the \emph{displaced} trial at a small nonzero time. The new graph
+is connected. By \eqref{eq:survive}, every edge of this graph joins
+points with the same velocity. Equality propagates along paths.
+Connectivity at the initial time alone would not justify this step.
+
+Let \(V\) denote the linear space of allowed support velocities.
+Without a sliding leaf there are \(2m\) scalar coordinates, \(E\)
+edge equations and at most one more equation from the tree. Every
+solution is a common translation. Hence
+\[
+ 2m-(E+1)\le\dim V\le2 .
+\]
+With a sliding leaf, fixing both endpoints leaves \(2m-4\) coordinates.
+The base edge equation is then identically zero. The sliding speed
+has already absorbed the tree equation. The only common translation
+fixing the endpoints is zero. Thus
+\[
+ 2m-4-(E-1)\le\dim V=0.
+\]
+Both estimates imply \eqref{eq:rank}. They use only upper bounds on
+the ranks of the equations, with no independence assumption.
+\end{proof}
+\clearpage

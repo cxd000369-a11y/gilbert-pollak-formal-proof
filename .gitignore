@@ -1,0 +1,18 @@
+# Local Lean output and optional local runs
+/lean/.lake/
+/lean/runs/
+__pycache__/
+*.py[cod]
+
+# Temporary TeX output. Archived evidence logs remain tracked.
+/paper/*.aux
+/paper/*.out
+/paper/*.log
+/paper/*.toc
+/paper/*.synctex.gz
+/paper/history/*.aux
+/paper/history/*.out
+/paper/history/*.log
+/paper/history/*.toc
+/paper/history/*.synctex.gz
+.DS_Store

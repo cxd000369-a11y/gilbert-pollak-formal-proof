@@ -1,0 +1,82 @@
+import GP
+import GP135
+
+/-! Definitions and conclusion for manual review. -/
+#print GP135.Plane
+#print GP135.q
+#print GP.plane_distance
+#print GP.MST.Adj
+#print GP.MST.Reach
+#print GP.MST.Connected
+#print GP.MST.Spanning
+#print GP.GTree
+#print GP.MST.trees
+#print GP.MST.weight
+#print GP.MST.length
+#print GP.MST.minimum
+#print GP.M
+#print GP.candidates
+#print GP.S
+#print GP.Standard.weight
+#print GP.Standard.length
+#print GP.rodUnion
+#print GP.geometricCandidates
+#print GP.MST.Route
+#print GP.MST.thin
+#print GP.MST.maxima
+#print GP.MST.bottleneck
+#print GP.geoUltra
+#print GP.Ultra.cls
+#print GP.Ultra.classes
+#print GP.Ultra.levels
+#print GP.Ultra.layer
+#print GP.Ultra.nextLevel
+#print GP.Ultra.gap
+#print GP.Ultra.int
+#print GP.Ultra.H
+#print GP.fee
+#print GP.Ultra.charge
+#print GP.Ultra.p
+#print GP.Ultra.fees
+#print GP.Fees
+#print GP.Spaced
+#print GP.Pin.Valid
+#print GP.Pin.pt
+#print GP.Pin.cost
+#print GP.Linked
+#print GP.Trial
+#print GP.Trial.Valid
+#print GP.Trial.T
+#print GP.Trial.R
+#print GP.Trial.D
+#print GP.Trial.A
+#print GP.Trial.Best
+#print GP.Trial.Trim
+#print GP.Trial.Full
+#print GP.Trial.TopD
+#print GP.Trial.Locked
+#print GP.Trial.Balanced
+#print GP.TightSet
+#print GP.Drawing
+#print GP.Hull.wall
+#print GP.Hull.missing
+#print GP135.Rules
+#print GP135.BoundaryChord
+#print GP135.Tree.Partition
+#print GP135.Tree.Placed
+#print GP135.Tree.R
+#print GP.network
+#print GP.finite_superset
+#print GP.gilbert_pollak
+#print GP.gilbert_pollak_standard
+#print OrdinaryGilbertPollak
+#print OrdinaryGilbertPollak._proof_1
+#print OrdinaryGilbertPollak._proof_2
+#print OrdinaryGilbertPollak._proof_3
+#print GP.gilbert_pollak_library
+#print axioms GP.gilbert_pollak
+#print axioms GP.gilbert_pollak_standard
+#print axioms OrdinaryGilbertPollak
+#print axioms GP.gilbert_pollak_library
+set_option pp.all true in
+#check @GP.gilbert_pollak

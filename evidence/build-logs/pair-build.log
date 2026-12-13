@@ -1,0 +1,10 @@
+TeX sources 15 digest fd2a3bf31a92728d383ea045035bd7c77b9acb7f4c4d5cfb562a14356e55872e passes 2
+228d88d8a81da3ad1079a9593468f01b086e78ca449eddcd0aa5c9d0611aeea7  manuscript.pdf 173134 bytes
+The rebuilt bytes match manuscript.pdf.
+Checking draft 178
+7cbebfdc3d45fb1472ab3f6e25e6f3c997f1fee0c024832e0d75b964db9be9cb GP-178.tex 47064 bytes
+8c8fbd67e307f6f614fdb2cefc1d882bba00882860b89c5d215d226e94cd86ac GP-178.pdf 297917 bytes
+6801c47debc8811ffb8bd2d4b992dd17997f0126b511341d10d07d632b101ea0 check_examples.py 2379 bytes
+c9557a3562fd2fee790e2d788f93764f425ca09e485f3693ee6dee7a2e72b9ef examples.json 417 bytes
+Example output matches the draft record.
+Both supplied PDFs match fresh XeLaTeX builds.

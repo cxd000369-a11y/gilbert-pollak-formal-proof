@@ -1,0 +1,195 @@
+\section{Lean formalization}\label{sec:lean}
+\subsection{Reading the formal statement}
+The accompanying Lean~4 development \cite{Lean,mathlib} uses the
+real plane \(\R^{\{0,1\}}\) with the Euclidean norm. Its main theorem
+in \id{GP.lean} has the following type.
+\medskip
+
+\noindent\begin{minipage}{\linewidth}
+{\fontspec{DejaVu Sans Mono}\fontsize{9.3}{13.7}\selectfont
+GP.gilbert\_pollak (X : Finset (EuclideanSpace ℝ (Fin 2)))\\
+\hspace*{1.4em}(hX : 2 ≤ X.card) : GP.S X ≥ (Real.sqrt 3 / 2) * GP.M X\par}
+\end{minipage}
+\medskip
+
+\noindent\id{GP.plane_distance} expands the distance into the square
+root of the sum of the squared coordinate differences. Finite sets
+discard duplicate points. The condition on cardinality is the sole
+hypothesis on the terminal set.
+
+A separate proposition, \id{OrdinaryGilbertPollak} in
+\id{GP/Problem.lean}, imports only mathlib modules. For each finite
+\(Y\) it takes the set \(L(Y)\) of all sums of \id{dist} over
+\id{G.edgeFinset} for \id{SimpleGraph} trees on the subtype of points
+of \(Y\). The \id{Sym2.lift} construction uses symmetry of distance
+to charge each unordered edge once. Put
+\(\mu(Y)=\inf L(Y)\) and
+\(U_X=\{\mu(Y):Y\supseteq X,\ Y\text{ finite}\}\).
+For every \(X\) as in the theorem, the proposition requires
+\[
+ \big(\forall Y\supseteq X,\ \mu(Y)=\min L(Y)\big),\qquad
+ U_X\ne\varnothing,\qquad
+ U_X\text{ bounded below},\qquad
+ \inf U_X\ge q\mu(X).
+\]
+Here the first assertion includes attainment. The internal tree
+representation stores each edge in one direction. The theorem
+\id{GP.Standard.lengths_eq} proves equality of the two sets of tree
+lengths before taking minima. The proof of the independent statement
+is \id{GP.gilbert_pollak_library}. Also
+\id{GP.S_eq_geometric_inf} proves the network interpretation of
+Lemma~\ref{lem:network}.
+
+\subsection{Main points of correspondence}
+The table omits the namespace prefix \id{GP.} except for
+\id{GP135.} names. The repository's proof map gives source locations
+and distinguishes supplementary results from the main dependencies.
+
+\medskip
+\noindent{\small
+\renewcommand{\arraystretch}{1.24}%
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{.283\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textsf{Section} & \textsf{Argument} & \textsf{Lean declarations}\\
+\midrule
+\ref{sec:definitions} & Tree comparison & \id{M_attained}, \id{Standard.M_isLeast}, \id{geometric_tree}\\
+\ref{sec:threshold} & Thresholds and length & \id{geoUltra_threshold}, \id{geoUltra_H_eq_M}\\
+\ref{sec:potential} & Label potentials & \id{Ultra.p_rules}, \id{Ultra.p_singleton}, \id{Ultra.fees}\\
+\ref{sec:chord} & Arbitrary chords & \id{planar}, \id{Ultra.p_sharp}, \id{vertex_chord}, \id{chord}\\
+\ref{sec:extrema} & Global selection & \id{Trial.compete}, \id{Trial.exists_best}, \id{Trial.Best.avoid_open}\\
+\ref{sec:parallel} & Motion & \id{Trial.Balanced.compatible}, \id{Trial.TopD.slope}\\
+\ref{sec:rank} & Rank & \id{Trial.Ready.connected}, \id{Trial.Ready.edge_lower}\\
+\ref{sec:plane} & Triangle & \id{Drawing.hull_count}, \id{Drawing.tight_triangle}\\
+\ref{sec:finish} & Tree sum and infimum & \id{GP135.Tree.section5_boundary}, \id{network}, \id{terminal_trial}, \id{finite_superset}, \id{gilbert_pollak}\\
+\bottomrule
+\end{tabularx}}
+\clearpage
+
+\subsection{Where the formal argument takes a different route}
+The mathematical statement is shared. The two proofs differ at several
+intermediate steps. A kernel check of a replacement argument cannot
+certify every sentence of the paper proof.
+
+\medskip
+\noindent\pp{Comparison trees}
+The paper introduces zero rods to normalize the topology. Lean first
+prunes unnecessary unmarked nodes and suppresses degree-two nodes,
+obtaining a representative with at most \(2k\) nodes for compactness.
+After the \(D,T,A\) choices, the formal proof minimizes the number
+of nodes among ties. A trial with more than \(2k\) nodes cannot win
+that last comparison. For the earlier objectives the pruning preserves
+\(R,A\) and decreases \(T\) weakly. This is the role of
+\id{Trial.compete}. Contraction rules out redundant coincident nodes,
+and the two-arm comparison forces trivalence. The formal proof uses
+finite squared-distance estimates for the first-order comparisons.
+All of this occurs inside the proof of the contact inequality.
+
+\medskip
+\noindent\pp{Velocity constraints}
+For \(j=k-2\) internal nodes there are \(2j+1\) rods and \(2j\)
+internal velocity coordinates. With all leaves fixed, the recursion
+in Lemma~\ref{lem:compat} gives trivial kernel. The image of the
+internal transverse-difference map therefore has codimension one.
+The summed equation in that lemma identifies the missing row.
+Lean also uses the property \id{Trial.Locked}, asserting that a
+parallel motion with support fixed, even allowing slides, has all
+rates zero. With one sliding leaf this follows from
+\eqref{eq:slope} and \eqref{eq:compat}. If \(s\) leaves can slide,
+injectivity gives \(2j+s\le2j+1\).
+
+The structure \id{Trial.Ready} records validity, positive full tree
+structure, essential support, distinct contacts, global maximality
+and this trivial kernel. The kernel condition persists under small
+parallel motions because the directions are preserved and the sliding
+base stays fixed. The two connectivity steps are
+\id{Trial.Ready.connected} and \id{Trial.Ready.constant}.
+In the code a sliding rate differentiates the unit-interval parameter,
+so the physical speed in \eqref{eq:speed} is that rate multiplied by
+the base length.
+
+\medskip
+\noindent\pp{Keeping the full label set}
+The last step uses the rooted tree with all its actual marks.
+\id{Trial.Valid.as_tree} preserves total length and leaf sums.
+The functions in \id{GP135} are initially proved to have the required
+properties under hypotheses on the vertex data and boundary chords.
+The main proof constructs those data with \id{Ultra.fees} and proves
+the required chord bound with \id{triangle_chord}. In particular
+\id{Trial.Best.impossible} applies the resulting inequality to the
+actual triangular configuration. No abstract contact or motion bound
+remains in the theorem type.
+
+\medskip
+\noindent\pp{Finite sums}
+The development computes \eqref{eq:height} and \eqref{eq:potential}
+by the finite sums over levels. It separately proves the integral
+identities \id{Ultra.H_eq_integral} and \id{Ultra.p_eq_integral}.
+The application to a minimum tree on \(Z\) uses the labels of \(X\)
+alone, keeping the extra vertices of \(Z\) unmarked.
+\clearpage
+
+\subsection{The alternative planar count in Lean}\label{sec:flow}
+Lean proves the counting bound of Proposition~\ref{prop:boundary}
+by estimating the number of distinct side labels. The key step,
+\id{Wind.Chart.measurements_injective}, needs no bijection between
+labels and faces.
+
+Orient the \(e\) edges of the drawing in any way. An edge weighting
+is a vector \(f\in\R^e\). Its divergence at a vertex is the sum of
+outgoing weights minus the sum of incoming weights. A circulation
+has zero divergence everywhere. Shear coordinates so that no edge
+is vertical. For a point off the drawing consider the downward ray
+and sum the weights of the edges it crosses, with sign according to
+whether their orientation goes right or left. Use a half-open
+horizontal interval at each edge, including the smaller endpoint
+abscissa and excluding the larger one.
+
+For a circulation this quantity is locally constant off the drawing.
+To see this, vary the ray origin in a disk disjoint from the drawing.
+Away from vertex abscissae the crossings cannot change. On passing a
+vertex abscissa, the incident terms that change for a vertex below
+the origin have total change equal, up to sign, to its divergence.
+Vertices above the origin give no change. Coincident abscissae can
+be grouped by vertex. At an interior point of an edge, crossing from
+one side to the other changes the sum by its signed weight. One can
+use a nearby interior point avoiding all vertex abscissae, since
+the two side values are constant along the open edge.
+
+Use the functional on \emph{all} circulations as a label. When the
+hull boundary is already drawn, include a bit indicating membership
+in \(K\), locally constant off the drawing. Write \(N\) for the
+number of labels carried by at least three edge sides. In our
+connected graphs on at least three vertices each nonempty side
+label has this property by the closed-walk argument of
+Section~\ref{sec:plane}. Lean only needs to ensure that if the
+two labels of an edge differ, both are counted.
+
+Choose one sample point for each of these \(N\) labels and a
+reference label. For arbitrary weights measure the divergences
+except at one vertex, and the ray sums at the other samples minus
+the reference ray sum. This linear map is injective. If the
+measurements vanish, so does the omitted divergence because their
+total is zero. Thus we have a circulation. An edge with equal
+labels has zero jump. For distinct labels the measured differences
+again give zero jump. Every edge weight is therefore zero. Hence
+\[
+ e\le(m-1)+(N-1).
+\]
+The connected set \(C\) has a common label. Every vertex supplies
+an incident side with this label by essentiality and continuation
+along the supporting edge, as in Lemma~\ref{lem:visible}. This uses
+only \(C\)'s avoidance of the drawing and holds even before the
+hull is complete. As \(m\ge3\), this label is counted. Thus
+\(2e\ge m+3(N-1)\) and \(e+3\le2m\).
+If one hull edge were missing, insert just that edge and apply this
+bound with \(e=E+1\), contradicting \eqref{eq:rank}. Now the
+outside label is distinct, with at least \(w\) sides. Thus
+\(2E\ge m+w+3(N-2)\), giving \(E+w\le2m\) and \(w=3\).
+A diameter pair of the finite support lies on the boundary and is
+tight. By Lemma~\ref{lem:two} any further support point must realize
+the diameter with one of the pair, hence is on the boundary as well.
+Indeed a point strictly inside the hull cannot maximize distance
+from a fixed point, since one can move farther inside the hull and
+the distance of a convex combination is at most the largest vertex
+distance. This yields \(m=3\).
+\clearpage

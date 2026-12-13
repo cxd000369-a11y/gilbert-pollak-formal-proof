@@ -1,0 +1,178 @@
+\section{Planar structure and triangular reduction}\label{sec:plane}
+Return to the original selected trial. We now use both its avoidance
+property (Lemma~\ref{lem:tree}) and the edge bound
+\eqref{eq:rank}. Let \(K\) be the closed convex hull of the \(m\)
+essential support points. Let \(C\) be the image of the tree after
+deleting only its leaf endpoints.
+
+\subsection{A common bounded face}
+\begin{lemma}[Strict interior]\label{lem:inside}
+The hull has nonempty interior, and \(C\subset\operatorname{int}K\).
+\end{lemma}
+\begin{proof}
+All leaves lie in \(K\). If they were collinear, a segment between
+the extreme leaves would connect them. The path between these leaves
+already has at least that length. A third leaf requires a positive
+rod off the path, contradicting minimality for the given contacts.
+The leaves are noncollinear, so \(K\) has interior.
+
+At an internal node \(z\) balance gives the positive average
+\[
+ z=\frac{\sum_{y\sim z} y/\abs{y-z}}{\sum_{y\sim z}1/\abs{y-z}}.
+\]
+If a nonzero linear functional attains its maximum on the tree nodes
+at an internal node, the same value occurs at every neighbour.
+Propagation through the tree forces all leaves onto one line. Hence
+at every internal node each such functional is strictly below its
+maximum on the leaves. In particular the supporting inequalities of
+the polygon \(K\) are strict. Each rod has an internal endpoint since
+\(k\ge3\). Convexity now puts every open rod in the interior too.
+\end{proof}
+
+List in cyclic order all \(w\) support points on \(\partial K\),
+including points between corners on a straight side. Join consecutive
+ones wherever the edge is missing, adding \(g\) segments. A new open
+segment contains no vertex. If it met the interior of an old edge,
+both endpoints of that edge would lie on the same supporting line,
+because a linear functional attaining its maximum at an interior
+point of a segment is constant on that segment. The overlap would
+then force identical endpoints by consecutiveness and
+Lemma~\ref{lem:two}, contrary to the choice of a missing edge.
+The enlarged graph \(G^+\) is simple, plane and connected. It has
+\(m\) vertices and \(E+g\) edges. The additions are used only for
+counting. We assign them no potentials.
+
+A face is a connected component of the complement of the drawing.
+By Lemma~\ref{lem:tree}, \(C\) is connected and avoids \(G\).
+Lemma~\ref{lem:inside} makes it disjoint from the new edges.
+The entire boundary of \(K\) now lies in \(G^+\), so \(C\) is
+contained in one bounded face \(F\). Each leaf is a limit of
+points of \(C\) and belongs to the graph. Hence every leaf lies
+on \(\partial F\).
+
+\begin{lemma}[Endpoints of the supporting edge]\label{lem:visible}
+Every support vertex belongs to \(\partial F\).
+\end{lemma}
+\begin{proof}
+Vertex leaves are already accounted for. If a leaf \(P\) is in
+an open edge \(uv\), then in a sufficiently small disk about \(P\)
+the graph is just a diameter. The approaching rod lies on one side
+of that diameter, since its open part avoids the graph. The entire
+open half-disk on that side lies in \(F\) by connectivity.
+
+Fix this choice of side along \((u,v)\). At each interior point a
+small disk again meets just the edge. Nearby smaller half-disks on
+the same side lie in its half-disk, so the adjacent face is locally
+constant along the open edge. Since that interval is connected the
+face is \(F\) throughout. Approaching both ends gives
+\(u,v\in\partial F\). Essentiality exhausts all support vertices.
+Both sides of a bridge may belong to \(F\).
+\end{proof}
+\clearpage
+\subsection{Counting edge sides with multiplicity}
+For a face \(U\) let \(d(U)\) count incident edge sides, counting a
+bridge twice when both sides belong to \(U\). The unbounded face
+runs once around the completed hull. Thus
+\begin{equation}
+ \sum_U d(U)=2(E+g),\qquad d(\mathrm{outside})=w .
+ \label{eq:sides}
+\end{equation}
+
+\begin{figure}[h!]
+\centering\input{figures/bridge}
+\caption{Left, the outer face has length \(5\) and the inner face
+has length \(7\). The bridge contributes twice, and a mark \(P\) in
+its interior adds no vertex. Right, the side approached by a rod
+can be followed toward either endpoint of a supporting edge.}
+\end{figure}
+
+Orient each side with its face on the left. Upon arrival at a vertex,
+continue through the next sector of that face in the cyclic order
+of incident rays, reversing along the same edge if the degree is
+one. Each side has a unique successor and predecessor. This gives
+closed walks, allowing repeated cut vertices and straight continuations.
+A bridge has to be traversed in both directions by any closed walk
+that uses it, since its deletion separates the endpoints.
+
+In a small disk at a vertex the incident rays cut out open sectors
+(a slit disk at degree one). A vertex on \(\partial F\) has at least
+one sector in \(F\), because the finitely many sectors are connected
+and some approach the vertex from \(F\). Each supplies an outgoing
+side of \(F\). Distinct starting vertices supply distinct sides.
+Lemma~\ref{lem:visible} therefore gives
+\begin{equation}
+ d(F)\ge m .
+ \label{eq:common}
+\end{equation}
+
+Every face has a side. A face boundary meeting a vertex also meets
+incident edges by the sector description, and the drawing has no
+isolated vertices. A walk of length one requires a loop. A walk of
+length two either requires parallel graph edges with the same endpoints
+or reverses immediately at both ends of a single edge. By the successor
+rule both endpoints in the latter case have degree one. This would
+give an isolated edge component, impossible in a connected graph
+containing the hull cycle. Thus every face has length at least three.
+\clearpage
+
+\subsection{A triangle of actual tight edges}
+\begin{proposition}[Boundary count]\label{prop:boundary}
+The boundary of \(K\) contains exactly three support vertices, and
+no edges had to be added, so \(w=3\) and \(g=0\).
+\end{proposition}
+\begin{proof}
+The connected plane graph \(G^+\) has \(2-m+E+g\) faces. Here is
+the elementary form of Euler's count that suffices. A plane tree
+has one face, as is seen by adding its leaf segments one at a time.
+A path across a new leaf segment can be detoured along its two sides
+and around the free endpoint in a thin neighbourhood disjoint from
+the preceding tree. An open connected subset of the plane is polygonally
+connected, since the points reachable from a given point by polygonal
+paths and their relative complement are both open.
+
+Starting with a spanning tree, insert the remaining edges in any
+order. The interior of a new edge lies in a single old face. Together
+with a simple old path between its endpoints it forms a simple
+polygonal circuit. Opposite sides of the new edge cannot be joined
+in the complement of that circuit. Indeed, count intersections modulo
+two with a ray in a fixed direction parallel to no edge. When the
+ray passes through a vertex, perturb it slightly sideways. The
+contributions of the two adjacent edges either exchange or change
+by two, so the parity extends locally constantly off the circuit.
+Across the interior of the new edge the parity changes by one.
+
+There are at most two new parts of the old face. From any point
+remaining in that face, follow a polygonal path in the old face to
+an interior point of the new edge. Up to its first encounter it
+connects to one of the two sides. Points close to the same side
+connect along a thin strip over a compact subinterval of the open
+edge. Thus the insertion adds exactly one face. There are
+\(E+g-(m-1)\) insertions, as claimed.
+
+Besides \(F\) and the unbounded face there are now \(E+g-m\) faces.
+Equations~\eqref{eq:sides} and~\eqref{eq:common} give
+\[
+ 2(E+g)\ge m+w+3(E+g-m),\qquad E+g+w\le2m.
+\]
+Combining this with \(E\ge2m-3\) gives \(w+g\le3\). As \(w\ge3\)
+and \(g\ge0\), the conclusion follows.
+\end{proof}
+
+\begin{lemma}[No interior support vertex]\label{lem:triangle}
+The entire support consists of three vertices, \(m=3\), and each
+pair is joined by an original tight edge.
+\end{lemma}
+\begin{proof}
+Let \(A,B,C_0\) be the corners, with \(AB\) a longest side of length
+\(L\). A strictly interior point \(x=\alpha A+\beta B+\gamma C_0\)
+has \(\alpha,\beta,\gamma>0\) summing to one. Then
+\[
+ \abs{x-A}\le\beta\abs{B-A}+\gamma\abs{C_0-A}
+      \le(1-\alpha)L<L,\qquad
+ \abs{x-B}\le(1-\beta)L<L.
+\]
+Since \(g=0\), \(AB\) is tight. Lemma~\ref{lem:two} excludes such a
+support point. The boundary count has already excluded any further
+boundary vertices.
+\end{proof}
+\clearpage

@@ -1,0 +1,55 @@
+name: Lean reproduction failure
+description: Report a build, lock, checksum, dependency or replay failure.
+title: '[Replay] '
+body:
+- type: markdown
+  attributes:
+    value: Thank you for reviewing the ordinary planar inequality. This issue is public. Omit secrets, account
+      data and private archive links. English or Chinese is welcome. See the [review guide](https://github.com/cxd000369-a11y/gilbert-pollak-formal-proof/blob/main/docs/review-guide.md).
+- type: input
+  id: revision
+  attributes:
+    label: Version or Git commit
+    description: Identify the revision under review. If you used a PDF, its filename and SHA-256 are also useful.
+  validations:
+    required: true
+- type: textarea
+  id: platform
+  attributes:
+    label: Environment
+    description: OS, CPU architecture, RAM, available disk, Lean and Lake versions, Python version, and how you
+      obtained the dependencies.
+  validations:
+    required: true
+- type: textarea
+  id: state
+  attributes:
+    label: Input verification
+    description: State the manifest check result, mathlib commit and whether project or dependency caches were
+      present.
+  validations:
+    required: true
+- type: textarea
+  id: command
+  attributes:
+    label: Exact commands
+    description: Include the working directory relative to the checkout, environment flags and the first command
+      that failed.
+    render: shell
+  validations:
+    required: true
+- type: textarea
+  id: output
+  attributes:
+    label: First failure and exit code
+    description: Paste a short log excerpt and the failing step. Redact credentials, tokens and personal paths.
+    render: text
+  validations:
+    required: true
+- type: textarea
+  id: comparison
+  attributes:
+    label: Isolation attempts
+    description: What happened on a fresh checkout or with reduced parallelism?
+  validations:
+    required: false

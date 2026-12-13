@@ -1,0 +1,26 @@
+cwd=/workspace/work/clean/runs/all.nnqPpOTt/clean
+start=2026-12-13T07:52:24Z
+$ python3 audit/verify.py /workspace/work/clean/runs/all.nnqPpOTt 
+Modules 3603 Local modules 73 Problem imports ['Init', 'Mathlib.Analysis.InnerProductSpace.PiL2', 'Mathlib.Combinatorics.SimpleGraph.Acyclic']
+Logical union 34149 local 1465 direct edges 718079 compiler-only 323
+GP.gilbert_pollak closure 26739 local 1110 axioms ['Classical.choice', 'Quot.sound', 'propext']
+GP.gilbert_pollak_standard closure 27521 local 1139 axioms ['Classical.choice', 'Quot.sound', 'propext']
+GP.gilbert_pollak_library closure 27530 local 1148 axioms ['Classical.choice', 'Quot.sound', 'propext']
+OrdinaryGilbertPollak closure 15080 local 4 axioms ['Classical.choice', 'Quot.sound', 'propext']
+GP.geometric_contact closure 26658 local 1034 axioms ['Classical.choice', 'Quot.sound', 'propext']
+GP.S_eq_geometric_inf closure 16216 local 98 axioms ['Classical.choice', 'Quot.sound', 'propext']
+GP.Ultra.H_eq_integral closure 29583 local 42 axioms ['Classical.choice', 'Quot.sound', 'propext']
+GP.Ultra.p_eq_integral closure 29588 local 44 axioms ['Classical.choice', 'Quot.sound', 'propext']
+GP.Standard.M_isLeast closure 17136 local 83 axioms ['Classical.choice', 'Quot.sound', 'propext']
+GP.geoUltra_H_eq_M closure 15613 local 150 axioms ['Classical.choice', 'Quot.sound', 'propext']
+GP.tight_iff_standard closure 17195 local 135 axioms ['Classical.choice', 'Quot.sound', 'propext']
+GP.network closure 26545 local 951 axioms ['Classical.choice', 'Quot.sound', 'propext']
+GP135.Tree.section5_boundary closure 16432 local 79 axioms ['Classical.choice', 'Quot.sound', 'propext']
+Required calls in main closure: 42
+All source theorems 700 public 674 private 26
+686 Classical.choice, Quot.sound, propext
+14 Quot.sound, propext
+All checks passed: raw edge traversal, closure replays, definitions, theorem coverage, allowed axioms.
+
+end=2026-12-13T07:52:27Z
+exit_code=0

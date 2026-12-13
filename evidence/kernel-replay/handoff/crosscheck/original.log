@@ -1,0 +1,30 @@
+cwd=/workspace/work/clean
+2026-12-13T07:37:08Z
+$ bash tools/crosscheck.sh export /workspace/runs/handoff-aux/tables
+cwd=/workspace/work/clean
+2026-12-13T07:37:08Z
++ lake env lean --trust=0 -DwarningAsError=true -s 131072 --run audit/Dependencies.lean /workspace/runs/handoff-aux/tables
+GP.gilbert_pollak	26739	#[propext, Quot.sound, Classical.choice]
+GP.gilbert_pollak_standard	27521	#[propext, Quot.sound, Classical.choice]
+GP.gilbert_pollak_library	27530	#[propext, Quot.sound, Classical.choice]
+mathlib-only statement component OrdinaryGilbertPollak._proof_3
+mathlib-only statement component OrdinaryGilbertPollak
+mathlib-only statement component OrdinaryGilbertPollak._proof_1
+mathlib-only statement component OrdinaryGilbertPollak._proof_2
+OrdinaryGilbertPollak	15080	#[propext, Quot.sound, Classical.choice]
+GP.geometric_contact	26658	#[propext, Quot.sound, Classical.choice]
+GP.S_eq_geometric_inf	16216	#[propext, Quot.sound, Classical.choice]
+GP.Ultra.H_eq_integral	29583	#[propext, Quot.sound, Classical.choice]
+GP.Ultra.p_eq_integral	29588	#[propext, Quot.sound, Classical.choice]
+GP.Standard.M_isLeast	17136	#[propext, Quot.sound, Classical.choice]
+GP.geoUltra_H_eq_M	15613	#[propext, Quot.sound, Classical.choice]
+GP.tight_iff_standard	17195	#[propext, Quot.sound, Classical.choice]
+GP.network	26545	#[propext, Quot.sound, Classical.choice]
+GP135.Tree.section5_boundary	16432	#[propext, Quot.sound, Classical.choice]
+modules=3603, local modules=73, local logical=1465
+main local=1110, union=34149, direct edges=718079
+compiler entries outside logical closure=323, axioms=#[propext, Quot.sound, Classical.choice]
++ set +x
+2026-12-13T07:39:00Z
+2026-12-13T07:39:00Z
+exit_code=0

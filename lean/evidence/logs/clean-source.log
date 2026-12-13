@@ -1,0 +1,411 @@
+cwd=/workspace/work/final/lean/runs/all.b9MZarix/clean
+start=2026-12-13T09:04:49Z
+$ lake env python3 audit/source_check.py 
+cwd: /workspace/work/final/lean/runs/all.b9MZarix/clean
+LEAN_PATH: ././.lake/packages/Cli/.lake/build/lib/lean:././.lake/packages/batteries/.lake/build/lib/lean:././.lake/packages/Qq/.lake/build/lib/lean:././.lake/packages/aesop/.lake/build/lib/lean:././.lake/packages/proofwidgets/.lake/build/lib/lean:././.lake/packages/importGraph/.lake/build/lib/lean:././.lake/packages/LeanSearchClient/.lake/build/lib/lean:././.lake/packages/plausible/.lake/build/lib/lean:././.lake/packages/mathlib/.lake/build/lib/lean:././.lake/build/lib/lean:/workspace/work/lean-4.19.0-linux/lib/lean
+workers: 3 files: 73
+2026-12-13T09:04:49+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/Attach.lean
+2026-12-13T09:04:51+00:00 exit_code=0
+2026-12-13T09:04:49+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/Avoid.lean
+2026-12-13T09:04:51+00:00 exit_code=0
+2026-12-13T09:04:49+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/Base.lean
+2026-12-13T09:04:51+00:00 exit_code=0
+2026-12-13T09:04:51+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/Center.lean
+2026-12-13T09:04:54+00:00 exit_code=0
+2026-12-13T09:04:51+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/Chord.lean
+2026-12-13T09:04:53+00:00 exit_code=0
+2026-12-13T09:04:51+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/ChordCore.lean
+2026-12-13T09:04:56+00:00 exit_code=0
+2026-12-13T09:04:53+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/ChordVertex.lean
+2026-12-13T09:04:56+00:00 exit_code=0
+2026-12-13T09:04:54+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/Contact.lean
+2026-12-13T09:04:56+00:00 exit_code=0
+2026-12-13T09:04:56+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/Cut.lean
+2026-12-13T09:04:58+00:00 exit_code=0
+2026-12-13T09:04:56+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/CutBranches.lean
+2026-12-13T09:04:58+00:00 exit_code=0
+2026-12-13T09:04:56+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/CutFees.lean
+2026-12-13T09:04:58+00:00 exit_code=0
+2026-12-13T09:04:58+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/CutGraph.lean
+2026-12-13T09:05:01+00:00 exit_code=0
+2026-12-13T09:04:58+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/CutTree.lean
+2026-12-13T09:05:00+00:00 exit_code=0
+2026-12-13T09:04:58+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/Faces.lean
+2026-12-13T09:05:02+00:00 exit_code=0
+2026-12-13T09:05:00+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/FacesBase.lean
+2026-12-13T09:05:02+00:00 exit_code=0
+2026-12-13T09:05:01+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/FacesCount.lean
+2026-12-13T09:05:04+00:00 exit_code=0
+2026-12-13T09:05:02+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/FacesLocal.lean
+2026-12-13T09:05:05+00:00 exit_code=0
+2026-12-13T09:05:02+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/FacesRank.lean
+2026-12-13T09:05:05+00:00 exit_code=0
+2026-12-13T09:05:04+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/FacesVertex.lean
+2026-12-13T09:05:07+00:00 exit_code=0
+2026-12-13T09:05:05+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/Fees.lean
+2026-12-13T09:05:09+00:00 exit_code=0
+2026-12-13T09:05:05+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/Fork.lean
+2026-12-13T09:05:08+00:00 exit_code=0
+2026-12-13T09:05:07+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/Geometric.lean
+2026-12-13T09:05:10+00:00 exit_code=0
+2026-12-13T09:05:08+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/GeometricInf.lean
+2026-12-13T09:05:10+00:00 exit_code=0
+2026-12-13T09:05:09+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/Hull.lean
+2026-12-13T09:05:10+00:00 exit_code=0
+2026-12-13T09:05:10+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/HullBoundary.lean
+2026-12-13T09:05:14+00:00 exit_code=0
+2026-12-13T09:05:10+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/HullPlaced.lean
+2026-12-13T09:05:12+00:00 exit_code=0
+2026-12-13T09:05:10+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/HullPlane.lean
+2026-12-13T09:05:14+00:00 exit_code=0
+2026-12-13T09:05:12+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/HullReduction.lean
+2026-12-13T09:05:14+00:00 exit_code=0
+2026-12-13T09:05:14+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/HullSide.lean
+2026-12-13T09:05:17+00:00 exit_code=0
+2026-12-13T09:05:14+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/HullTriangle.lean
+2026-12-13T09:05:17+00:00 exit_code=0
+2026-12-13T09:05:14+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/Interior.lean
+2026-12-13T09:05:16+00:00 exit_code=0
+2026-12-13T09:05:16+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/InteriorBody.lean
+2026-12-13T09:05:19+00:00 exit_code=0
+2026-12-13T09:05:17+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/InteriorGraph.lean
+2026-12-13T09:05:18+00:00 exit_code=0
+2026-12-13T09:05:17+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/Layers.lean
+2026-12-13T09:05:20+00:00 exit_code=0
+2026-12-13T09:05:18+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/LayersIntegral.lean
+2026-12-13T09:05:20+00:00 exit_code=0
+2026-12-13T09:05:19+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/MST.lean
+2026-12-13T09:05:22+00:00 exit_code=0
+2026-12-13T09:05:20+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/MSTCount.lean
+2026-12-13T09:05:22+00:00 exit_code=0
+2026-12-13T09:05:20+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/MSTExchange.lean
+2026-12-13T09:05:22+00:00 exit_code=0
+2026-12-13T09:05:22+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/MSTGraph.lean
+2026-12-13T09:05:24+00:00 exit_code=0
+2026-12-13T09:05:22+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/MSTMinimum.lean
+2026-12-13T09:05:24+00:00 exit_code=0
+2026-12-13T09:05:22+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/MSTPath.lean
+2026-12-13T09:05:25+00:00 exit_code=0
+2026-12-13T09:05:24+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/MSTTree.lean
+2026-12-13T09:05:26+00:00 exit_code=0
+2026-12-13T09:05:24+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/Motion.lean
+2026-12-13T09:05:29+00:00 exit_code=0
+2026-12-13T09:05:25+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/MotionBalance.lean
+2026-12-13T09:05:31+00:00 exit_code=0
+2026-12-13T09:05:26+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/MotionBasic.lean
+2026-12-13T09:05:30+00:00 exit_code=0
+2026-12-13T09:05:29+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/MotionReady.lean
+2026-12-13T09:05:31+00:00 exit_code=0
+2026-12-13T09:05:30+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/MotionSlope.lean
+2026-12-13T09:05:34+00:00 exit_code=0
+2026-12-13T09:05:31+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/MotionTrial.lean
+2026-12-13T09:05:34+00:00 exit_code=0
+2026-12-13T09:05:31+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/Network.lean
+2026-12-13T09:05:34+00:00 exit_code=0
+2026-12-13T09:05:34+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/Planar.lean
+2026-12-13T09:05:37+00:00 exit_code=0
+2026-12-13T09:05:34+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/Problem.lean
+2026-12-13T09:05:36+00:00 exit_code=0
+2026-12-13T09:05:34+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/Rank.lean
+2026-12-13T09:05:41+00:00 exit_code=0
+2026-12-13T09:05:36+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/Real.lean
+2026-12-13T09:05:38+00:00 exit_code=0
+2026-12-13T09:05:37+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/Reduce.lean
+2026-12-13T09:05:39+00:00 exit_code=0
+2026-12-13T09:05:38+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/Rename.lean
+2026-12-13T09:05:40+00:00 exit_code=0
+2026-12-13T09:05:39+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/Rod.lean
+2026-12-13T09:05:42+00:00 exit_code=0
+2026-12-13T09:05:40+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/Scheme.lean
+2026-12-13T09:05:43+00:00 exit_code=0
+2026-12-13T09:05:41+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/Select.lean
+2026-12-13T09:05:43+00:00 exit_code=0
+2026-12-13T09:05:42+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/Standard.lean
+2026-12-13T09:05:44+00:00 exit_code=0
+2026-12-13T09:05:43+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/Star.lean
+2026-12-13T09:05:48+00:00 exit_code=0
+2026-12-13T09:05:43+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/Surgery.lean
+2026-12-13T09:05:45+00:00 exit_code=0
+2026-12-13T09:05:44+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/TightMST.lean
+2026-12-13T09:05:46+00:00 exit_code=0
+2026-12-13T09:05:45+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/Trial.lean
+2026-12-13T09:05:47+00:00 exit_code=0
+2026-12-13T09:05:46+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/Trim.lean
+2026-12-13T09:05:48+00:00 exit_code=0
+2026-12-13T09:05:47+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/Wind.lean
+2026-12-13T09:05:51+00:00 exit_code=0
+2026-12-13T09:05:48+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/WindPlane.lean
+2026-12-13T09:05:53+00:00 exit_code=0
+2026-12-13T09:05:48+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP/WindStep.lean
+2026-12-13T09:05:51+00:00 exit_code=0
+2026-12-13T09:05:51+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP.lean
+2026-12-13T09:05:53+00:00 exit_code=0
+2026-12-13T09:05:51+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP135/Geometry.lean
+2026-12-13T09:05:57+00:00 exit_code=0
+2026-12-13T09:05:53+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP135/Rules.lean
+2026-12-13T09:05:56+00:00 exit_code=0
+2026-12-13T09:05:53+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP135/Tree.lean
+2026-12-13T09:05:57+00:00 exit_code=0
+2026-12-13T09:05:56+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP135/Witness.lean
+2026-12-13T09:06:00+00:00 exit_code=0
+2026-12-13T09:05:57+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true GP135.lean
+2026-12-13T09:05:58+00:00 exit_code=0
+2026-12-13T09:05:57+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true --stdin  # stdin = GP/ChordCore.lean plus 9 private checks
+GP.parallel_direction : ∀ (V W D : GP135.Plane), D ≠ 0 → ∃ a b c, (a ≠ 0 ∨ b ≠ 0) ∧ a • V - b • W = c • D
+'_private._stdin.0.GP.parallel_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.first_hit : ∀ {ι : Type} [inst : Fintype ι] (y v : ι → ℝ),
+  (∀ (i : ι), 0 < y i) → (∃ i, v i < 0) → ∃ t, 0 < t ∧ (∀ (i : ι), 0 ≤ y i + t * v i) ∧ ∃ i, y i + t * v i = 0
+'_private._stdin.0.GP.first_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.hit_square : ∀ {s u a b : ℝ},
+  s ∈ Set.Ioo 0 1 →
+    u ∈ Set.Ioo 0 1 →
+      a ≠ 0 ∨ b ≠ 0 →
+        ∀ (c : ℝ),
+          ∃ t,
+            0 < t ∧
+              s + t * a ∈ Set.Icc 0 1 ∧
+                u + t * b ∈ Set.Icc 0 1 ∧
+                  0 ≤ 1 + t * c ∧ (s + t * a = 0 ∨ s + t * a = 1 ∨ u + t * b = 0 ∨ u + t * b = 1 ∨ 1 + t * c = 0)
+'_private._stdin.0.GP.hit_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.interp_abs : ∀ {C V R c t r : ℝ},
+  0 < t →
+    0 < r → GP135.q * |C + t * V| ≤ (1 + t * c) * R → GP135.q * |C + r * -V| ≤ (1 + r * -c) * R → GP135.q * |C| ≤ R
+'_private._stdin.0.GP.interp_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.endpoint_left : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {s : Finset L}
+  {x : L → GP135.Plane} (f : GP.Fees u),
+  GP.Spaced u s x →
+    ∀ {P Q : GP.Pin L},
+      P.Valid u s x →
+        Q.Valid u s x → ∀ (B : Finset L), ¬P.Open → GP135.q * |P.cost f B - Q.cost f B| ≤ dist (P.pt x) (Q.pt x)
+'_private._stdin.0.GP.endpoint_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.endpoint_either : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {s : Finset L}
+  {x : L → GP135.Plane} (f : GP.Fees u),
+  GP.Spaced u s x →
+    ∀ {P Q : GP.Pin L},
+      P.Valid u s x →
+        Q.Valid u s x →
+          ∀ (B : Finset L),
+            ¬P.Open ∨ ¬Q.Open ∨ P.pt x = Q.pt x → GP135.q * |P.cost f B - Q.cost f B| ≤ dist (P.pt x) (Q.pt x)
+'_private._stdin.0.GP.endpoint_either' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.shifted_pt : ∀ {L : Type} (P : GP.Pin L) (a t : ℝ) (x : L → GP135.Plane),
+  (GP.shifted P a t).pt x = P.pt x + t • a • (x P.b - x P.a)
+'_private._stdin.0.GP.shifted_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.shifted_cost : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} (P : GP.Pin L) (a t : ℝ)
+  (f : GP.Fees u) (B : Finset L), (GP.shifted P a t).cost f B = P.cost f B + t * (a * (f.p P.b B - f.p P.a B))
+'_private._stdin.0.GP.shifted_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.ray_estimate : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {s : Finset L}
+  {x : L → GP135.Plane} (f : GP.Fees u),
+  GP.Spaced u s x →
+    ∀ {P Q : GP.Pin L},
+      P.Valid u s x →
+        Q.Valid u s x →
+          ∀ (B : Finset L),
+            P.Open →
+              Q.Open →
+                ∀ {a b c : ℝ},
+                  a ≠ 0 ∨ b ≠ 0 →
+                    a • (x P.b - x P.a) - b • (x Q.b - x Q.a) = c • (P.pt x - Q.pt x) →
+                      ∃ t,
+                        0 < t ∧
+                          GP135.q *
+                              |P.cost f B - Q.cost f B +
+                                  t * (a * (f.p P.b B - f.p P.a B) - b * (f.p Q.b B - f.p Q.a B))| ≤
+                            (1 + t * c) * dist (P.pt x) (Q.pt x)
+'_private._stdin.0.GP.ray_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-13T09:06:05+00:00 exit_code=0
+2026-12-13T09:05:58+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true --stdin  # stdin = GP/ChordVertex.lean plus 3 private checks
+@GP.interp_sq : ∀ {t X A B a b : ℝ},
+  t ∈ Set.Icc 0 1 → |X - A| ≤ a → |X - B| ≤ b → (X - ((1 - t) * A + t * B)) ^ 2 ≤ ((1 - t) * a + t * b) ^ 2
+'_private._stdin.0.GP.interp_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.vertex_sq : ∀ {t X A B r R l : ℝ},
+  t ∈ Set.Icc 0 1 →
+    0 ≤ r →
+      0 ≤ l →
+        r ≤ R →
+          R ≤ max r l →
+            l ≤ max r R →
+              |X - A| ≤ r →
+                |X - B| ≤ R →
+                  (r < l → X ≠ A → |X - B| ≤ r + (l - r) / 2) →
+                    3 * (X - ((1 - t) * A + t * B)) ^ 2 ≤ 4 * ((1 - t) * r ^ 2 + t * R ^ 2 - t * (1 - t) * l ^ 2)
+'_private._stdin.0.GP.vertex_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.vertex_chord_sorted : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {s : Finset L}
+  {x : L → GP135.Plane} (f : GP.Fees u),
+  GP.Spaced u s x →
+    ∀ {i : L},
+      i ∈ s →
+        ∀ {P : GP.Pin L},
+          P.Valid u s x →
+            u.d i P.a ≤ u.d i P.b → ∀ (B : Finset L), GP135.q * |f.p i B - P.cost f B| ≤ dist (x i) (P.pt x)
+'_private._stdin.0.GP.vertex_chord_sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-13T09:06:02+00:00 exit_code=0
+2026-12-13T09:06:00+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true --stdin  # stdin = GP/CutTree.lean plus 1 private checks
+@GP.Trial.reindex_sum : ∀ {S : Finset ℕ} {n : ℕ} (e : Fin n ≃ { x // x ∈ S }) (f : Fin n → ℝ) (g : ℕ → ℝ),
+  (∀ (l : Fin n), f l = g ↑(e l)) → ∑ l, f l = ∑ k ∈ S, g k
+'_private._stdin.0.GP.Trial.reindex_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-13T09:06:02+00:00 exit_code=0
+2026-12-13T09:06:02+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true --stdin  # stdin = GP/HullTriangle.lean plus 1 private checks
+GP.Hull.third : ∀ (i j : Fin 3), i ≠ j → ∃ k, k ≠ i ∧ k ≠ j ∧ ∀ (v : Fin 3), v = i ∨ v = j ∨ v = k
+'_private._stdin.0.GP.Hull.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-13T09:06:05+00:00 exit_code=0
+2026-12-13T09:06:02+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true --stdin  # stdin = GP/Interior.lean plus 2 private checks
+@GP.Trial.pin_le : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {r : GP.Trial L},
+  r.Valid u → ∀ {i : ℕ}, i ∈ r.K → ∀ (l : GP.Hull.Form), ∃ a ∈ r.s, l (r.z i) ≤ l (r.x a)
+'_private._stdin.0.GP.Trial.pin_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.support_max : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} {r : GP.Trial L},
+  r.Valid u →
+    GP.GTree r.V r.E →
+      (∀ i ∈ r.I, ∀ (l : GP.Hull.Form), l ≠ 0 → ∃ j ∈ GP.neighbors r.E i, l (r.z i) < l (r.z j)) →
+        ∀ (l : GP.Hull.Form), l ≠ 0 → ∃ a ∈ r.s, (∀ i ∈ r.V, l (r.z i) ≤ l (r.x a)) ∧ ∀ i ∈ r.I, l (r.z i) < l (r.x a)
+'_private._stdin.0.GP.Trial.support_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-13T09:06:05+00:00 exit_code=0
+2026-12-13T09:06:05+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true --stdin  # stdin = GP/InteriorBody.lean plus 1 private checks
+GP.Trial.line_cont : ∀ (a b : GP135.Plane), Continuous fun t => (AffineMap.lineMap a b) t
+'_private._stdin.0.GP.Trial.line_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-13T09:06:08+00:00 exit_code=0
+2026-12-13T09:06:05+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true --stdin  # stdin = GP/Motion.lean plus 3 private checks
+@GP.Trial.Ready.zero_of_fixed : ∀ {L : Type} {u : GP.Ultra L} {e : Finset (L × L)} [inst : Fintype L]
+  [inst_1 : DecidableEq L] {f : GP.Fees u} {r : GP.Trial L},
+  r.Ready f →
+    GP.TightSet u r.s r.x e →
+      ∀ {A : { x // x ∈ r.s } → GP135.Plane} {σ : ℕ → ℝ} {v : ℕ → GP135.Plane} {a : L},
+        a ∈ r.s →
+          (GP.Motion.pad r.s) A a = 0 →
+            (GP.Motion.edgeRows r.x e) ((GP.Motion.pad r.s) A) = 0 →
+              r.FixedBases ((GP.Motion.pad r.s) A) →
+                r.SlideRate σ → r.Fit ((GP.Motion.pad r.s) A) σ v → GP.Motion.Parallel r.z v r.E → A = 0
+'_private._stdin.0.GP.Trial.Ready.zero_of_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Ready.without_slider : ∀ {L : Type} {u : GP.Ultra L} {e : Finset (L × L)} [inst : Fintype L]
+  [inst_1 : DecidableEq L] {f : GP.Fees u} {r : GP.Trial L},
+  r.Ready f → GP.TightSet u r.s r.x e → ¬r.sliders.Nonempty → 2 * r.s.card ≤ e.card + 3
+'_private._stdin.0.GP.Trial.Ready.without_slider' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.Trial.Ready.with_slider : ∀ {L : Type} {u : GP.Ultra L} {e : Finset (L × L)} [inst : Fintype L]
+  [inst_1 : DecidableEq L] {f : GP.Fees u} {r : GP.Trial L},
+  r.Ready f → GP.TightSet u r.s r.x e → r.sliders.Nonempty → 2 * r.s.card ≤ e.card + 3
+'_private._stdin.0.GP.Trial.Ready.with_slider' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-13T09:06:12+00:00 exit_code=0
+2026-12-13T09:06:05+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true --stdin  # stdin = GP/Planar.lean plus 5 private checks
+@GP.near_left : ∀ {L : Type} {u : GP.Ultra L} {s : Finset L} {x : L → GP135.Plane},
+  GP.Spaced u s x →
+    ∀ {P : GP.Pin L},
+      P.Valid u s x →
+        P.Open →
+          ∀ {i : L},
+            i ∈ s → dist (P.pt x) (x i) ≤ dist (P.pt x) (x P.a) → dist (x P.a) (x P.b) ≤ dist (x i) (x P.b) → i = P.a
+'_private._stdin.0.GP.near_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.cancel_line : ∀ {A B C : GP135.Plane} {t : ℝ}, t ≠ 0 → (AffineMap.lineMap A B) t = (AffineMap.lineMap A C) t → B = C
+'_private._stdin.0.GP.cancel_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.meet_time_le : ∀ {L : Type} {u : GP.Ultra L} {s : Finset L} {x : L → GP135.Plane},
+  GP.Spaced u s x →
+    ∀ {P Q : GP.Pin L}, P.Valid u s x → Q.Valid u s x → P.Open → Q.Open → P.pt x = Q.pt x → P.a = Q.a → P.t ≤ Q.t
+'_private._stdin.0.GP.meet_time_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.meet_same : ∀ {L : Type} {u : GP.Ultra L} {s : Finset L} {x : L → GP135.Plane},
+  GP.Spaced u s x →
+    ∀ {P Q : GP.Pin L}, P.Valid u s x → Q.Valid u s x → P.Open → Q.Open → P.pt x = Q.pt x → P.a = Q.a → P = Q
+'_private._stdin.0.GP.meet_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GP.meet_min : ∀ {L : Type} {u : GP.Ultra L} {s : Finset L} {x : L → GP135.Plane},
+  GP.Spaced u s x →
+    ∀ {P Q : GP.Pin L},
+      P.Valid u s x →
+        Q.Valid u s x →
+          P.Open →
+            Q.Open →
+              P.pt x = Q.pt x →
+                min (dist (P.pt x) (x P.a)) (dist (P.pt x) (x P.b)) ≤
+                    min (dist (Q.pt x) (x Q.a)) (dist (Q.pt x) (x Q.b)) →
+                  P = Q ∨ P = Q.rev
+'_private._stdin.0.GP.meet_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-13T09:06:11+00:00 exit_code=0
+2026-12-13T09:06:08+00:00
+$ lean -j1 --trust=0 -DwarningAsError=true --stdin  # stdin = GP/Star.lean plus 1 private checks
+@GP.triple_strict : ∀ {a b c : GP135.Plane},
+  ‖a‖ = 1 →
+    ‖b‖ = 1 →
+      a + b + c = 0 → inner a b = -1 / 2 → ∀ (l : GP135.Plane →ₗ[ℝ] ℝ), l ≠ 0 → l a ≤ 0 → l b ≤ 0 → l c ≤ 0 → False
+'_private._stdin.0.GP.triple_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-13T09:06:14+00:00 exit_code=0
+checked=73 private batches=9 failures=0
+
+end=2026-12-13T09:06:14Z
+exit_code=0

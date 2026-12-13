@@ -1,0 +1,45 @@
+name: Related literature
+description: Point to a source that affects attribution, prior results or correctness.
+title: '[Reference] '
+body:
+- type: markdown
+  attributes:
+    value: Thank you for reviewing the ordinary planar inequality. This issue is public. Omit secrets, account
+      data and private archive links. English or Chinese is welcome. See the [review guide](https://github.com/cxd000369-a11y/gilbert-pollak-formal-proof/blob/main/docs/review-guide.md).
+- type: input
+  id: revision
+  attributes:
+    label: Version or Git commit
+    description: Identify the revision under review. If you used a PDF, its filename and SHA-256 are also useful.
+  validations:
+    required: true
+- type: textarea
+  id: citation
+  attributes:
+    label: Bibliographic record
+    description: Provide authors, title, edition or version, date and a DOI, arXiv identifier or stable bibliographic
+      URL.
+  validations:
+    required: true
+- type: textarea
+  id: pinpoint
+  attributes:
+    label: Relevant passage
+    description: Give the theorem or page number and summarize the hypotheses without copying a full paper.
+  validations:
+    required: true
+- type: textarea
+  id: relation
+  attributes:
+    label: Relation to this project
+    description: Identify the affected argument or citation. Explain any difference in metric, dimension, network
+      model or quantifiers.
+  validations:
+    required: true
+- type: textarea
+  id: suggestion
+  attributes:
+    label: Suggested change
+    description: Suggest how to credit or discuss the source.
+  validations:
+    required: false

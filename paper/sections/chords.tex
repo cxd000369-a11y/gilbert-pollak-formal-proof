@@ -1,0 +1,129 @@
+\section{A chord bound on the support graph}\label{sec:chord}
+We use the vertex name for both its coordinate and its label when the
+meaning is clear. For one fixed \(B\subseteq X\), write \(p=p_B\).
+
+\begin{lemma}[Two-step obstruction]\label{lem:two}
+If \(uv\) is a tight edge, no third support vertex \(x\) satisfies
+both \(\abs{x-u}<\abs{u-v}\) and \(\abs{x-v}<\abs{u-v}\).
+Consequently \(G\) is a simple plane straight-line graph.
+\end{lemma}
+\begin{proof}
+The two strict inequalities would imply
+\(\lambda_{uv}\le\max(\lambda_{ux},\lambda_{xv})<\abs{u-v}\).
+This also rules out a vertex in an open edge and collinear overlap
+of distinct edges. Suppose two noncollinear edges cross at an interior
+point \(O\) of both. Choose an endpoint \(x\) closest to \(O\) among
+all four, and let \(uv\) be the other edge. Then
+\[
+ \abs{x-u}<\abs{x-O}+\abs{O-u}
+ \le\abs{v-O}+\abs{O-u}=\abs{u-v}.
+\]
+The same inequality holds at \(v\), a contradiction.
+Thus the edge interpolations agree wherever they meet.
+\end{proof}
+
+\begin{lemma}[A vertex and an edge]\label{lem:ve}
+At two vertices \(x,y\) one has
+\begin{equation}
+ \abs{p(x)-p(y)}\le\lambda_{xy}\le\abs{x-y}.
+ \label{eq:vv}
+\end{equation}
+For a vertex \(x\) and a point \(Q=(1-t)u+tv\) on a tight edge,
+\(0\le t\le1\), one has \(q\abs{p(x)-p(Q)}\le\abs{x-Q}\).
+\end{lemma}
+\begin{proof}
+In the difference of the two vertex sums only the charges of
+\(C_x(h)\) and \(C_y(h)\) remain. Their difference is at most one
+in absolute value and vanishes for \(h\ge\lambda_{xy}\).
+This gives \eqref{eq:vv}. Put \(L=\abs{u-v}=\lambda_{uv}\). We use
+\begin{equation}
+ \abs{x-Q}^2=(1-t)\abs{x-u}^2+t\abs{x-v}^2-t(1-t)L^2.
+ \label{eq:square}
+\end{equation}
+If both \(\lambda_{xu},\lambda_{xv}\ge L\), they must be equal by
+the ultrametric inequality. Calling the common value \(r\), interpolation
+bounds the potential difference by \(r\), while \eqref{eq:square}
+gives \(\abs{x-Q}^2\ge r^2-L^2/4\ge q^2r^2\).
+
+Otherwise, exchanging the endpoints if necessary, we have
+\(r=\lambda_{xu}<L=\lambda_{xv}\). Then
+\(\abs{x-Q}^2\ge(1-t)r^2+t^2L^2\).
+If \(p(x)=p(u)\), \eqref{eq:vv} bounds the difference from \(p(Q)\)
+by \(tL\), which suffices. This includes \(x=u\).
+
+Suppose \(p(x)\ne p(u)\). At some height below \(r\) the two classes
+have different charges. Their union must contain a label in \(B\) and
+one outside \(B\), since otherwise the charges agree. For every
+\(r\le h<L\), the merged class contains that union and has charge
+\(1/2\). Its charge differs from that of \(C_v(h)\) by at most \(1/2\).
+Therefore
+\[
+ \abs{p(x)-p(v)}\le r+\tfrac12(L-r),\qquad
+ \abs{p(x)-p(Q)}\le r+\tfrac t2(L-r).
+\]
+Using \(q^2=3/4\), the required comparison follows by expansion,
+\begin{align*}
+ &16\big((1-t)r^2+t^2L^2\big)-12\big(r+\tfrac t2(L-r)\big)^2\\
+ &\hspace{14mm}=\big(2r-(r+3L)t\big)^2+4(L^2-r^2)t^2\ \ge 0 .
+ \qedhere
+\end{align*}
+\end{proof}
+
+\clearpage
+\begin{proposition}[Arbitrary chords]\label{prop:chord}
+For all \(B\subseteq X\) and all \(P,Q\in G\),
+\begin{equation}
+ q\abs{p_B(P)-p_B(Q)}\le\abs{P-Q}.
+ \label{eq:chord}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Coincident points, vertices and points of a single edge are covered by
+Lemma~\ref{lem:ve} and linear interpolation. Otherwise use affine
+parametrizations \(P(s),Q(t)\), \(0\le s,t\le1\), of the two edges.
+Write \(P=P(s_0)\), \(Q=Q(t_0)\) with \(s_0,t_0\in(0,1)\), and
+let \(d=P-Q\ne0\). The constraint
+\[
+ \det(P(s)-Q(t),d)=0
+\]
+is one affine equation through \((s_0,t_0)\). Take a line of solutions
+through this point, arbitrary if the equation is identically zero.
+On this line
+\[
+ P(s)-Q(t)=c(s,t)d,\qquad
+ c(s,t)=\frac{(P(s)-Q(t))\cdot d}{\abs d^2}.
+\]
+Intersect the line with the closed parameter square and with \(c\ge0\).
+This is a compact segment containing \((s_0,t_0)\) in its relative
+interior, since \(c(s_0,t_0)=1\). At each endpoint either a parameter
+is \(0\) or \(1\), or \(c=0\). Thus one contact is a vertex or the
+contacts coincide. Both functions
+\[
+ c(s,t)\abs d\ \pm\ q\big(p_B(P(s))-p_B(Q(t))\big)
+\]
+are affine on the segment and nonnegative at both endpoints.
+They are nonnegative throughout. Evaluating at \((s_0,t_0)\)
+gives \eqref{eq:chord}.
+\end{proof}
+
+\begin{figure}[h!]
+\centering\input{figures/chord}
+\caption{Parallel edges cause no singularity. With \(P(s)=(4s,0)\),
+\(Q(t)=(1+2t,4)\) and \(s_0=t_0=1/2\), parallel chords correspond to
+\(4s=1+2t\) in the parameter square. At either end \(Q\) is a vertex.}
+\label{fig:chords}
+\end{figure}
+
+\begin{corollary}[At most two contacts]\label{cor:small}
+The contact inequality holds for \(k=1,2\).
+\end{corollary}
+\begin{proof}
+For \(k=1\), \(R=H+p_X(P_1)=0\). For \(k=2\), the groups are
+complementary, hence
+\[
+ R=H+p_{B_1}(P_1)+p_{\comp{B_1}}(P_2)
+   =p_{B_1}(P_1)-p_{B_1}(P_2).
+\]
+By connectivity, \(T\ge\abs{P_1-P_2}\). Now apply \eqref{eq:chord}.
+\end{proof}
+\clearpage

@@ -1,0 +1,39 @@
+XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)
+kpathsea version 6.4.0/dev
+Copyright 2024 SIL International, Jonathan Kew and Khaled Hosny.
+TeX sources 15 digest fd2a3bf31a92728d383ea045035bd7c77b9acb7f4c4d5cfb562a14356e55872e passes 2
+228d88d8a81da3ad1079a9593468f01b086e78ca449eddcd0aa5c9d0611aeea7  manuscript.pdf 173134 bytes
+TeX sources 15 digest fd2a3bf31a92728d383ea045035bd7c77b9acb7f4c4d5cfb562a14356e55872e passes 2
+228d88d8a81da3ad1079a9593468f01b086e78ca449eddcd0aa5c9d0611aeea7  manuscript.pdf 173134 bytes
+The rebuilt bytes match manuscript.pdf.
+Title:           The Gilbert–Pollak Inequality: A Proof and Formal Verification
+Subject:         Euclidean Steiner ratio, project manuscript for independent review
+Keywords:        Gilbert-Pollak, Steiner ratio, minimum spanning tree, ultrametric, Lean 4
+Creator:         LaTeX with hyperref
+Producer:        xdvipdfmx (20240305)
+CreationDate:    Sun Dec 13 00:00:00 2026 HKT
+Custom Metadata: no
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           22
+Encrypted:       no
+Page size:       595.28 x 841.89 pts (A4)
+Page rot:        0
+File size:       173134 bytes
+Optimized:       no
+PDF version:     1.5
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+KOCUVN+TeXGyreHeros-Bold-Identity-H  CID Type 0C       Identity-H       yes yes yes      5  0
+XVPBYI+TeXGyreHeros-Regular-Identity-H CID Type 0C       Identity-H       yes yes yes      7  0
+IPQERI+TeXGyrePagella-Regular-Identity-H CID Type 0C       Identity-H       yes yes yes      9  0
+TXRIKK+TeXGyrePagellaMath-Regular-Identity-H CID Type 0C       Identity-H       yes yes yes     11  0
+RHZDHF+TeXGyrePagella-Italic-Identity-H CID Type 0C       Identity-H       yes yes yes     24  0
+YSZAKO+LMMono10-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes    140  0
+FMIFHO+DejaVuSansMono                CID TrueType      Identity-H       yes yes yes    142  0
+RLJKFZ+LMMono9-Regular-Identity-H    CID Type 0C       Identity-H       yes yes yes    146  0
+IOWOJJ+TeXGyrePagella-Bold-Identity-H CID Type 0C       Identity-H       yes yes yes    182  0

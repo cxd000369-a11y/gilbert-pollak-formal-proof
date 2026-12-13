@@ -1,0 +1,30 @@
+original_label	bytes	sha256	source	version	purpose	public_treatment	public_counterpart
+135.md	28415	07142040b2576914690eb324716cbcd1669e984d7a3389c6abc1b227af84974d	Project research archive	135	Frozen baseline	excerpt	lean/frozen/135-ordinary.md
+178.md	35843	2a42b6075973d283487a9fa0217bce65e79d077d2c0d017298fae0cdfd736cc2	Project research archive	178	Expanded manuscript	exact	lean/frozen/178.md
+178.tex	47064	7cbebfdc3d45fb1472ab3f6e25e6f3c997f1fee0c024832e0d75b964db9be9cb	Project research archive	178	Standalone TeX	exact	paper/history/GP-178.tex
+GP-178.pdf	297917	8c8fbd67e307f6f614fdb2cefc1d882bba00882860b89c5d215d226e94cd86ac	Project research archive	178	Typeset review text	exact-recompiled	paper/history/GP-178.pdf
+178-compile.log	4478	43e0ca2a86ac552ce1fd7e80d02ebb55c245f486b597e3b3d2d9a1770cb241e0	Project research archive	178	Historical build instructions	exact	paper/history/BUILD.md
+178-changes.md	5947	06c5e99dfd3078250d5be12a66530c0bac85806428f430362a4346d0da2ffa86	Project research archive	178	Mathematical and editorial history	edited	paper/history/CHANGES.md
+178-dependencies.md	6317	4ae5e2528669db48c7da2ea741013e4cadf87c349803245bc09b5c31d1c71e9c	Project research archive	178	Lemma dependencies	exact	paper/history/DEPENDENCIES.md
+178-SHA256SUMS	638	c87e17ab420048a3b45b873c5ee926b28d157b758dda5ba5c9c217fc7ab34fcb	Project research archive	178	Historical delivery digests	exact	evidence/historical/178-delivery.sha256
+178-progress.md	7693	1b73a051882d1244ebc52608dd23a542298ba5e80b09b9ed29e290cd7be21580	Project research archive	178	Worked examples and historical notes	excerpt	paper/history/check_examples.py
+check_examples.py	2379	6801c47debc8811ffb8bd2d4b992dd17997f0126b511341d10d07d632b101ea0	Draft 178 progress note	178	Auxiliary check or recorded output	exact	paper/history/check_examples.py
+examples.json	417	c9557a3562fd2fee790e2d788f93764f425ca09e485f3693ee6dee7a2e72b9ef	Draft 178 progress note	178	Auxiliary check or recorded output	exact	paper/history/examples.json
+review-round-1.md	34025	716964ef94238466359b809860f83a012b1119500a910152d1e4777e26e58223	Two-round internal review, final response	135 round 1	Paper review	edited	audits/review-round-1.md
+review-round-2.md	26509	a736b54d481b3a60e6bff20e3b4a2cd1364f688c56f2f463966be3e2ac8aea6e	Two-round internal review, final response	135 round 2	Paper review	edited	audits/review-round-2.md
+core-snapshot.md	25822	3248689668f3d01d6b7727b80865ef569976fdefcb4dbdbfd5d111b956071dda	Internal core review	Before 178 comparison	Reduction audit	edited	audits/core-snapshot.md
+core-review-page.md	33047	b8a5fba6c1e9c428aa98fd535f7bbd136c9a9a41ae5d94e2de06c5572898d781	Internal core review	Including 178 comparison	Reduction audit, page text	edited	audits/independent-core-audit.md
+reassessment.md	24873	1cbb6d3d27b11fed3983a471174a1984046edea8a0d4b63e82e0c164942c49fd	Internal reassessment	135	Full paper reassessment	edited	audits/reassessment.md
+old-handoff.md	24466	acd8a1f06c6753c817a8f40d1a59ead062e3a9313526b8102329cee74b069ee7	Review and Lean verification archive	November 2026	Superseded project handoff	private	
+section5-source.md	144559	277c6b9942f87c56d3d679bba76d7b74b7654f13bd875016b7681efee9f1a952	Prior formalization archive	Section 5	76-file package and reused inputs	digest-list	evidence/historical/previous-76.sha256
+section5-history.md	20189	c8f8615e07829b6705df5d52a9a7bd44b98546c835768f275e04a2812be8d142	Prior formalization archive	Section 5	Earlier verification report	edited	evidence/historical/section5-history.md
+GP-Ordinary-Lean-20261213.zip	4559568	43d09ec04fa0655e890c2c0a2474833c9255120eed7d452d98b69dab04e6e428	Full formalization, recovered and verified	2026-12-13	Original proof and evidence archive	scoped	evidence/historical/original-manifest.sha256
+GP-Ordinary-source.md	825510	dcd3b2553b266b6380e788ea6d78db1c189a4018aeb44422b7379574c876782d	Full formalization, text handoff	2026-12-13	99 original input files	scoped	evidence/historical/source-99.sha256
+GP-Ordinary-report.md	49190	d0ec937020e43bc5c1a4beec9768710ff2a1f14396657efd55c2a8bc3a3a7d1d	Full formalization	2026-12-13	Proof map and changes	edited	evidence/historical/GP-Ordinary-report-public.md
+GP-Ordinary-audit.md	485348	69180bd11405b5166ea544707d010337ac3749c9f13f71e9972830784bc4337a	Full formalization	2026-12-13	Verification record	exact	evidence/historical/GP-Ordinary-audit.md
+GP-Ordinary-checkpoints.zip	961618	ced69fbbbe6780c0f90c2757e56cd17ef1a8cbf91bf6a6f9649bcb3e00c2bcfb	Submitted file, full formalization digest	2026-12-13	Six intermediate stages	scoped	lean/docs/CHECKPOINTS.md
+DELIVERY-SHA256SUMS	453	2e4b9ed4a668dd8044c302f25343dfde23d6ec79e2189d17bc7bd22b3d896284	Full formalization	2026-12-13	Five delivery digests	exact	evidence/historical/DELIVERY-SHA256SUMS
+GP-178-ordinary-2026-12-13.zip	439310	95a5828542a8005b8800e52fc8ca34b79da3a702c4863aeab90c24db07276f5e	Project research archive	178	Earlier typesetting package	metadata-only	evidence/historical/178-delivery.sha256
+GP135-Lean-20261213.zip	342275	4e0fabaca88c6fed5846d71ba551a512170d21aa3ea4dfa1b1d8122728b0d95b	Prior formalization archive	Section 5	Earlier partial verification archive	metadata-only	evidence/historical/previous-76.sha256
+GP-r6.29x-135-review-2026-12-13.pdf	338483	1bd5561da4381e1a184ea244852d049a86fa0a3e817ba1c2818eb92ab1830779	Internal reassessment	135	PDF counterpart of review text	metadata-only	audits/reassessment.md
+GP证明审查与Lean核验.zip	24448	d1e1ea979d6801b2c46c05c0cac8ff387fb0bd7d60401691bb6f5d72c98e79e7	November handoff record	2026-11-26	Earlier project, selected files in old handoff	metadata-only	evidence/historical/section5-history.md

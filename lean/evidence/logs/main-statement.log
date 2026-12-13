@@ -1,0 +1,415 @@
+cwd=/workspace/work/final/lean
+start=2026-12-13T09:03:09Z
+$ lake env lean --trust=0 -DwarningAsError=true audit/Statement.lean 
+@[reducible] def GP135.Plane : Type :=
+EuclideanSpace ℝ (Fin 2)
+def GP135.q : ℝ :=
+√3 / 2
+theorem GP.plane_distance : ∀ (x y : EuclideanSpace ℝ (Fin 2)), dist x y = √((x 0 - y 0) ^ 2 + (x 1 - y 1) ^ 2) :=
+fun x y =>
+  Eq.mpr (id (congrArg (fun _a => _a = √((x 0 - y 0) ^ 2 + (x 1 - y 1) ^ 2)) (EuclideanSpace.dist_eq x y)))
+    (Eq.mpr
+      (id
+        (congrArg (fun _a => √_a = √((x 0 - y 0) ^ 2 + (x 1 - y 1) ^ 2))
+          (Fin.sum_univ_two fun i => dist (x i) (y i) ^ 2)))
+      (of_eq_true
+        (Eq.trans
+          (congrArg (fun x_1 => √x_1 = √((x 0 - y 0) ^ 2 + (x 1 - y 1) ^ 2))
+            (congr (congrArg HAdd.hAdd (sq_abs (x 0 - y 0))) (sq_abs (x 1 - y 1))))
+          (eq_self √((x 0 - y 0) ^ 2 + (x 1 - y 1) ^ 2)))))
+def GP.MST.Adj : {L : Type} → Finset (L × L) → L → L → Prop :=
+fun {L} E a b => (a, b) ∈ E ∨ (b, a) ∈ E
+inductive GP.MST.Reach : {L : Type} → Finset (L × L) → L → L → Prop
+number of parameters: 2
+constructors:
+GP.MST.Reach.refl : ∀ {L : Type} {E : Finset (L × L)} (a : L), GP.MST.Reach E a a
+GP.MST.Reach.prepend : ∀ {L : Type} {E : Finset (L × L)} {a b c : L},
+  GP.MST.Adj E a b → GP.MST.Reach E b c → GP.MST.Reach E a c
+def GP.MST.Connected : {L : Type} → Finset L → Finset (L × L) → Prop :=
+fun {L} v E => ∀ i ∈ v, ∀ j ∈ v, GP.MST.Reach E i j
+structure GP.MST.Spanning {L : Type} [DecidableEq L] (v : Finset L) (E : Finset (L × L)) : Prop
+number of parameters: 4
+fields:
+  GP.MST.Spanning.valid : E ⊆ v ×ˢ v
+  GP.MST.Spanning.conn : GP.MST.Connected v E
+  GP.MST.Spanning.essential : ∀ e ∈ E, ¬GP.MST.Reach (E.erase e) e.1 e.2
+constructor:
+  GP.MST.Spanning.mk {L : Type} [DecidableEq L] {v : Finset L} {E : Finset (L × L)} (valid : E ⊆ v ×ˢ v)
+    (conn : GP.MST.Connected v E) (essential : ∀ e ∈ E, ¬GP.MST.Reach (E.erase e) e.1 e.2) : GP.MST.Spanning v E
+inductive GP.GTree : {L : Type} → [inst : DecidableEq L] → Finset L → Finset (L × L) → Prop
+number of parameters: 2
+constructors:
+GP.GTree.single : ∀ {L : Type} [inst : DecidableEq L] (i : L), GP.GTree {i} ∅
+GP.GTree.grow : ∀ {L : Type} [inst : DecidableEq L] {v : Finset L} {E : Finset (L × L)} {a b : L},
+  GP.GTree v E → a ∈ v → b ∉ v → GP.GTree (insert b v) (insert (a, b) E)
+def GP.MST.trees : {L : Type} → [inst : DecidableEq L] → Finset L → Finset (Finset (L × L)) :=
+fun {L} [DecidableEq L] v => Finset.filter (GP.MST.Spanning v) (v ×ˢ v).powerset
+def GP.MST.weight : {L : Type} → [inst : MetricSpace L] → L × L → ℝ :=
+fun {L} [MetricSpace L] e => dist e.1 e.2
+def GP.MST.length : {L : Type} → [inst : MetricSpace L] → Finset (L × L) → ℝ :=
+fun {L} [MetricSpace L] E => ∑ e ∈ E, GP.MST.weight e
+def GP.MST.minimum : {L : Type} → [inst : DecidableEq L] → [inst : MetricSpace L] → Finset L → ℝ :=
+fun {L} [DecidableEq L] [MetricSpace L] v =>
+  let T := Finset.image GP.MST.length (GP.MST.trees v);
+  if h : T.Nonempty then T.min' h else 0
+def GP.M : Finset GP135.Plane → ℝ :=
+fun X => GP.MST.minimum X
+def GP.candidates : Finset GP135.Plane → Set ℝ :=
+fun X => {r | ∃ Y, X ⊆ Y ∧ GP.M Y = r}
+def GP.S : Finset GP135.Plane → ℝ :=
+fun X => sInf (GP.candidates X)
+def GP.Standard.weight : {X : Finset GP135.Plane} → Sym2 { x // x ∈ X } → ℝ :=
+fun {X} => Sym2.lift ⟨fun i j => dist ↑i ↑j, ⋯⟩
+def GP.Standard.length : {X : Finset GP135.Plane} → SimpleGraph { x // x ∈ X } → ℝ :=
+fun {X} G => ∑ e ∈ G.edgeFinset, GP.Standard.weight e
+def GP.rodUnion : {ι : Type} → Finset ι → (ι → GP135.Plane) → (ι → GP135.Plane) → Set GP135.Plane :=
+fun {ι} F a b => ⋃ j ∈ F, segment ℝ (a j) (b j)
+def GP.geometricCandidates : Finset GP135.Plane → Set ℝ :=
+fun X =>
+  {c | ∃ ι F a b, IsConnected (GP.rodUnion F a b) ∧ (∀ p ∈ X, p ∈ GP.rodUnion F a b) ∧ ∑ i ∈ F, dist (a i) (b i) = c}
+inductive GP.MST.Route : {L : Type} →
+  [inst : DecidableEq L] → [inst : MetricSpace L] → Finset (L × L) → L → L → Finset L → ℝ → Prop
+number of parameters: 4
+constructors:
+GP.MST.Route.stay : ∀ {L : Type} [inst : DecidableEq L] [inst_1 : MetricSpace L] {E : Finset (L × L)} (x : L),
+  GP.MST.Route E x x {x} 0
+GP.MST.Route.edge : ∀ {L : Type} [inst : DecidableEq L] [inst_1 : MetricSpace L] {E : Finset (L × L)} {x y z : L}
+  {V : Finset L} {w : ℝ},
+  GP.MST.Adj E x y → GP.MST.Route E y z V w → x ∉ V → GP.MST.Route E x z (insert x V) (max (dist x y) w)
+def GP.MST.thin : {L : Type} → [inst : MetricSpace L] → Finset (L × L) → ℝ → Finset (L × L) :=
+fun {L} [MetricSpace L] E h => {e ∈ E | GP.MST.weight e ≤ h}
+def GP.MST.maxima : {L : Type} → [inst : DecidableEq L] → [inst : MetricSpace L] → Finset (L × L) → L → L → Finset ℝ :=
+fun {L} [DecidableEq L] [MetricSpace L] E x y => {w ∈ GP.MST.weights E | ∃ V, GP.MST.Route E x y V w}
+def GP.MST.bottleneck : {L : Type} → [inst : DecidableEq L] → [inst : MetricSpace L] → Finset (L × L) → L → L → ℝ :=
+fun {L} [DecidableEq L] [MetricSpace L] E x y =>
+  if h : (GP.MST.maxima E x y).Nonempty then (GP.MST.maxima E x y).min' h else 0
+def GP.geoUltra : (X : Finset GP135.Plane) → GP.Ultra { x // x ∈ X } :=
+fun X => { d := fun i j => GP.MST.bottleneck (X ×ˢ X) ↑i ↑j, self := ⋯, symm := ⋯, pos := ⋯, tri := ⋯ }
+def GP.Ultra.cls : {L : Type} → [inst : Fintype L] → GP.Ultra L → ℝ → L → Finset L :=
+fun {L} [Fintype L] u h i => {j | u.d i j ≤ h}
+def GP.Ultra.classes : {L : Type} → [inst : Fintype L] → [inst : DecidableEq L] → GP.Ultra L → ℝ → Finset (Finset L) :=
+fun {L} [Fintype L] [DecidableEq L] u h => Finset.image (u.cls h) Finset.univ
+def GP.Ultra.levels : {L : Type} → [inst : Fintype L] → GP.Ultra L → Finset ℝ :=
+fun {L} [Fintype L] u => insert 0 (Finset.image (fun ij => u.d ij.1 ij.2) Finset.univ)
+def GP.Ultra.layer : {L : Type} → [inst : Fintype L] → [inst : DecidableEq L] → GP.Ultra L → ℝ → ℝ :=
+fun {L} [Fintype L] [DecidableEq L] u t => ↑(u.classes t).card - 1
+def GP.Ultra.nextLevel : {L : Type} → [inst : Fintype L] → GP.Ultra L → ℝ → ℝ :=
+fun {L} [Fintype L] u h => if hn : {r ∈ u.levels | h < r}.Nonempty then {r ∈ u.levels | h < r}.min' hn else h
+def GP.Ultra.gap : {L : Type} → [inst : Fintype L] → GP.Ultra L → ℝ → ℝ :=
+fun {L} [Fintype L] u h => u.nextLevel h - h
+def GP.Ultra.int : {L : Type} → [inst : Fintype L] → GP.Ultra L → (ℝ → ℝ) → ℝ :=
+fun {L} [Fintype L] u f => ∑ h ∈ u.levels, u.gap h * f h
+def GP.Ultra.H : {L : Type} → [inst : Fintype L] → GP.Ultra L → [inst : DecidableEq L] → ℝ :=
+fun {L} [Fintype L] u [DecidableEq L] => u.int u.layer
+def GP.fee : {L : Type} → [inst : DecidableEq L] → Finset L → Finset L → ℝ :=
+fun {L} [DecidableEq L] C B => if Disjoint C B then 0 else if C ⊆ B then 1 else 1 / 2
+def GP.Ultra.charge : {L : Type} → [inst : DecidableEq L] → [inst : Fintype L] → GP.Ultra L → L → Finset L → ℝ → ℝ :=
+fun {L} [DecidableEq L] [Fintype L] u i B h => ∑ C ∈ (u.classes h).erase (u.cls h i), GP.fee C B
+def GP.Ultra.p : {L : Type} → [inst : DecidableEq L] → [inst : Fintype L] → GP.Ultra L → L → Finset L → ℝ :=
+fun {L} [DecidableEq L] [Fintype L] u i B => -u.int (u.charge i B)
+def GP.Ultra.fees : {L : Type} → [inst : DecidableEq L] → [inst_1 : Fintype L] → (u : GP.Ultra L) → GP.Fees u :=
+fun {L} [DecidableEq L] [Fintype L] u => { H := u.H, p := u.p, rules := ⋯, singleton := ⋯, diff := ⋯, sharp := ⋯ }
+structure GP.Fees {L : Type} [Fintype L] [DecidableEq L] (u : GP.Ultra L) : Type
+number of parameters: 4
+fields:
+  GP.Fees.H : ℝ
+  GP.Fees.p : L → Finset L → ℝ
+  GP.Fees.rules : ∀ (i : L), GP135.Rules self.H (self.p i)
+  GP.Fees.singleton : ∀ (i : L), self.p i {i} = 0
+  GP.Fees.diff : ∀ (i j : L) (B : Finset L), |self.p i B - self.p j B| ≤ u.d i j
+  GP.Fees.sharp : ∀ (i j k : L) (B : Finset L),
+      u.d i j < u.d j k → self.p i B ≠ self.p j B → |self.p i B - self.p k B| ≤ u.d i j + (u.d j k - u.d i j) / 2
+constructor:
+  GP.Fees.mk {L : Type} [Fintype L] [DecidableEq L] {u : GP.Ultra L} (H : ℝ) (p : L → Finset L → ℝ)
+    (rules : ∀ (i : L), GP135.Rules H (p i)) (singleton : ∀ (i : L), p i {i} = 0)
+    (diff : ∀ (i j : L) (B : Finset L), |p i B - p j B| ≤ u.d i j)
+    (sharp :
+      ∀ (i j k : L) (B : Finset L),
+        u.d i j < u.d j k → p i B ≠ p j B → |p i B - p k B| ≤ u.d i j + (u.d j k - u.d i j) / 2) :
+    GP.Fees u
+def GP.Spaced : {L : Type} → GP.Ultra L → Finset L → (L → GP135.Plane) → Prop :=
+fun {L} u s x => ∀ i ∈ s, ∀ j ∈ s, u.d i j ≤ dist (x i) (x j)
+def GP.Pin.Valid : {L : Type} → GP.Pin L → GP.Ultra L → Finset L → (L → GP135.Plane) → Prop :=
+fun {L} P u s x => P.a ∈ s ∧ P.b ∈ s ∧ dist (x P.a) (x P.b) = u.d P.a P.b ∧ P.t ∈ Set.Icc 0 1
+def GP.Pin.pt : {L : Type} → GP.Pin L → (L → GP135.Plane) → GP135.Plane :=
+fun {L} P x => (AffineMap.lineMap (x P.a) (x P.b)) P.t
+def GP.Pin.cost : {L : Type} →
+  [inst : Fintype L] → [inst_1 : DecidableEq L] → {u : GP.Ultra L} → GP.Pin L → GP.Fees u → Finset L → ℝ :=
+fun {L} [Fintype L] [DecidableEq L] {u} P f B => (1 - P.t) * f.p P.a B + P.t * f.p P.b B
+def GP.Linked : {ι : Type} → Finset ι → Finset (ι × ι) → Prop :=
+fun {ι} V E => ∀ (c : ι → Prop), (∀ e ∈ E, c e.1 ↔ c e.2) → ∀ i ∈ V, ∀ j ∈ V, c i ↔ c j
+structure GP.Trial (L : Type) : Type
+number of parameters: 1
+fields:
+  GP.Trial.V : Finset ℕ
+  GP.Trial.E : Finset (ℕ × ℕ)
+  GP.Trial.K : Finset ℕ
+  GP.Trial.B : ℕ → Finset L
+  GP.Trial.P : ℕ → GP.Pin L
+  GP.Trial.s : Finset L
+  GP.Trial.x : L → GP135.Plane
+  GP.Trial.z : ℕ → GP135.Plane
+constructor:
+  GP.Trial.mk {L : Type} (V : Finset ℕ) (E : Finset (ℕ × ℕ)) (K : Finset ℕ) (B : ℕ → Finset L) (P : ℕ → GP.Pin L)
+    (s : Finset L) (x : L → GP135.Plane) (z : ℕ → GP135.Plane) : GP.Trial L
+structure GP.Trial.Valid {L : Type} (r : GP.Trial L) [Fintype L] [DecidableEq L] (u : GP.Ultra L) : Prop
+number of parameters: 5
+fields:
+  GP.Trial.Valid.ends : GP.Ends r.V r.E
+  GP.Trial.Valid.link : GP.Linked r.V r.E
+  GP.Trial.Valid.sub : r.K ⊆ r.V
+  GP.Trial.Valid.marked : r.K.Nonempty
+  GP.Trial.Valid.groups : ∀ i ∈ r.K, (r.B i).Nonempty
+  GP.Trial.Valid.disj : ∀ i ∈ r.K, ∀ j ∈ r.K, i ≠ j → Disjoint (r.B i) (r.B j)
+  GP.Trial.Valid.cover : r.K.biUnion r.B = Finset.univ
+  GP.Trial.Valid.spaced : GP.Spaced u r.s r.x
+  GP.Trial.Valid.pin : ∀ i ∈ r.K, (r.P i).Valid u r.s r.x
+  GP.Trial.Valid.placed : ∀ i ∈ r.K, r.z i = (r.P i).pt r.x
+constructor:
+  GP.Trial.Valid.mk {L : Type} {r : GP.Trial L} [Fintype L] [DecidableEq L] {u : GP.Ultra L} (ends : GP.Ends r.V r.E)
+    (link : GP.Linked r.V r.E) (sub : r.K ⊆ r.V) (marked : r.K.Nonempty) (groups : ∀ i ∈ r.K, (r.B i).Nonempty)
+    (disj : ∀ i ∈ r.K, ∀ j ∈ r.K, i ≠ j → Disjoint (r.B i) (r.B j)) (cover : r.K.biUnion r.B = Finset.univ)
+    (spaced : GP.Spaced u r.s r.x) (pin : ∀ i ∈ r.K, (r.P i).Valid u r.s r.x)
+    (placed : ∀ i ∈ r.K, r.z i = (r.P i).pt r.x) : r.Valid u
+def GP.Trial.T : {L : Type} → GP.Trial L → ℝ :=
+fun {L} r => GP.total r.E r.z
+def GP.Trial.R : {L : Type} →
+  GP.Trial L → [inst : Fintype L] → [inst_1 : DecidableEq L] → {u : GP.Ultra L} → GP.Fees u → ℝ :=
+fun {L} r [Fintype L] [DecidableEq L] {u} f => f.H + ∑ i ∈ r.K, (r.P i).cost f (r.B i)
+def GP.Trial.D : {L : Type} →
+  GP.Trial L → [inst : Fintype L] → [inst_1 : DecidableEq L] → {u : GP.Ultra L} → GP.Fees u → ℝ :=
+fun {L} r [Fintype L] [DecidableEq L] {u} f => GP135.q * r.R f - r.T
+def GP.Trial.A : {L : Type} → GP.Trial L → GP.Ultra L → ℝ :=
+fun {L} r u => ∑ i ∈ r.K, u.d (r.P i).a (r.P i).b ^ 2 * (r.P i).t * (1 - (r.P i).t)
+structure GP.Trial.Best {L : Type} (r : GP.Trial L) [Fintype L] [DecidableEq L] {u : GP.Ultra L} (f : GP.Fees u) : Prop
+number of parameters: 6
+parents:
+  GP.Trial.Best.toValid : r.Valid u
+fields:
+  GP.Trial.Valid.ends : GP.Ends r.V r.E
+  GP.Trial.Valid.link : GP.Linked r.V r.E
+  GP.Trial.Valid.sub : r.K ⊆ r.V
+  GP.Trial.Valid.marked : r.K.Nonempty
+  GP.Trial.Valid.groups : ∀ i ∈ r.K, (r.B i).Nonempty
+  GP.Trial.Valid.disj : ∀ i ∈ r.K, ∀ j ∈ r.K, i ≠ j → Disjoint (r.B i) (r.B j)
+  GP.Trial.Valid.cover : r.K.biUnion r.B = Finset.univ
+  GP.Trial.Valid.spaced : GP.Spaced u r.s r.x
+  GP.Trial.Valid.pin : ∀ i ∈ r.K, (r.P i).Valid u r.s r.x
+  GP.Trial.Valid.placed : ∀ i ∈ r.K, r.z i = (r.P i).pt r.x
+  GP.Trial.Best.bad : 0 < r.D f
+  GP.Trial.Best.least : ∀ (w : GP.Trial L), w.Valid u → 0 < w.D f → r.k ≤ w.k
+  GP.Trial.Best.maxD : ∀ (w : GP.Trial L), w.Valid u → w.k = r.k → w.D f ≤ r.D f
+  GP.Trial.Best.minT : ∀ (w : GP.Trial L), w.Valid u → w.k = r.k → w.D f = r.D f → r.T ≤ w.T
+  GP.Trial.Best.minA : ∀ (w : GP.Trial L), w.Valid u → w.k = r.k → w.D f = r.D f → w.T = r.T → r.A u ≤ w.A u
+  GP.Trial.Best.minV : ∀ (w : GP.Trial L),
+      w.Valid u → w.k = r.k → w.D f = r.D f → w.T = r.T → w.A u = r.A u → r.V.card ≤ w.V.card
+constructor:
+  GP.Trial.Best.mk {L : Type} {r : GP.Trial L} [Fintype L] [DecidableEq L] {u : GP.Ultra L} {f : GP.Fees u}
+    (toValid : r.Valid u) (bad : 0 < r.D f) (least : ∀ (w : GP.Trial L), w.Valid u → 0 < w.D f → r.k ≤ w.k)
+    (maxD : ∀ (w : GP.Trial L), w.Valid u → w.k = r.k → w.D f ≤ r.D f)
+    (minT : ∀ (w : GP.Trial L), w.Valid u → w.k = r.k → w.D f = r.D f → r.T ≤ w.T)
+    (minA : ∀ (w : GP.Trial L), w.Valid u → w.k = r.k → w.D f = r.D f → w.T = r.T → r.A u ≤ w.A u)
+    (minV :
+      ∀ (w : GP.Trial L), w.Valid u → w.k = r.k → w.D f = r.D f → w.T = r.T → w.A u = r.A u → r.V.card ≤ w.V.card) :
+    r.Best f
+field notation resolution order:
+  GP.Trial.Best, GP.Trial.Valid
+structure GP.Trial.Trim {L : Type} (r : GP.Trial L) : Prop
+number of parameters: 2
+fields:
+  GP.Trial.Trim.norm : ∀ i ∈ r.K, (∃ a, r.P i = GP.Pin.vertex a) ∨ (r.P i).Open
+  GP.Trial.Trim.used : ∀ a ∈ r.s, ∃ i ∈ r.K, (r.P i).a = a ∨ (r.P i).b = a
+constructor:
+  GP.Trial.Trim.mk {L : Type} {r : GP.Trial L} (norm : ∀ i ∈ r.K, (∃ a, r.P i = GP.Pin.vertex a) ∨ (r.P i).Open)
+    (used : ∀ a ∈ r.s, ∃ i ∈ r.K, (r.P i).a = a ∨ (r.P i).b = a) : r.Trim
+structure GP.Trial.Full {L : Type} (r : GP.Trial L) : Prop
+number of parameters: 2
+fields:
+  GP.Trial.Full.many : 3 ≤ r.k
+  GP.Trial.Full.pos : ∀ e ∈ r.E, r.z e.1 ≠ r.z e.2
+  GP.Trial.Full.edges : r.E.card + 1 = r.V.card
+  GP.Trial.Full.count : r.I.card + 2 = r.k
+  GP.Trial.Full.leaf : ∀ i ∈ r.K, (GP.neighbors r.E i).card = 1
+  GP.Trial.Full.inner : ∀ i ∈ r.I, (GP.neighbors r.E i).card = 3
+constructor:
+  GP.Trial.Full.mk {L : Type} {r : GP.Trial L} (many : 3 ≤ r.k) (pos : ∀ e ∈ r.E, r.z e.1 ≠ r.z e.2)
+    (edges : r.E.card + 1 = r.V.card) (count : r.I.card + 2 = r.k) (leaf : ∀ i ∈ r.K, (GP.neighbors r.E i).card = 1)
+    (inner : ∀ i ∈ r.I, (GP.neighbors r.E i).card = 3) : r.Full
+def GP.Trial.TopD : {L : Type} →
+  [inst : Fintype L] → [inst_1 : DecidableEq L] → {u : GP.Ultra L} → GP.Trial L → GP.Fees u → Prop :=
+fun {L} [Fintype L] [DecidableEq L] {u} r f => ∀ (w : GP.Trial L), w.Valid u → w.k = r.k → w.D f ≤ r.D f
+def GP.Trial.Locked : {L : Type} → GP.Trial L → Prop :=
+fun {L} r =>
+  ∀ (σ : ℕ → ℝ) (v : ℕ → GP135.Plane),
+    r.SlideRate σ → r.Fit 0 σ v → GP.Motion.Parallel r.z v r.E → (∀ i ∈ r.K, σ i = 0) ∧ ∀ i ∈ r.V, v i = 0
+def GP.Trial.Balanced : {L : Type} → GP.Trial L → Prop :=
+fun {L} r => ∀ i ∈ r.I, ∑ j ∈ GP.neighbors r.E i, GP.arm (r.z i) (r.z j) = 0
+def GP.TightSet : {L : Type} → GP.Ultra L → Finset L → (L → GP135.Plane) → Finset (L × L) → Prop :=
+fun {L} u s x e =>
+  GP.Ends s e ∧
+    (∀ p ∈ e, p.1 ≠ p.2 ∧ p.swap ∉ e) ∧ ∀ i ∈ s, ∀ j ∈ s, i ≠ j → (dist (x i) (x j) = u.d i j ↔ (i, j) ∈ e ∨ (j, i) ∈ e)
+structure GP.Drawing {L : Type} (s : Finset L) (E : Finset (L × L)) (x : L → GP135.Plane) : Prop
+number of parameters: 4
+fields:
+  GP.Drawing.inj : Set.InjOn x ↑s
+  GP.Drawing.ends : ∀ e ∈ E, e.1 ∈ s ∧ e.2 ∈ s ∧ e.1 ≠ e.2
+  GP.Drawing.clear : ∀ e ∈ E, ∀ i ∈ s, ∀ t ∈ Set.Ioo 0 1, (AffineMap.lineMap (x e.1) (x e.2)) t ≠ x i
+  GP.Drawing.noCross : ∀ e ∈ E,
+      ∀ d ∈ E,
+        ∀ t ∈ Set.Ioo 0 1,
+          ∀ u ∈ Set.Ioo 0 1, (AffineMap.lineMap (x e.1) (x e.2)) t = (AffineMap.lineMap (x d.1) (x d.2)) u → e = d
+constructor:
+  GP.Drawing.mk {L : Type} {s : Finset L} {E : Finset (L × L)} {x : L → GP135.Plane} (inj : Set.InjOn x ↑s)
+    (ends : ∀ e ∈ E, e.1 ∈ s ∧ e.2 ∈ s ∧ e.1 ≠ e.2)
+    (clear : ∀ e ∈ E, ∀ i ∈ s, ∀ t ∈ Set.Ioo 0 1, (AffineMap.lineMap (x e.1) (x e.2)) t ≠ x i)
+    (noCross :
+      ∀ e ∈ E,
+        ∀ d ∈ E,
+          ∀ t ∈ Set.Ioo 0 1,
+            ∀ u ∈ Set.Ioo 0 1, (AffineMap.lineMap (x e.1) (x e.2)) t = (AffineMap.lineMap (x d.1) (x d.2)) u → e = d) :
+    GP.Drawing s E x
+def GP.Hull.wall : {L : Type} → Finset L → (L → GP135.Plane) → Finset L :=
+fun {L} s x => {i ∈ s | ∃ l, l ≠ 0 ∧ ∀ j ∈ s, l (x j) ≤ l (x i)}
+def GP.Hull.missing : {L : Type} → Finset L → Finset (L × L) → (L → GP135.Plane) → Finset (Sym2 L) :=
+fun {L} s E x =>
+  Finset.image (fun e => s(e.1, e.2)) ({e ∈ s ×ˢ s | (∃ f g, GP.Hull.Side s x f g e.1 e.2) ∧ e ∉ E ∧ e.swap ∉ E})
+structure GP135.Rules.{u_1} {L : Type u_1} [Fintype L] [DecidableEq L] (H : ℝ) (p : Finset L → ℝ) : Prop
+number of parameters: 5
+fields:
+  GP135.Rules.empty : p ∅ = 0
+  GP135.Rules.nonpos : ∀ (A : Finset L), p A ≤ 0
+  GP135.Rules.full : p Finset.univ = -H
+  GP135.Rules.compl : ∀ (A : Finset L), p A + p (Finset.univ \ A) = -H
+  GP135.Rules.union : ∀ (A B : Finset L), Disjoint A B → p A + p B ≤ p (A ∪ B)
+constructor:
+  GP135.Rules.mk.{u_1} {L : Type u_1} [Fintype L] [DecidableEq L] {H : ℝ} {p : Finset L → ℝ} (empty : p ∅ = 0)
+    (nonpos : ∀ (A : Finset L), p A ≤ 0) (full : p Finset.univ = -H)
+    (compl : ∀ (A : Finset L), p A + p (Finset.univ \ A) = -H)
+    (union : ∀ (A B : Finset L), Disjoint A B → p A + p B ≤ p (A ∪ B)) : GP135.Rules H p
+def GP135.BoundaryChord : GP135.Tri → (Fin 3 → ℝ) → Prop :=
+fun b a =>
+  ∀ (i j k l : Fin 3),
+    i ≠ j →
+      k ≠ l →
+        ∀ t ∈ Set.Icc 0 1,
+          ∀ u ∈ Set.Icc 0 1,
+            GP135.q * |GP135.interp a i j t - GP135.interp a k l u| ≤ dist (GP135.edge b i j t) (GP135.edge b k l u)
+def GP135.Tree.Partition.{u_1} : {L : Type u_1} → [inst : Fintype L] → [inst : DecidableEq L] → GP135.Tree L → Prop :=
+fun {L} [Fintype L] [DecidableEq L] t => t.Separated ∧ t.labels = Finset.univ
+def GP135.Tree.Placed.{u_1} : {L : Type u_1} → GP135.Tri → GP135.Tree L → Prop :=
+fun {L} b x =>
+  GP135.Tree.brecOn x fun x f =>
+    (match (motive := (x : GP135.Tree L) → GP135.Tree.below x → Prop) x with
+      | GP135.Tree.leaf x A => fun x_1 => GP135.OnSide b x
+      | GP135.Tree.fork n x child => fun x_1 => GP135.Inside b x ∧ ∀ (i : Fin (n + 1)), x_1.1 i)
+      f
+def GP135.Tree.R.{u_1} : {L : Type u_1} → ℝ → GP135.Pot L → GP135.Tree L → ℝ :=
+fun {L} H p t => H + GP135.Tree.leafSum p t
+theorem GP.network : ∀ {L : Type} [inst : Fintype L] [inst_1 : DecidableEq L] {u : GP.Ultra L} (f : GP.Fees u)
+  (r : GP.Trial L), r.Valid u → GP135.q * r.R f ≤ r.T :=
+fun {L} [Fintype L] [DecidableEq L] {u} f r h =>
+  Classical.byContradiction fun hbad =>
+    Exists.casesOn
+      (GP.Trial.exists_best r h (sub_pos.mpr (Eq.mp (Mathlib.Tactic.PushNeg.not_le_eq (GP135.q * r.R f) r.T) hbad)))
+      fun z hz =>
+      Exists.casesOn (GP.Trial.Best.tree hz) fun w h =>
+        And.casesOn h fun hw right =>
+          And.casesOn right fun ht right =>
+            Exists.casesOn (GP.Trial.Best.trim hw ht) fun a h =>
+              And.casesOn h fun ha right => And.casesOn right fun htrim hat => GP.Trial.Best.impossible ha htrim hat
+theorem GP.finite_superset : ∀ {X Y : Finset (EuclideanSpace ℝ (Fin 2))},
+  X.Nonempty → X ⊆ Y → √3 / 2 * GP.M X ≤ GP.M Y :=
+fun {X Y} hX hXY =>
+  Exists.casesOn (GP.M_attained (Finset.Nonempty.mono hXY hX)) fun E h =>
+    And.casesOn h fun t hE =>
+      Exists.casesOn (GP.terminal_trial hX hXY t) fun r h =>
+        And.casesOn h fun hr right =>
+          And.casesOn right fun left right =>
+            And.casesOn right fun left right =>
+              And.casesOn right fun left right =>
+                And.casesOn right fun left right =>
+                  And.casesOn right fun hR hT =>
+                    let_fun h := GP.network (GP.geoUltra X).fees r hr;
+                    Eq.mp (congrArg (fun _a => GP135.q * GP.M X ≤ _a) hE)
+                      (Eq.mp (congrArg (fun _a => GP135.q * GP.M X ≤ _a) hT)
+                        (Eq.mp (congrArg (fun _a => GP135.q * _a ≤ r.T) (GP.geoUltra_H_eq_M hX))
+                          (Eq.mp (congrArg (fun _a => GP135.q * _a ≤ r.T) hR) h)))
+theorem GP.gilbert_pollak : ∀ (X : Finset (EuclideanSpace ℝ (Fin 2))), 2 ≤ X.card → GP.S X ≥ √3 / 2 * GP.M X :=
+fun X hX =>
+  GP.le_S fun Y hXY =>
+    GP.finite_superset (Finset.card_pos.mp (Decidable.byContradiction fun a => GP.gilbert_pollak._proof_1 X hX a)) hXY
+theorem GP.gilbert_pollak_standard : ∀ (X : Finset (EuclideanSpace ℝ (Fin 2))),
+  2 ≤ X.card →
+    sInf {m | ∃ Y, X ⊆ Y ∧ IsLeast {r | ∃ G, G.IsTree ∧ GP.Standard.length G = r} m} ≥
+      √3 / 2 * sInf {r | ∃ G, G.IsTree ∧ GP.Standard.length G = r} :=
+fun X hX =>
+  let_fun hn := Finset.card_pos.mp (Decidable.byContradiction fun a => GP.gilbert_pollak_standard._proof_1 X hX a);
+  Eq.mpr
+    (id
+      (congrArg (fun _a => sInf _a ≥ √3 / 2 * sInf {r | ∃ G, G.IsTree ∧ GP.Standard.length G = r})
+        (GP.standard_candidates X hn)))
+    (Eq.mpr
+      (id (congrArg (fun _a => sInf (GP.candidates X) ≥ √3 / 2 * _a) (IsLeast.csInf_eq (GP.Standard.M_isLeast hn))))
+      (GP.gilbert_pollak X hX))
+def OrdinaryGilbertPollak : Prop :=
+∀ (X : Finset (EuclideanSpace ℝ (Fin 2))),
+  2 ≤ X.card →
+    let lengths := fun Y => {r | ∃ G, G.IsTree ∧ ∑ e ∈ G.edgeFinset, Sym2.lift ⟨fun i j => dist ↑i ↑j, ⋯⟩ e = r};
+    let m := fun Y => sInf (lengths Y);
+    let costs := {r | ∃ Y, X ⊆ Y ∧ m Y = r};
+    (∀ (Y : Finset (EuclideanSpace ℝ (Fin 2))), X ⊆ Y → IsLeast (lengths Y) (m Y)) ∧
+      costs.Nonempty ∧ BddBelow costs ∧ sInf costs ≥ √3 / 2 * m X
+theorem OrdinaryGilbertPollak._proof_1 : ∀ (Y : Finset (EuclideanSpace ℝ (Fin 2))) (x x_1 : { x // x ∈ Y }),
+  dist ↑x ↑x_1 = dist ↑x_1 ↑x :=
+fun Y x x_1 => dist_comm ↑x ↑x_1
+theorem OrdinaryGilbertPollak._proof_2 : (1 + 2).AtLeastTwo :=
+instNatAtLeastTwo
+theorem OrdinaryGilbertPollak._proof_3 : (0 + 2).AtLeastTwo :=
+instNatAtLeastTwo
+theorem GP.gilbert_pollak_library : OrdinaryGilbertPollak :=
+fun X hX =>
+  let lengths := fun Y => {r | ∃ G, G.IsTree ∧ GP.Standard.length G = r};
+  let m := fun Y => sInf (lengths Y);
+  let costs := {r | ∃ Y, X ⊆ Y ∧ m Y = r};
+  let_fun hn := Finset.card_pos.mp (Decidable.byContradiction fun a => GP.gilbert_pollak_library._proof_1 X hX a);
+  let_fun hleast := fun Y hy => GP.Standard.M_isLeast (Finset.Nonempty.mono hy hn);
+  let_fun hm := fun Y hy => IsLeast.csInf_eq (hleast Y hy);
+  let_fun hc :=
+    Set.ext fun r =>
+      {
+        mp := fun x =>
+          match x with
+          | Exists.intro Y ⟨hy, he⟩ => Exists.intro Y ⟨hy, Eq.trans (Eq.symm (hm Y hy)) he⟩,
+        mpr := fun x =>
+          match x with
+          | Exists.intro Y ⟨hy, he⟩ => Exists.intro Y ⟨hy, Eq.trans (hm Y hy) he⟩ };
+  id
+    ⟨fun Y hy => Eq.symm (hm Y hy) ▸ hleast Y hy,
+      Eq.mpr (id (congrArg (fun _a => _a.Nonempty ∧ BddBelow _a ∧ sInf _a ≥ √3 / 2 * m X) hc))
+        (Eq.mpr
+          (id
+            (congrArg
+              (fun _a => (GP.candidates X).Nonempty ∧ BddBelow (GP.candidates X) ∧ sInf (GP.candidates X) ≥ √3 / 2 * _a)
+              (hm X (Finset.Subset.refl X))))
+          ⟨GP.candidates_nonempty X, ⟨GP.candidates_bddBelow X, GP.gilbert_pollak X hX⟩⟩)⟩
+'GP.gilbert_pollak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GP.gilbert_pollak_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdinaryGilbertPollak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GP.gilbert_pollak_library' depends on axioms: [propext, Classical.choice, Quot.sound]
+GP.gilbert_pollak : ∀ (X : Finset.{0} (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat 2 (instOfNatNat 2))))),
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat 2 (instOfNatNat 2))
+      (@Finset.card.{0} (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)))) X) →
+    @GE.ge.{0} Real Real.instLE (GP.S X)
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+          (Real.sqrt
+            (@OfNat.ofNat.{0} Real 3
+              (@instOfNatAtLeastTwo.{0} Real 3 Real.instNatCast
+                (@instNatAtLeastTwo (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1))))))
+          (@OfNat.ofNat.{0} Real 2
+            (@instOfNatAtLeastTwo.{0} Real 2 Real.instNatCast
+              (@instNatAtLeastTwo (@OfNat.ofNat.{0} Nat 0 (instOfNatNat 0))))))
+        (GP.M X))
+
+end=2026-12-13T09:03:14Z
+exit_code=0

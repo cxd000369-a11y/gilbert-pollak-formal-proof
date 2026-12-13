@@ -1,0 +1,14 @@
+# The manifests identify byte streams. Keep all original line endings.
+* -text
+*.pdf binary
+# Captured commands and output retain their original trailing spaces.
+/lean/evidence/** -whitespace
+/evidence/** -whitespace
+# Upstream proof files and historical texts retain their original final lines.
+/lean/GP.lean whitespace=-blank-at-eof
+/lean/GP/*.lean whitespace=-blank-at-eof
+/lean/docs/PROOF.md whitespace=-blank-at-eof
+/docs/notices/GUST-TeX-Gyre.txt -whitespace
+# Markdown hard breaks in the original report and an empty final TSV cell.
+/audits/review-round-2.md whitespace=-blank-at-eol
+/docs/source-register.tsv whitespace=-blank-at-eol

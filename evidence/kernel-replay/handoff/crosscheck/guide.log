@@ -1,0 +1,6 @@
+cwd=/workspace/work/clean
+2026-12-13T07:52:37Z
+$ python3 -B tools/guide.py /workspace/work/clean/runs/all.nnqPpOTt /workspace/runs/handoff-aux/Guide.html
+Guide verified 73 sources 700 theorems 785 anchors 771 distinct targets
+2026-12-13T07:52:39Z
+exit_code=0

@@ -1,0 +1,181 @@
+\section{Extremal reduction}\label{sec:extrema}
+Suppose \eqref{eq:contact} fails for the fixed \(X,\lambda\). Call
+a choice of support, coordinates, partition, contacts and connecting
+network a \emph{trial}. Choose the least \(k\) admitting a violation
+among \emph{all} trials, so \(k\ge3\) by Corollary~\ref{cor:small}.
+For this \(k\) define
+\begin{equation}
+ D=qR-T,\qquad A=\sum_{\alpha\ {\rm sliding}}
+ s_\alpha(L_\alpha-s_\alpha).
+ \label{eq:score}
+\end{equation}
+A sliding contact lies in the open part of a tight edge of length
+\(L_\alpha\), at distance \(s_\alpha\) from one endpoint.
+Vertex contacts contribute zero. The expression is independent of
+which endpoint is used.
+
+\subsection{Attainment and the full comparison class}
+\begin{lemma}[Normalization]\label{lem:normalize}
+For \(k\ge2\) a trial can be replaced with no increase of length by
+an abstract tree whose \(k\) leaves carry the respective marks and
+whose other nodes have degree three. All contacts and groups stay fixed.
+Zero lengths are allowed during this reduction.
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{lem:network} to subdivide and take a tree, or take a
+spanning tree directly if incidence is specified abstractly and every
+mark is a node. Attach one new leaf by a zero rod for each occurrence
+of a mark, even at coincident locations. Take the minimal subtree
+joining the new leaves. Suppress each unmarked degree-two node by
+replacing its two rods by a segment. If a node has degree \(d\ge4\),
+move two branches to a new node at the same location and join the two
+nodes by a zero rod. The new degrees are \(3,d-1\). Iteration terminates.
+With \(j\) internal nodes, \(k+3j=2(k+j-1)\), so \(j=k-2\).
+Only finitely many marked abstract tree types occur.
+\end{proof}
+
+\begin{lemma}[Selection]\label{lem:select}
+There is a normalized trial that maximizes \(D\), minimizes \(T\)
+among the maximizers and then minimizes \(A\) among the remaining
+ties. Its maximum \(D_*>0\) bounds \(D\) for every trial with \(k\)
+marks, regardless of its number of nodes.
+\end{lemma}
+\begin{proof}
+Restrict initially to \(D\ge0\). Since \(T\le qR\le qH\), translating
+the first leaf to the origin bounds every tree coordinate in norm
+by \(qH\), by summing along paths. Retain only the support vertices
+of vertex contacts and the endpoints of the edges carrying the other
+contacts. Their norms are at most \(qH+\Lambda\). Deleting the other
+coordinates changes no retained potential or objective. Impose these
+closed norm bounds in the following parameter spaces.
+
+Fix the support labels, partition, marked tree type and a designated
+carrier (vertex or edge) for each mark. These choices are finite. For
+an edge \(uv\), retain \(\abs{x_u-x_v}=\lambda_{uv}\) and introduce
+\(0\le\tau\le1\) with \(P=(1-\tau)x_u+\tau x_v\). Use the same
+interpolation for the potential and the term
+\(\lambda_{uv}^2\tau(1-\tau)\) for \(A\). Even at \(\tau=0,1\) keep
+both support coordinates in this chart. The potential agrees with its
+vertex value and the term of \(A\) vanishes there.
+
+All other support pairs satisfy the closed constraints
+\eqref{eq:spacing}. Additional tight edges in a limit do not change
+the designated values by Lemma~\ref{lem:two}. Coincidences of leaves
+and zero rods are allowed. Thus in each chart the constraints are
+closed and bounded, and \(D,T,A\) are continuous. On this finite union
+of compact sets take the maximum of \(D\), then the minimum of \(T\)
+on its nonempty compact maximum set, and finally the minimum of \(A\)
+on the second compact set. Existence of a violation makes \(D_*>0\).
+
+\newpage
+\noindent\pp{Extending the comparison} Normalization of any trial with
+\(D\ge0\) preserves \(R,A\) and can
+only reduce \(T\). After translation and trimming, the resulting
+comparison lies in a chart. Hence it cannot beat the chosen record on
+any of the successive objectives. A trial with \(D<0\) already loses
+the first comparison. At an endpoint we may now designate the vertex
+instead and discard every unused coordinate. Call the remaining
+support \emph{essential}.
+\end{proof}
+
+The support is now the set of vertex contacts together with the
+endpoints of the edges carrying the sliding contacts. At every later
+comparison the fixed data are the original label set, its ultrametric
+and the number of groups. The support subset, partition, embedding
+and tree shape may all vary. In particular a contact may be reassigned
+to a different carrier, with its group unchanged.
+
+\subsection{Cutting a tree without losing charge}
+Any tree attaining \(D_*\) has minimum length for its given contact
+positions and groups, since a shorter connection would raise \(D\).
+Two leaves of our selected tree cannot coincide. Merging their groups
+at the common location leaves the network available and increases
+\(R\) weakly by \eqref{eq:rules}, contradicting minimality of \(k\).
+
+\begin{lemma}[Cut at a point of the graph]\label{lem:cut}
+Suppose the tree is cut at \(Q\in G\), subdividing a rod if necessary.
+Allow a connected subtree of zero rods at \(Q\) to be contracted first.
+Write \(B\) for the group at the cut, or \(\varnothing\) in its absence.
+Divide the remaining branches into piles so that each has between
+\(1\) and \(k-2\) remote leaves. Such a cut is impossible.
+\end{lemma}
+\begin{proof}
+Let \(U_j\) be the union of the remote leaf groups in pile \(j\).
+Keep them and mark \(Q\) with the nonempty complement \(\comp{U_j}\).
+The resulting groups partition the full \(X\) and number at most
+\(k-1\) in each piece. All pieces retain the same support and charges.
+Writing \(T_j,R_j\) for their values, minimality gives \(T_j\ge qR_j\).
+The lengths add to \(T\). Since \(H+p_{\comp{U_j}}(Q)=-p_{U_j}(Q)\),
+\begin{equation}
+ \sum_jR_j-R=-H-\sum_jp_{U_j}(Q)-p_B(Q)\ \ge0 .
+ \label{eq:cut}
+\end{equation}
+Indeed \(B\) together with the \(U_j\) exhausts \(X\) disjointly.
+Consequently \(T\ge qR\), a contradiction.
+\end{proof}
+
+\begin{figure}[h!]
+\centering\input{figures/cut}
+\caption{Cutting an unmarked rod. Each side receives at \(Q\) the
+other side's union of groups. For these two complementary unions
+the difference in \eqref{eq:cut} is exactly zero.}
+\end{figure}
+
+\clearpage
+\subsection{Positive lengths, balance and avoidance}
+\begin{lemma}[The selected tree]\label{lem:tree}
+Every rod has positive length. At an internal node the three outgoing
+unit vectors sum to zero. Removing just the leaves from the abstract
+tree leaves a connected set whose image is disjoint from \(G\).
+\end{lemma}
+\begin{proof}
+Suppose a zero rod is present. Take a maximal connected component of
+zero rods containing an edge. If it contains \(j\) internal nodes and
+\(l\) leaves, the number of outgoing positive rods equals
+\[
+ 3j+l-2(j+l-1)=j+2-l.
+\]
+Each outgoing branch leads to a remote leaf. Coincident leaves have
+already been excluded, so \(l\le1\). If \(l=1\), then \(j\ge1\).
+After contraction there are at least two outgoing branches at a
+contact. Divide them into two nonempty piles. The \(k-1\) remote
+leaves give at most \(k-2\) per pile, contrary to Lemma~\ref{lem:cut}.
+
+If \(l=0\), then \(j\ge2\). Contracting the component gives at least
+four positive arms. Two make an angle \(\theta<120^\circ\), by their
+cyclic order. Detach those two arms at their common node and move
+their joint a distance \(t>0\) along the internal bisector, using
+their common direction if they coincide. Add a rod back to the old
+node. For a fixed far endpoint at displacement \(a\ne0\), the new
+length \(\abs{a-tb}\) has right derivative
+\(-a\cdot b/\abs a\) at zero, where \(b\) is the unit bisector.
+Thus the right derivative of the total length is
+\[
+  1-2\cos(\theta/2)<0 .
+\]
+This gives a shorter connected competitor with identical contacts.
+By Lemma~\ref{lem:select} it is admissible even with the extra node.
+All rods are therefore positive. The same comparison at any internal
+node excludes an angle below \(120^\circ\). Its three angular gaps
+must each be \(120^\circ\), which proves balance.
+
+If an internal node lies on \(G\), its three outgoing branches each
+contain between one and \(k-2\) leaves. If an open internal rod meets
+\(G\), there are at least two leaves on either side, since its two
+endpoints each have two further branches. Both possibilities contradict
+Lemma~\ref{lem:cut}.
+
+Finally suppose the rod from a leaf \(P\) to its internal neighbour
+meets \(G\) again at \(Q\). Move this contact, retaining its group,
+to \(Q\) and truncate the rod. The new \(T\) is smaller by
+\(\abs{P-Q}>0\), whereas \(qR\) decreases by at most this amount by
+\eqref{eq:chord}. Thus \(D\) increases, or it ties while \(T\)
+decreases. Both violate the selection. Deleting only the leaf endpoints
+keeps the abstract tree connected, so its image is connected as well.
+\end{proof}
+
+\noindent\pp{What must be retained} We will use the last avoidance
+property only for this selected tree. The motion argument below applies
+to a larger class. In particular it will allow a tree obtained by a
+small displacement to meet the graph away from its leaves.
+\clearpage

@@ -1,0 +1,7 @@
+step	exit	start_utc	end_utc	command
+inputs	0	2026-12-13T07:40:15Z	2026-12-13T07:40:16Z	python3 audit/check_lock.py --inputs 
+index	0	2026-12-13T07:40:16Z	2026-12-13T07:40:16Z	python3 audit/make_checks.py --index /workspace/work/unpacked/GP-Ordinary/runs/build.DWvNBwjd/index.tsv 
+main-build	0	2026-12-13T07:40:16Z	2026-12-13T07:45:42Z	lake build 
+main-lock	0	2026-12-13T07:45:42Z	2026-12-13T07:45:43Z	python3 audit/check_lock.py 
+main-statement	0	2026-12-13T07:45:43Z	2026-12-13T07:45:51Z	lake env lean --trust=0 -DwarningAsError=true audit/Statement.lean 
+main-guard	0	2026-12-13T07:45:51Z	2026-12-13T07:46:00Z	lake env lean --trust=0 -DwarningAsError=true audit/Guard.lean 

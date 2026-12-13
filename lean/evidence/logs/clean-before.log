@@ -1,0 +1,10 @@
+cwd=/workspace/work/final/lean/runs/all.b9MZarix/clean
+start=2026-12-13T09:03:20Z
+$ ls -la .lake 
+total 8
+drwx------ 2 agent agent 4096 Dec 13 17:03 .
+drwx------ 7 agent agent 4096 Dec 13 17:03 ..
+lrwxrwxrwx 1 agent agent   41 Dec 13 17:03 packages -> /workspace/work/final/lean/.lake/packages
+
+end=2026-12-13T09:03:20Z
+exit_code=0

@@ -1,0 +1,4 @@
+export LEAN_NUM_THREADS=3 GP_CHECK_JOBS=3
+bash replay.sh all >log/delivery-all.log 2>&1
+c=$?
+echo "$c" >log/delivery-all.exit

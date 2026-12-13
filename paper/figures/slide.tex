@@ -1,0 +1,22 @@
+% Unit vector u = (3/5,4/5). J is positive quarter turn. e=(1,0).
+\begin{tikzpicture}[x=.81cm,y=.81cm]
+ \draw[support] (0,3.2)--(5.2,3.2);
+ \node[vertex,label=below:$x_i$] at (0,3.2) {};
+ \node[vertex,label=below:$x_j$] at (5.2,3.2) {};
+ \draw[motion] (.1,3.8)--(1.3,3.8) node[right] {$e$};
+ \draw[helper] (1,0)--(2.48,3.2) (1,0)--(4.32,3.2);
+ \draw[rod,->] (1,0)--(3.4,3.2) node[midway,right=3pt,Teal] {$u_P$};
+ \node[vertex,label=left:$z$] at (1,0) {};
+ \node[contactpoint,label=above:$P$] at (3.4,3.2) {};
+ \draw[Rust,<->,line width=.9pt] (2.48,4)--(4.32,4);
+ \draw[Rule] (6.2,-.15)--(6.2,4.1);
+ \begin{scope}[shift={(9.35,.25)}]
+  \draw[Ink,->,line width=1pt] (0,0)--(3.65,0) node[right] {$e$};
+  \draw[rod,->] (0,0)--(1.95,2.60) node[above] {$u_P$};
+  \draw[motion] (0,0)--(-2.60,1.95) node[above] {$Ju_P$};
+  \draw[Slate] (.24,.32)--(-.08,.56)--(-.32,.24);
+  \draw[Slate] (1,0) arc[start angle=0,end angle=53.1301,radius=1];
+  \node at (1.32,.59) {$\theta$};
+  \node[vertex] at (0,0) {};
+ \end{scope}
+\end{tikzpicture}

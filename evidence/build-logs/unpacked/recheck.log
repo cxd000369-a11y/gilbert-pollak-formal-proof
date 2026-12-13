@@ -1,0 +1,373 @@
+2026-12-13T07:40:06Z
+$ sha256sum -c SHA256SUMS
+GP.lean: OK
+GP/Attach.lean: OK
+GP/Avoid.lean: OK
+GP/Base.lean: OK
+GP/Center.lean: OK
+GP/Chord.lean: OK
+GP/ChordCore.lean: OK
+GP/ChordVertex.lean: OK
+GP/Contact.lean: OK
+GP/Cut.lean: OK
+GP/CutBranches.lean: OK
+GP/CutFees.lean: OK
+GP/CutGraph.lean: OK
+GP/CutTree.lean: OK
+GP/Faces.lean: OK
+GP/FacesBase.lean: OK
+GP/FacesCount.lean: OK
+GP/FacesLocal.lean: OK
+GP/FacesRank.lean: OK
+GP/FacesVertex.lean: OK
+GP/Fees.lean: OK
+GP/Fork.lean: OK
+GP/Geometric.lean: OK
+GP/GeometricInf.lean: OK
+GP/Hull.lean: OK
+GP/HullBoundary.lean: OK
+GP/HullPlaced.lean: OK
+GP/HullPlane.lean: OK
+GP/HullReduction.lean: OK
+GP/HullSide.lean: OK
+GP/HullTriangle.lean: OK
+GP/Interior.lean: OK
+GP/InteriorBody.lean: OK
+GP/InteriorGraph.lean: OK
+GP/Layers.lean: OK
+GP/LayersIntegral.lean: OK
+GP/MST.lean: OK
+GP/MSTCount.lean: OK
+GP/MSTExchange.lean: OK
+GP/MSTGraph.lean: OK
+GP/MSTMinimum.lean: OK
+GP/MSTPath.lean: OK
+GP/MSTTree.lean: OK
+GP/Motion.lean: OK
+GP/MotionBalance.lean: OK
+GP/MotionBasic.lean: OK
+GP/MotionReady.lean: OK
+GP/MotionSlope.lean: OK
+GP/MotionTrial.lean: OK
+GP/Network.lean: OK
+GP/Planar.lean: OK
+GP/Problem.lean: OK
+GP/Rank.lean: OK
+GP/Real.lean: OK
+GP/Reduce.lean: OK
+GP/Rename.lean: OK
+GP/Rod.lean: OK
+GP/Scheme.lean: OK
+GP/Select.lean: OK
+GP/Standard.lean: OK
+GP/Star.lean: OK
+GP/Surgery.lean: OK
+GP/TightMST.lean: OK
+GP/Trial.lean: OK
+GP/Trim.lean: OK
+GP/Wind.lean: OK
+GP/WindPlane.lean: OK
+GP/WindStep.lean: OK
+GP135.lean: OK
+GP135/Geometry.lean: OK
+GP135/Rules.lean: OK
+GP135/Tree.lean: OK
+GP135/Witness.lean: OK
+Guide.html: OK
+README.md: OK
+audit/Check.lean: OK
+audit/Dependencies.lean: OK
+audit/Guard.lean: OK
+audit/Replay.lean: OK
+audit/Statement.lean: OK
+audit/check_lock.py: OK
+audit/make_checks.py: OK
+audit/source_check.py: OK
+audit/stage.py: OK
+audit/verify.py: OK
+docs/AUDIT.md: OK
+docs/CHANGES.md: OK
+docs/CHECKPOINTS.md: OK
+docs/PROOF.md: OK
+evidence/clean-closure.txt: OK
+evidence/clean-everything.txt: OK
+evidence/clean-project.txt: OK
+evidence/crosscheck/compare.exit: OK
+evidence/crosscheck/compare.log: OK
+evidence/crosscheck/foundations.exit: OK
+evidence/crosscheck/foundations.log: OK
+evidence/crosscheck/guide.exit: OK
+evidence/crosscheck/guide.log: OK
+evidence/crosscheck/original.exit: OK
+evidence/crosscheck/original.log: OK
+evidence/driver-command.txt: OK
+evidence/driver.exit: OK
+evidence/driver.log: OK
+evidence/index.tsv: OK
+evidence/logs/clean-axioms.exit: OK
+evidence/logs/clean-axioms.log: OK
+evidence/logs/clean-before.exit: OK
+evidence/logs/clean-before.log: OK
+evidence/logs/clean-build.exit: OK
+evidence/logs/clean-build.log: OK
+evidence/logs/clean-closure.exit: OK
+evidence/logs/clean-closure.log: OK
+evidence/logs/clean-compare.exit: OK
+evidence/logs/clean-compare.log: OK
+evidence/logs/clean-deps.exit: OK
+evidence/logs/clean-deps.log: OK
+evidence/logs/clean-everything.exit: OK
+evidence/logs/clean-everything.log: OK
+evidence/logs/clean-guard.exit: OK
+evidence/logs/clean-guard.log: OK
+evidence/logs/clean-lock.exit: OK
+evidence/logs/clean-lock.log: OK
+evidence/logs/clean-project.exit: OK
+evidence/logs/clean-project.log: OK
+evidence/logs/clean-source.exit: OK
+evidence/logs/clean-source.log: OK
+evidence/logs/clean-stage.exit: OK
+evidence/logs/clean-stage.log: OK
+evidence/logs/clean-statement.exit: OK
+evidence/logs/clean-statement.log: OK
+evidence/logs/index.exit: OK
+evidence/logs/index.log: OK
+evidence/logs/inputs.exit: OK
+evidence/logs/inputs.log: OK
+evidence/logs/main-build.exit: OK
+evidence/logs/main-build.log: OK
+evidence/logs/main-guard.exit: OK
+evidence/logs/main-guard.log: OK
+evidence/logs/main-lock.exit: OK
+evidence/logs/main-lock.log: OK
+evidence/logs/main-statement.exit: OK
+evidence/logs/main-statement.log: OK
+evidence/logs/status.tsv: OK
+evidence/logs/verify.exit: OK
+evidence/logs/verify.log: OK
+evidence/tables/axioms.tsv: OK
+evidence/tables/compiler.tsv: OK
+evidence/tables/constants.tsv: OK
+evidence/tables/direct.tsv: OK
+evidence/tables/imports.tsv: OK
+evidence/tables/modules.txt: OK
+evidence/tables/routes.tsv: OK
+frozen/135.md: OK
+frozen/178.md: OK
+frozen/prior.md: OK
+lake-manifest.json: OK
+lakefile.toml: OK
+lean-toolchain: OK
+replay.sh: OK
+tools/Foundations.lean: OK
+tools/crosscheck.sh: OK
+tools/guide.py: OK
+tools/recheck.py: OK
+$ python3 -B tools/recheck.py
+Files verified 163
+Recorded commands verified 20 plus cross-checks
+Source theorems = 700 private = 26
+Modules 3603 Local modules 73 Problem imports ['Init', 'Mathlib.Analysis.InnerProductSpace.PiL2', 'Mathlib.Combinatorics.SimpleGraph.Acyclic']
+Logical union 34149 local 1465 direct edges 718079 compiler-only 323
+GP.gilbert_pollak closure 26739 local 1110 axioms ['Classical.choice', 'Quot.sound', 'propext']
+GP.gilbert_pollak_standard closure 27521 local 1139 axioms ['Classical.choice', 'Quot.sound', 'propext']
+GP.gilbert_pollak_library closure 27530 local 1148 axioms ['Classical.choice', 'Quot.sound', 'propext']
+OrdinaryGilbertPollak closure 15080 local 4 axioms ['Classical.choice', 'Quot.sound', 'propext']
+GP.geometric_contact closure 26658 local 1034 axioms ['Classical.choice', 'Quot.sound', 'propext']
+GP.S_eq_geometric_inf closure 16216 local 98 axioms ['Classical.choice', 'Quot.sound', 'propext']
+GP.Ultra.H_eq_integral closure 29583 local 42 axioms ['Classical.choice', 'Quot.sound', 'propext']
+GP.Ultra.p_eq_integral closure 29588 local 44 axioms ['Classical.choice', 'Quot.sound', 'propext']
+GP.Standard.M_isLeast closure 17136 local 83 axioms ['Classical.choice', 'Quot.sound', 'propext']
+GP.geoUltra_H_eq_M closure 15613 local 150 axioms ['Classical.choice', 'Quot.sound', 'propext']
+GP.tight_iff_standard closure 17195 local 135 axioms ['Classical.choice', 'Quot.sound', 'propext']
+GP.network closure 26545 local 951 axioms ['Classical.choice', 'Quot.sound', 'propext']
+GP135.Tree.section5_boundary closure 16432 local 79 axioms ['Classical.choice', 'Quot.sound', 'propext']
+Required calls in main closure: 42
+All source theorems 700 public 674 private 26
+686 Classical.choice, Quot.sound, propext
+14 Quot.sound, propext
+All checks passed: raw edge traversal, closure replays, definitions, theorem coverage, allowed axioms.
+Guide verified 73 sources 700 theorems 785 anchors 771 distinct targets
+Offline audit passed. Use bash replay.sh all for a fresh kernel run.
+No local builds at the start
+$ bash replay.sh build
+Run directory: /workspace/work/unpacked/GP-Ordinary/runs/build.DWvNBwjd
+2026-12-13T07:40:15Z  inputs  started
+2026-12-13T07:40:16Z  inputs  exit_code=0
+2026-12-13T07:40:16Z  index  started
+2026-12-13T07:40:16Z  index  exit_code=0
+2026-12-13T07:40:16Z  main-build  started
+2026-12-13T07:45:42Z  main-build  exit_code=0
+2026-12-13T07:45:42Z  main-lock  started
+2026-12-13T07:45:43Z  main-lock  exit_code=0
+2026-12-13T07:45:43Z  main-statement  started
+2026-12-13T07:45:51Z  main-statement  exit_code=0
+2026-12-13T07:45:51Z  main-guard  started
+2026-12-13T07:46:00Z  main-guard  exit_code=0
+OK build
+$ sha256sum -c SHA256SUMS
+GP.lean: OK
+GP/Attach.lean: OK
+GP/Avoid.lean: OK
+GP/Base.lean: OK
+GP/Center.lean: OK
+GP/Chord.lean: OK
+GP/ChordCore.lean: OK
+GP/ChordVertex.lean: OK
+GP/Contact.lean: OK
+GP/Cut.lean: OK
+GP/CutBranches.lean: OK
+GP/CutFees.lean: OK
+GP/CutGraph.lean: OK
+GP/CutTree.lean: OK
+GP/Faces.lean: OK
+GP/FacesBase.lean: OK
+GP/FacesCount.lean: OK
+GP/FacesLocal.lean: OK
+GP/FacesRank.lean: OK
+GP/FacesVertex.lean: OK
+GP/Fees.lean: OK
+GP/Fork.lean: OK
+GP/Geometric.lean: OK
+GP/GeometricInf.lean: OK
+GP/Hull.lean: OK
+GP/HullBoundary.lean: OK
+GP/HullPlaced.lean: OK
+GP/HullPlane.lean: OK
+GP/HullReduction.lean: OK
+GP/HullSide.lean: OK
+GP/HullTriangle.lean: OK
+GP/Interior.lean: OK
+GP/InteriorBody.lean: OK
+GP/InteriorGraph.lean: OK
+GP/Layers.lean: OK
+GP/LayersIntegral.lean: OK
+GP/MST.lean: OK
+GP/MSTCount.lean: OK
+GP/MSTExchange.lean: OK
+GP/MSTGraph.lean: OK
+GP/MSTMinimum.lean: OK
+GP/MSTPath.lean: OK
+GP/MSTTree.lean: OK
+GP/Motion.lean: OK
+GP/MotionBalance.lean: OK
+GP/MotionBasic.lean: OK
+GP/MotionReady.lean: OK
+GP/MotionSlope.lean: OK
+GP/MotionTrial.lean: OK
+GP/Network.lean: OK
+GP/Planar.lean: OK
+GP/Problem.lean: OK
+GP/Rank.lean: OK
+GP/Real.lean: OK
+GP/Reduce.lean: OK
+GP/Rename.lean: OK
+GP/Rod.lean: OK
+GP/Scheme.lean: OK
+GP/Select.lean: OK
+GP/Standard.lean: OK
+GP/Star.lean: OK
+GP/Surgery.lean: OK
+GP/TightMST.lean: OK
+GP/Trial.lean: OK
+GP/Trim.lean: OK
+GP/Wind.lean: OK
+GP/WindPlane.lean: OK
+GP/WindStep.lean: OK
+GP135.lean: OK
+GP135/Geometry.lean: OK
+GP135/Rules.lean: OK
+GP135/Tree.lean: OK
+GP135/Witness.lean: OK
+Guide.html: OK
+README.md: OK
+audit/Check.lean: OK
+audit/Dependencies.lean: OK
+audit/Guard.lean: OK
+audit/Replay.lean: OK
+audit/Statement.lean: OK
+audit/check_lock.py: OK
+audit/make_checks.py: OK
+audit/source_check.py: OK
+audit/stage.py: OK
+audit/verify.py: OK
+docs/AUDIT.md: OK
+docs/CHANGES.md: OK
+docs/CHECKPOINTS.md: OK
+docs/PROOF.md: OK
+evidence/clean-closure.txt: OK
+evidence/clean-everything.txt: OK
+evidence/clean-project.txt: OK
+evidence/crosscheck/compare.exit: OK
+evidence/crosscheck/compare.log: OK
+evidence/crosscheck/foundations.exit: OK
+evidence/crosscheck/foundations.log: OK
+evidence/crosscheck/guide.exit: OK
+evidence/crosscheck/guide.log: OK
+evidence/crosscheck/original.exit: OK
+evidence/crosscheck/original.log: OK
+evidence/driver-command.txt: OK
+evidence/driver.exit: OK
+evidence/driver.log: OK
+evidence/index.tsv: OK
+evidence/logs/clean-axioms.exit: OK
+evidence/logs/clean-axioms.log: OK
+evidence/logs/clean-before.exit: OK
+evidence/logs/clean-before.log: OK
+evidence/logs/clean-build.exit: OK
+evidence/logs/clean-build.log: OK
+evidence/logs/clean-closure.exit: OK
+evidence/logs/clean-closure.log: OK
+evidence/logs/clean-compare.exit: OK
+evidence/logs/clean-compare.log: OK
+evidence/logs/clean-deps.exit: OK
+evidence/logs/clean-deps.log: OK
+evidence/logs/clean-everything.exit: OK
+evidence/logs/clean-everything.log: OK
+evidence/logs/clean-guard.exit: OK
+evidence/logs/clean-guard.log: OK
+evidence/logs/clean-lock.exit: OK
+evidence/logs/clean-lock.log: OK
+evidence/logs/clean-project.exit: OK
+evidence/logs/clean-project.log: OK
+evidence/logs/clean-source.exit: OK
+evidence/logs/clean-source.log: OK
+evidence/logs/clean-stage.exit: OK
+evidence/logs/clean-stage.log: OK
+evidence/logs/clean-statement.exit: OK
+evidence/logs/clean-statement.log: OK
+evidence/logs/index.exit: OK
+evidence/logs/index.log: OK
+evidence/logs/inputs.exit: OK
+evidence/logs/inputs.log: OK
+evidence/logs/main-build.exit: OK
+evidence/logs/main-build.log: OK
+evidence/logs/main-guard.exit: OK
+evidence/logs/main-guard.log: OK
+evidence/logs/main-lock.exit: OK
+evidence/logs/main-lock.log: OK
+evidence/logs/main-statement.exit: OK
+evidence/logs/main-statement.log: OK
+evidence/logs/status.tsv: OK
+evidence/logs/verify.exit: OK
+evidence/logs/verify.log: OK
+evidence/tables/axioms.tsv: OK
+evidence/tables/compiler.tsv: OK
+evidence/tables/constants.tsv: OK
+evidence/tables/direct.tsv: OK
+evidence/tables/imports.tsv: OK
+evidence/tables/modules.txt: OK
+evidence/tables/routes.tsv: OK
+frozen/135.md: OK
+frozen/178.md: OK
+frozen/prior.md: OK
+lake-manifest.json: OK
+lakefile.toml: OK
+lean-toolchain: OK
+replay.sh: OK
+tools/Foundations.lean: OK
+tools/crosscheck.sh: OK
+tools/guide.py: OK
+tools/recheck.py: OK
+2026-12-13T07:46:00Z
+exit_code=0

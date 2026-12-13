@@ -1,0 +1,21 @@
+step	exit	start_utc	end_utc	command
+inputs	0	2026-12-13T09:03:05Z	2026-12-13T09:03:05Z	python3 audit/check_lock.py --inputs 
+index	0	2026-12-13T09:03:05Z	2026-12-13T09:03:05Z	python3 audit/make_checks.py --index /workspace/work/final/lean/runs/all.b9MZarix/index.tsv 
+main-build	0	2026-12-13T09:03:05Z	2026-12-13T09:03:07Z	lake build 
+main-lock	0	2026-12-13T09:03:07Z	2026-12-13T09:03:09Z	python3 audit/check_lock.py 
+main-statement	0	2026-12-13T09:03:09Z	2026-12-13T09:03:14Z	lake env lean --trust=0 -DwarningAsError=true audit/Statement.lean 
+main-guard	0	2026-12-13T09:03:14Z	2026-12-13T09:03:20Z	lake env lean --trust=0 -DwarningAsError=true audit/Guard.lean 
+clean-stage	0	2026-12-13T09:03:20Z	2026-12-13T09:03:20Z	python3 audit/stage.py stage /workspace/work/final/lean/runs/all.b9MZarix/clean 
+clean-before	0	2026-12-13T09:03:20Z	2026-12-13T09:03:20Z	ls -la .lake 
+clean-build	0	2026-12-13T09:03:20Z	2026-12-13T09:04:36Z	lake build 
+clean-lock	0	2026-12-13T09:04:36Z	2026-12-13T09:04:37Z	python3 audit/check_lock.py 
+clean-statement	0	2026-12-13T09:04:37Z	2026-12-13T09:04:43Z	lake env lean --trust=0 -DwarningAsError=true audit/Statement.lean 
+clean-guard	0	2026-12-13T09:04:43Z	2026-12-13T09:04:48Z	lake env lean --trust=0 -DwarningAsError=true audit/Guard.lean 
+clean-compare	0	2026-12-13T09:04:48Z	2026-12-13T09:04:49Z	python3 audit/stage.py compare /workspace/work/final/lean/runs/all.b9MZarix/clean 
+clean-source	0	2026-12-13T09:04:49Z	2026-12-13T09:06:14Z	lake env python3 audit/source_check.py 
+clean-axioms	0	2026-12-13T09:06:14Z	2026-12-13T09:09:57Z	lake env lean --trust=0 -DwarningAsError=true audit/Check.lean 
+clean-project	0	2026-12-13T09:09:57Z	2026-12-13T09:10:28Z	lake env lean --trust=0 -DwarningAsError=true -s 131072 --run audit/Replay.lean project /workspace/work/final/lean/runs/all.b9MZarix/clean-project.txt 
+clean-closure	0	2026-12-13T09:10:28Z	2026-12-13T09:11:17Z	lake env lean --trust=0 -DwarningAsError=true -s 131072 --run audit/Replay.lean closure /workspace/work/final/lean/runs/all.b9MZarix/clean-closure.txt 
+clean-everything	0	2026-12-13T09:11:17Z	2026-12-13T09:12:21Z	lake env lean --trust=0 -DwarningAsError=true -s 131072 --run audit/Replay.lean everything /workspace/work/final/lean/runs/all.b9MZarix/clean-everything.txt 
+clean-deps	0	2026-12-13T09:12:21Z	2026-12-13T09:13:15Z	lake env lean --trust=0 -DwarningAsError=true -s 131072 --run audit/Dependencies.lean /workspace/work/final/lean/runs/all.b9MZarix/tables 
+verify	0	2026-12-13T09:13:15Z	2026-12-13T09:13:18Z	python3 audit/verify.py /workspace/work/final/lean/runs/all.b9MZarix 

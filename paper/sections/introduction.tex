@@ -1,0 +1,122 @@
+\thispagestyle{opening}
+\pdfbookmark[1]{The Gilbert–Pollak Inequality}{start}
+\noindent\tagline{GEOMETRIC OPTIMIZATION\quad / \quad PROJECT MANUSCRIPT}
+\hfill{\pglabel 13 December 2026}\par
+\vspace{11pt}
+\noindent{\sffamily\bfseries\fontsize{26}{31}\selectfont\color{Ink}The Gilbert--Pollak Inequality\par}
+\vspace{3pt}
+\noindent{\sffamily\fontsize{16}{20}\selectfont\color{Teal}A Proof and Formal Verification\par}
+\vspace{8pt}
+\thinrule
+\noindent\key{Abstract}\quad
+For a finite set of terminals in the Euclidean plane, let \(M\) be the length
+of a minimum spanning tree and \(S\) the infimum of the lengths obtainable
+by adjoining finitely many points. We give a proof of
+\(S\ge(\sqrt3/2)M\).
+We encode the original tree length in a fixed ultrametric and attach
+potentials to groups of labels. This permits cuts at points that are not
+terminals. A minimal violation of the resulting contact inequality would
+give a trivalent tree and a plane graph on \(m\) support points.
+Parallel motions force at least \(2m-3\) tight edges. Counting the sides
+of two faces then forces the convex hull boundary to be a tight triangle.
+After excluding interior support points, we extend all potentials
+affinely and sum nonnegative terms over the tree. The accompanying
+Lean~4 development proves the bound and a separate formulation in
+terms of undirected trees in mathlib.
+\thinrule
+\vspace{2pt}
+\section{Introduction}\label{sec:intro}
+How much shorter can a network become if its junctions need not be
+terminals? For the three vertices of a unit equilateral triangle the
+minimum spanning tree has length \(2\). Joining each vertex to the
+centre gives length \(\sqrt3\). This already sets an upper limit on
+any universal lower bound for \(S/M\). Gilbert and Pollak
+\cite{GP} proposed exactly this value.
+
+\begin{theorem}[Ordinary planar Gilbert--Pollak inequality]
+For every finite \(X\subseteq\R^2\) with at least two distinct points,
+\begin{equation}
+ S(X)\ \ge\ q M(X),\qquad q=\frac{\sqrt3}{2}.
+ \tag{GP}\label{eq:GP}
+\end{equation}
+The infimum defining \(S\) allows any finite number of auxiliary points.
+\end{theorem}
+
+Du and Hwang published an argument for this bound \cite{DH}.
+Ivanov and Tuzhilin describe a gap concerning characteristic areas
+\cite{gap}. Recent preprints of Ke et al.\ \cite{Ke} and Tomar
+\cite{Tomar} study lower bounds by local estimates.
+Here the quantity held fixed during a deformation is a hierarchy of
+distances between labels. Edges attaining their lower bounds are free
+to disappear. No comparison with a selected moving minimum spanning
+tree is needed.
+
+\medskip
+\noindent{\small\textsf{\bfseries\color{Rust}Review status.}\enspace
+The project used extensive AI assistance in mathematical exploration,
+proof development, formalization and review. External mathematical peer
+review has not been obtained. Sections~\ref{sec:lean}--\ref{sec:reproduce}
+describe the formal statement, the trust assumptions and the checks.}
+\clearpage
+
+\section{Mathematical definitions}\label{sec:definitions}
+A tree on a finite nonempty set \(Z\subseteq\R^2\) is an undirected,
+connected, acyclic simple graph with vertex set exactly \(Z\).
+Write \(\abs{x-y}\) for Euclidean distance and
+\[
+ \ell(K)=\sum_{\{x,y\}\in E(K)}\abs{x-y},\qquad
+ M(Z)=\min_{K\text{ a tree on }Z}\ell(K).
+\]
+There are finitely many such graphs and at least one tree, including
+the one-vertex tree when \(\abs Z=1\). Each edge is counted once.
+For nonempty finite \(X\) put
+\begin{equation}
+ S(X)=\inf\{M(Z): X\subseteq Z\subseteq\R^2,\ Z\text{ finite}\}.
+ \label{eq:inf}
+\end{equation}
+The set contains \(M(X)\) and is bounded below by zero. For distinct
+\(a,b\in X\), every competitor contains a path from \(a\) to \(b\),
+so even \(S(X)\ge\abs{a-b}>0\).
+
+\subsection{Which networks are allowed?}
+A geometric network is a finite indexed family of closed segments,
+called rods, with connected union. Its length is the sum of the rod
+lengths, including multiplicities. Segments may cross, overlap or
+degenerate to points. To connect a set of marked points it suffices
+that the union contain them, even in rod interiors. An \emph{abstract}
+network has a finite connected graph with plane coordinates assigned
+to the nodes. Each edge is a straight rod, charged once. Marks can
+be assigned to nodes by subdividing rods at no cost. A one-node
+graph is represented geometrically by a single zero rod.
+Coordinates need not be distinct. Adjacency supplies
+connectivity even if a later deformation separates geometric crossings.
+
+\begin{lemma}[Passing from segments to trees]\label{lem:network}
+For a nonempty finite \(X\), \eqref{eq:inf} equals the infimum of the
+lengths of geometric networks connecting \(X\).
+\end{lemma}
+\begin{proof}
+The intersection graph of the rods in any such network is connected.
+Otherwise two nonempty disjoint finite unions of compact segments
+would separate the union. Choose one point on each nonempty pairwise
+intersection. Subdivide each rod at these points, its endpoints and
+every terminal it contains. Order the points along each rod, taking
+one vertex for each location. A zero rod contributes its single
+vertex. Joining consecutive points makes a connected finite graph on
+some \(Z\supseteq X\). Its length can only decrease when repeated
+edges and then cycles are removed. This gives \(M(Z)\) at most the
+original length. Conversely, a minimizing tree on any \(Z\supseteq X\)
+gives a connected union of its edge segments of the same indexed
+length. A single zero rod works for a singleton. Taking the two
+infima proves the assertion.
+\end{proof}
+
+\subsection{Three finite sets to keep separate}
+We use \(n\) for the original number of labels, \(m\) for the number
+with retained support coordinates, and \(k\) for the number of groups
+carried by contacts. In the geometric reduction only \(m\) is forced
+to equal three. We keep every original label in the charges throughout.
+The auxiliary nodes used to connect the contacts form a different set
+again. A bound on the size of a comparison tree will help attain an
+extremum without restricting the competitors in \eqref{eq:inf}.
+\clearpage

@@ -1,0 +1,7 @@
+cwd=/workspace/work/full
+start=2026-12-13T05:29:55Z
+$ lake build 
+Build completed successfully.
+
+end=2026-12-13T05:29:56Z
+exit_code=0

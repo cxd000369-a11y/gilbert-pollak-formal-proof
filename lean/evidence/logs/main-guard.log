@@ -1,0 +1,12 @@
+cwd=/workspace/work/final/lean
+start=2026-12-13T09:03:14Z
+$ lake env lean --trust=0 -DwarningAsError=true audit/Guard.lean 
+'Audit.literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.library' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+end=2026-12-13T09:03:20Z
+exit_code=0

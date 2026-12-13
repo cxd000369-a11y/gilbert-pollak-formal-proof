@@ -1,0 +1,53 @@
+name: Counterexample
+description: Submit data that test a stated lemma or the ordinary inequality.
+title: '[Example] '
+body:
+- type: markdown
+  attributes:
+    value: Thank you for reviewing the ordinary planar inequality. This issue is public. Omit secrets, account
+      data and private archive links. English or Chinese is welcome. See the [review guide](https://github.com/cxd000369-a11y/gilbert-pollak-formal-proof/blob/main/docs/review-guide.md).
+- type: input
+  id: revision
+  attributes:
+    label: Version or Git commit
+    description: Identify the revision under review. If you used a PDF, its filename and SHA-256 are also useful.
+  validations:
+    required: true
+- type: input
+  id: location
+  attributes:
+    label: First affected step
+    description: Give a paper section, lemma, equation or page, or a Lean path, declaration and line.
+  validations:
+    required: true
+- type: textarea
+  id: input-data
+  attributes:
+    label: Configuration
+    description: List coordinates, labels, edges, parameters and units. For a network, specify all auxiliary points
+      and incidences.
+  validations:
+    required: true
+- type: textarea
+  id: checks
+  attributes:
+    label: Hypotheses checked
+    description: Verify each hypothesis, including the metric, cardinality and any extremal or motion constraints
+      of the cited step.
+  validations:
+    required: true
+- type: textarea
+  id: failure
+  attributes:
+    label: Contradiction and error bounds
+    description: Provide exact values or certified intervals if available. For the main theorem include an MST
+      lower bound and a cheaper connected competitor. Label numerical leads clearly.
+  validations:
+    required: true
+- type: textarea
+  id: replay
+  attributes:
+    label: How to reproduce
+    description: Supply a short independent calculation or minimal code, if available.
+  validations:
+    required: false
